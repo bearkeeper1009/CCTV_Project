@@ -1,37 +1,74 @@
-using System;
-using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class KHG_SettingUI : MonoBehaviour
 {
-    private float closeTime = 0.5f;
-    private float openTime = 0.5f;
-    [SerializeField] private GameObject Setting;
-
-    private void Awake()
-    {
-        Setting.SetActive(false);
-    }
-
-    private void Open()
-    {
-        StartCoroutine(OpenDelay());
-    }
-
-    private IEnumerator OpenDelay()
-    {
-        yield return new WaitForSeconds(openTime);
-        gameObject.SetActive(true);
-    }
+    [Header("UI Panels")]
+    [SerializeField] private GameObject settingsPanel;
     
-    /*private void Close()
+    [Header("창전체모드")]
+    [SerializeField] private TMP_Dropdown dropdown;
+
+    public enum ScreenMode
     {
-        StartCoroutine(CloseDelay());
+        FullScreen,
+        Window
+    }
+    private void Start()
+    { 
+        List<string> options = new List<string> {
+            "전체화면",
+            "창모드"
+        };
+        dropdown.ClearOptions(); //옵션을 선택하면 전체 화면 모드를 변경하도록 연결하는콛
+        dropdown.AddOptions(options); //options(전체화면,창모드)에 들어 있는 목록을 드롭다운에 추가
+        dropdown.onValueChanged.AddListener(index => ChangeFullScreenMode((ScreenMode)index));
+
+        switch (dropdown.value)
+        {
+            case 0:
+                Screen.SetResolution(1920, 1080, FullScreenMode.FullScreenWindow);
+                break;
+            case 1:
+                Screen.SetResolution(1920, 1080, FullScreenMode.Windowed);
+                break;
+        }
+        
+        
+        if (settingsPanel != null)
+        {  
+            settingsPanel.SetActive(false);
+        }
     }
 
-    private IEnumerator CloseDelay()
+    public void ChangeFullScreenMode(ScreenMode mode)
     {
-        yield return new WaitForSeconds(closeTime);
-        gameObject.SetActive(false);
-    }*/
+        switch (mode)
+        {
+            case ScreenMode.FullScreen:
+                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+                break;
+            case ScreenMode.Window:
+                Screen.fullScreenMode = FullScreenMode.Windowed;
+                break;
+        }
+    }
+
+    public void OpenSettings()
+    {
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(true);
+        }   
+    }
+
+    public void CloseSettings()
+    {
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+        }
+    }
 }
