@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7fc946434d2aea44bc829fd2596dd37, type: 3}
+  m_Name: MonsterData
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterData
+  monsterID: 0
+  monsterName: "\uC6C3\uB294 \uB0A8\uC790"
+  monsterIntroduction:
+  - "| \uC804\uCCB4 \uB192\uC774 |\r\n\uAE30\uBCF8 \uC790\uC138\uC5D0\uC11C \uBC14\uB2E5\uBD80\uD130
+    \uBA38\uB9AC \uAF2D\uB300\uAE30\uAE4C\uC9C0 \uC57D 280~300cm"
+  getEnergy: 5
+  getRisk: 1
+  monsterSprite: {fileID: 130600029345354424, guid: 94892a66211e2124ebfbabaacd911ab0, type: 3}

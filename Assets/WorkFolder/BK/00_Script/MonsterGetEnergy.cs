@@ -1,0 +1,65 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
+
+public class MonsterGetEnergy : MonoBehaviour
+{
+   private BK_MonsterDetecidInCamera _camera;
+   private BK_MonsterHendle _monsterHendle;
+
+   private int _energy = 0;
+
+   public CancellationTokenSource _source;
+   
+   private bool _cancellToken = false; //토큰 끝남 알아내기
+   private int uniTaskDelayTime = 0; //유니태스크에서 기다리는 시간
+   private void Awake()
+   {
+      _camera = GetComponent<BK_MonsterDetecidInCamera>();
+      _monsterHendle = GetComponent<BK_MonsterHendle>();
+      _source = new CancellationTokenSource();
+      uniTaskDelayTime = _monsterHendle.monsterData.energyDelayTime * 1000; //SO에 있는 값에서 1000곱해서 유니태스크에서 쓸 수 있게 만들기
+   }
+
+   private void Start()
+   {
+      GetEnergy();
+   }
+
+   private void Update()
+   {
+      if (_camera.IsInCameraRange(gameObject.transform.position)) //카메라 안에 들어오다
+      {
+         if (_cancellToken) //토큰 끝났으면 
+         {
+            _source = new CancellationTokenSource(); //다시 발급
+            GetEnergy(); //다시 메서드로 자원 얻기
+            _cancellToken = false; //다시 안끝남 상태로 만들기
+         }
+      }
+      else
+      {
+         if(_cancellToken == true) return;
+         _source?.Cancel();
+         _source?.Dispose();
+      }
+   }
+
+   public async UniTask GetEnergy() //에너지 획득
+   {
+      try
+      {
+         Debug.Log("유니태스크 진입");
+         await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
+         _energy += _monsterHendle.monsterData.getEnergy; //에너지에 더해주기
+         Debug.Log(_energy);
+         await GetEnergy(); //재귀로 다시 없게 만들기
+      }
+      catch (OperationCanceledException e )
+      {
+         _cancellToken = true;
+        Debug.Log("끝나다");
+      }
+   }
+}
