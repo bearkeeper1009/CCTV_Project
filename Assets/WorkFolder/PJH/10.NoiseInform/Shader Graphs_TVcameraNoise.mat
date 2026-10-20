@@ -38,7 +38,9 @@ Material:
     m_Ints: []
     m_Floats:
     - _NoiseIntensity: 0
+    - _NoiseScale: 110
     - _RedAmount: 0
-    m_Colors: []
+    m_Colors:
+    - _NoiseRange: {r: -10, g: 10, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

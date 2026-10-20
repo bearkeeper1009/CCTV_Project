@@ -1047,6 +1047,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4805da48aea64704d9d361cdff0e6170, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.CameraEffect
+  effectTime: 0.25
+  intensityAmount: 0.95
   targetMaterial: {fileID: 2100000, guid: fa3d8c623482bf4418a49ebcdf209a74, type: 2}
   buttons:
   - {fileID: 765025242}
