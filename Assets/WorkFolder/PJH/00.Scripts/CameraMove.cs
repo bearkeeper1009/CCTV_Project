@@ -5,11 +5,12 @@ namespace WorkFolder.PJH._00.Scripts
 {
     public class CameraMove : MonoBehaviour
     {
+        [field:SerializeField] public int CurrentCameraIndex { get; private set; } = 1;
+        [SerializeField] private List<GameObject> backGrounds;
+        
+        
         private Camera _camera;
-        [SerializeField] private List<GameObject> backGrounds = new();
-        [field: SerializeField] public int CurrentCameraIndex { get; private set; } = 1;
-
-        private float cameraX;
+        private float _cameraX;
 
 
         private void Awake()
@@ -19,40 +20,33 @@ namespace WorkFolder.PJH._00.Scripts
 
         public void MoveLeft()
         {
-            MinusCurrentIndex();
-            _camera.transform.position = backGrounds[CurrentCameraIndex].transform.position;
-            cameraX = backGrounds[CurrentCameraIndex].transform.position.x;
-            _camera.transform.position = new Vector3(cameraX, 0, -10);
+            AddIndex(false);
+            _cameraX = backGrounds[CurrentCameraIndex].transform.position.x;
+            _camera.transform.position = new Vector3(_cameraX, 0, _camera.transform.position.z);
         }
 
         public void MoveRight()
         {
-            AddCurrentIndex();
-            _camera.transform.position = backGrounds[CurrentCameraIndex].transform.position;
-            cameraX = backGrounds[CurrentCameraIndex].transform.position.x;
-            _camera.transform.position = new Vector3(cameraX, 0, -10);
+            AddIndex();
+            _cameraX = backGrounds[CurrentCameraIndex].transform.position.x;
+            _camera.transform.position = new Vector3(_cameraX, 0, _camera.transform.position.z);
         }
 
-        private void AddCurrentIndex()
+        private void AddIndex(bool isUp = true)
         {
-            if (CurrentCameraIndex == backGrounds.Count - 1)
+            CurrentCameraIndex += isUp ? 1 : -1;
+
+            if (CurrentCameraIndex >= backGrounds.Count)
             {
                 CurrentCameraIndex = 0;
                 return;
             }
-        
-            CurrentCameraIndex++;
-        }
 
-        private void MinusCurrentIndex()
-        {
-            if (CurrentCameraIndex == 0)
+            if (CurrentCameraIndex <= -1)
             {
                 CurrentCameraIndex = backGrounds.Count - 1;
                 return;
             }
-        
-            CurrentCameraIndex--;
         }
 
     }

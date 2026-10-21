@@ -28,16 +28,25 @@ namespace WorkFolder.PJH._00.Scripts
             ShowEffect().Forget();
         }
         
-        private async UniTaskVoid ShowEffect()
+        private async UniTask ShowEffect(CancellationToken ct = default)
         {
             targetMaterial.SetFloat(propertyName, intensityAmount);
-            buttons[0].SetActive(false);
-            buttons[1].SetActive(false);
-            await UniTask.Delay(TimeSpan.FromSeconds(effectTime),cancellationToken:destroyCancellationToken);
+            DisableUI();
+            await UniTask.Delay(TimeSpan.FromSeconds(effectTime), cancellationToken:ct);
             targetMaterial.SetFloat(propertyName, 0f);
+            EnableUI();
+        }
+
+        private void EnableUI()
+        {
             buttons[0].SetActive(true);
             buttons[1].SetActive(true);
         }
-        
+
+        private void DisableUI()
+        {
+            buttons[0].SetActive(false);
+            buttons[1].SetActive(false);
+        }
     }
 }
