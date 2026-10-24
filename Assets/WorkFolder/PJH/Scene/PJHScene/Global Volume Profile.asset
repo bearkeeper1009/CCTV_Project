@@ -53,10 +53,10 @@ MonoBehaviour:
     m_Value: 1
   EnableScreenBend:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   ScreenBend:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 100
   EnableVignette:
     m_OverrideState: 1
     m_Value: 1
@@ -83,25 +83,25 @@ MonoBehaviour:
     m_Value: -0.2
   ScanLineStrength:
     m_OverrideState: 1
-    m_Value: 0.2
+    m_Value: 0.05
   EnableNoise:
     m_OverrideState: 1
     m_Value: 1
   NoiseScale:
     m_OverrideState: 1
-    m_Value: 0.9
+    m_Value: 1
   NoiseRBGOffsetX:
     m_OverrideState: 1
-    m_Value: 0.4
+    m_Value: 0
   NoiseRBGOffsetY:
     m_OverrideState: 1
     m_Value: 0.7
   NoiseSpeed:
     m_OverrideState: 1
-    m_Value: 0.1
+    m_Value: 1
   NoiseFade:
     m_OverrideState: 1
-    m_Value: 0.55
+    m_Value: 0.5
   EnableVhs:
     m_OverrideState: 1
     m_Value: 1
@@ -110,7 +110,7 @@ MonoBehaviour:
     m_Value: 0.95
   EnableTrackerLine:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   TrackingSpeed:
     m_OverrideState: 1
     m_Value: 4
@@ -176,10 +176,10 @@ MonoBehaviour:
     m_Value: 0.95
   ShadowTint:
     m_OverrideState: 1
-    m_Value: {r: 0.7, g: 0.6, b: 0.9, a: 1}
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
   EnableColorAdjustment:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   Gamma:
     m_OverrideState: 1
     m_Value: 0.374
