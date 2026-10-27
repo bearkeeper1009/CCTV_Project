@@ -15,7 +15,7 @@ namespace WorkFolder.PJH._00.Scripts
         public readonly string propertyName = "_NoiseIntensity";
 
 
-        [SerializeField] private GameObject[] buttons;
+        [SerializeField] private GameObject[] EnabledObjects;
     
         private void Start()
         {
@@ -39,14 +39,18 @@ namespace WorkFolder.PJH._00.Scripts
 
         private void EnableUI()
         {
-            buttons[0].SetActive(true);
-            buttons[1].SetActive(true);
+            foreach (var obj in EnabledObjects)
+            {
+                obj.SetActive(true);
+            }
         }
 
         private void DisableUI()
         {
-            buttons[0].SetActive(false);
-            buttons[1].SetActive(false);
+            foreach (var obj in EnabledObjects)
+            {
+                obj.SetActive(false);
+            }
         }
     }
 }
