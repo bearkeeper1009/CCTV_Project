@@ -15,7 +15,6 @@ public class MovePanel : MonoBehaviour, IPointerDownHandler,IDragHandler
     {
        Vector2 offset = eventData.position - downPos;
        downPos = eventData.position;
-       
        _dictionary.anchoredPosition += offset;
      
     }
