@@ -1,21 +1,28 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class DictionaryBtn : MonoBehaviour
 {
-    [SerializeField] private GameObject _dictionary;
-
+    [SerializeField] private GameObject _dictionary001;
+  
     private void Awake()
     {
-        _dictionary.SetActive(false);
+        _dictionary001.SetActive(false);
+    
     }
 
-    public void  DictionaryOpen()
+    public void  DictionaryOpen_001()
     {
-      _dictionary.SetActive(true);
+      _dictionary001.SetActive(true);
+      
+     
     }
-    public void DictionaryClose()
+    
+    
+    public void DictionaryClose_001()
     {
-      _dictionary.SetActive(false);
+      _dictionary001.SetActive(false);
     }
+   
 }
