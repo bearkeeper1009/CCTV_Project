@@ -8,7 +8,7 @@ public class MonsterGetEnergy : MonoBehaviour
    private BK_MonsterDetecidInCamera _camera;
    private BK_MonsterHendle _monsterHendle;
 
-   private int _energy = 0;
+   public int Energy {get; private set; }
 
    public CancellationTokenSource _source;
    
@@ -43,6 +43,7 @@ public class MonsterGetEnergy : MonoBehaviour
          if(_cancellToken == true) return;
          _source?.Cancel();
          _source?.Dispose();
+         _source = null;
       }
    }
 
@@ -52,8 +53,8 @@ public class MonsterGetEnergy : MonoBehaviour
       {
          Debug.Log("유니태스크 진입");
          await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
-         _energy += _monsterHendle.monsterData.getEnergy; //에너지에 더해주기
-         Debug.Log(_energy);
+         Energy += _monsterHendle.monsterData.getEnergy; //에너지에 더해주기
+         Debug.Log(Energy);
          await GetEnergy(); //재귀로 다시 없게 만들기
       }
       catch (OperationCanceledException e )
@@ -61,5 +62,12 @@ public class MonsterGetEnergy : MonoBehaviour
          _cancellToken = true;
         Debug.Log("끝나다");
       }
+   }
+
+   private void OnDestroy()
+   {
+      _source?.Cancel();
+      _source?.Dispose();
+      _source = null;
    }
 }

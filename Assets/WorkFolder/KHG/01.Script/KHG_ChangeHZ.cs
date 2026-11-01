@@ -25,11 +25,15 @@ public class KHG_ChangeHZ : MonoBehaviour
             option.text = item.width + "x" + item.height;
             resolutionDropdown.options.Add(option);
         }
-        resolutionDropdown.RefreshShownValue();
+        resolutionDropdown.RefreshShownValue(); 
     }
-    public void DropDownChange(int x)
+    public void DropDownChange(int index)
     {
-        resoultionNum = x;
+        if (index < 0 || index >= resolutions.Count)
+            return;
+
+        Resolution resolution = resolutions[index];
+        Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
     }
-    
+
 }
