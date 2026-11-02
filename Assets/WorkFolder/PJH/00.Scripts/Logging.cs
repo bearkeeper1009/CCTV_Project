@@ -22,7 +22,7 @@ namespace WorkFolder.PJH._00.Scripts
         #if UNITY_EDITOR
         public static void LogError(object message)
         {
-            Debug.LogError(message);
+            Debug.LogError(message);    
         }
         #endif
         
