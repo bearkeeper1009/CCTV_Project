@@ -2898,6 +2898,62 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1528164289
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1528164291}
+  - component: {fileID: 1528164290}
+  m_Layer: 0
+  m_Name: ElectricalManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1528164290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1528164289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28b08b4e3d083ae4c85cef3a84daece7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.ElectricalManager
+  batteryUI:
+  - {fileID: 1343918434}
+  - {fileID: 320627074}
+  - {fileID: 193255415}
+  - {fileID: 1970012241}
+  - {fileID: 66586532}
+  - {fileID: 1899833266}
+  - {fileID: 502034244}
+  - {fileID: 973708655}
+  - {fileID: 612030888}
+  - {fileID: 742923965}
+  batteryText: {fileID: 1888237105}
+--- !u!4 &1528164291
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1528164289}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1570.8853, y: 936.1167, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1751481696
 GameObject:
   m_ObjectHideFlags: 0
@@ -3743,3 +3799,4 @@ SceneRoots:
   - {fileID: 944662136}
   - {fileID: 336757476}
   - {fileID: 1369539436}
+  - {fileID: 1528164291}
