@@ -9,6 +9,7 @@ namespace WorkFolder.BK._00_Script
       private BK_MonsterHendle _monsterHendle;
       [SerializeField] private GameObject _noSignalImg;
       private bool pattonOn = false;
+      [SerializeField]private ComingOutWepEffect _comingOutWepEffect;
 
 
       private void Awake()
@@ -29,6 +30,11 @@ namespace WorkFolder.BK._00_Script
             _noSignalImg.SetActive(true);
             /*_monsterHendle.monsterData.getEnergy *= 2;
             _monsterHendle.monsterData.getRisk *= 2;*/ // -> 아니 이러면 매 업데이트마다 곱셈이 되서 오버플로우가 난다고!!!!
+            if (pattonOn == false)
+            {
+               _comingOutWepEffect.DictionaryOpen();
+               return;
+            }
             pattonOn = true;
          }
          else
@@ -51,6 +57,11 @@ namespace WorkFolder.BK._00_Script
          {
             return false;
          }
+      }
+
+      public void OffPatton()
+      {
+         _monsterGetRisk.SetRisk(0);
       }
    }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using WorkFolder.PJH._00.Scripts;
 
 namespace WorkFolder.BK._00_Script
 {
@@ -54,16 +55,16 @@ namespace WorkFolder.BK._00_Script
         {
             try
             {
-                Debug.Log("유니태스크 진입");
+                Logging.Log("유니태스크 진입");
                 await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
                 Risk += _monsterHendle.monsterData.getRisk; //에너지에 더해주기
-                Debug.Log("얻은 리스크:" + Risk);
+                Logging.Log("얻은 리스크:" + Risk);
                 await GetRisk(); //재귀로 다시 없게 만들기
             }
             catch (OperationCanceledException e)
             {
                 _cancellToken = true;
-                Debug.Log("끝나다");
+                Logging.Log("끝나다");
             }
         }
 
@@ -72,6 +73,10 @@ namespace WorkFolder.BK._00_Script
             _source?.Cancel();
             _source?.Dispose();
             _source = null;
+        }
+        public void SetRisk(int risk)
+        {
+            Risk = risk;
         }
     }
 }
