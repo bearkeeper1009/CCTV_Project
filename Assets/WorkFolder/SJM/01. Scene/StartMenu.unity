@@ -3221,6 +3221,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DictionaryBtn
   _dictionary001: {fileID: 1634295944}
+  duration: 0.2
 --- !u!114 &1634295949
 MonoBehaviour:
   m_ObjectHideFlags: 0
