@@ -1,4 +1,5 @@
 using UnityEngine;
+using WorkFolder.BK._00_Script;
 
 public class KHG_WebsiteMonster : MonoBehaviour
 {
