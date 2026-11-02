@@ -6,8 +6,6 @@ using UnityEngine.UI;
 public class KHG_ChangeHZ : MonoBehaviour
 {
     List<Resolution> resolutions = new List<Resolution>();
-    private int x = 0;
-    private int resoultionNum;
     public TMP_Dropdown resolutionDropdown;
     private void Start()
     {
@@ -35,5 +33,4 @@ public class KHG_ChangeHZ : MonoBehaviour
         Resolution resolution = resolutions[index];
         Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
     }
-
 }

@@ -13,8 +13,4 @@ public class SoundManager : MonoBehaviour
     {
         audioMixer.SetFloat("SFX", Mathf.Log10(volume) * 20);
     }
-    private float ToDecibels(float volume)
-    {
-        return volume <= 0.0001f ? -80f : Mathf.Log10(volume) * 20f;
-    }
 }
