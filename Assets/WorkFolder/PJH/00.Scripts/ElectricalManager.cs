@@ -14,14 +14,8 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private GameObject[] batteryUI;
         [SerializeField] private TextMeshProUGUI batteryText;
 
-        public float CurrentEt { get; private set; } = 100;
-        private float _currentEtLevel;
-
-
-        private void Start()
-        {
-            Reset().Forget();
-        }
+        public int CurrentEt { get; private set; } = 100;
+        private int _currentEtLevel;
 
 
         private void Update()
@@ -39,41 +33,23 @@ namespace WorkFolder.PJH._00.Scripts
                 CurrentEt += 10;
             }
 
-            var level = CurrentEt / 10;
-            level = (int)level;
+            int level = CurrentEt / 10;
             Logging.Log(level);
 
-            foreach (var battery in batteryUI)
-            {
-                ShowBattery(level);
-            }
+            ShowBattery(level);
+            
         }
+        
 
-        private void ShowBattery(float level)
+        private void ShowBattery(int level)
         {
             _currentEtLevel = level;
-            if (level <= 0) return;
+            if (level < 0) return;
 
-            for (int i = 0; i < Mathf.Min(level, batteryUI.Length); i++)
+            for (int i = 0; i < batteryUI.Length; i++)
             {
-                batteryUI[i].SetActive(true);
+                batteryUI[i].SetActive(i < _currentEtLevel);
             }
-        }
-
-        private void Clear()
-        {
-            foreach (var battery in batteryUI)
-            {
-                battery.SetActive(false);
-            }
-        }
-
-        private async UniTaskVoid Reset(CancellationToken ct = default)
-        {
-            Clear();
-            await UniTask.Delay(TimeSpan.FromSeconds(0.1f), cancellationToken:ct);
-            Reset(ct);
-
         }
     }
 }
