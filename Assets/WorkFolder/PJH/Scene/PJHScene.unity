@@ -581,7 +581,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 84.8, y: -2.5}
+  m_AnchoredPosition: {x: 67.1, y: -2.5}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &390479902
@@ -604,7 +604,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '02 : 14'
+  m_text: 0 AM
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
   m_sharedMaterial: {fileID: -4008736927003627845, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
@@ -2669,7 +2669,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
   timerText: {fileID: 390479902}
+  dayText: {fileID: 1323698194}
   addTimeMount: 1
+  currentDay: 1
 --- !u!1 &1381968205
 GameObject:
   m_ObjectHideFlags: 0
@@ -3922,7 +3924,7 @@ GameObject:
   - component: {fileID: 2007733981}
   - component: {fileID: 2007733980}
   m_Layer: 0
-  m_Name: TestSingleton
+  m_Name: TestEnergy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3940,6 +3942,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b41894c9645055409bfed0b056cec44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.AllEnageCode
+  dayMaxEnergy: 64000000c80000002c01000090010000f4010000
 --- !u!4 &2007733981
 Transform:
   m_ObjectHideFlags: 0
