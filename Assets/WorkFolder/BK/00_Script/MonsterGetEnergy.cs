@@ -2,72 +2,80 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using WorkFolder.PJH._00.Scripts;
 
-public class MonsterGetEnergy : MonoBehaviour
+namespace WorkFolder.BK._00_Script
+
 {
-   private BK_MonsterDetecidInCamera _camera;
-   private BK_MonsterHendle _monsterHendle;
 
-   public int Energy {get; private set; }
-
-   public CancellationTokenSource _source;
-   
-   private bool _cancellToken = false; //토큰 끝남 알아내기
-   private int uniTaskDelayTime = 0; //유니태스크에서 기다리는 시간
-   private void Awake()
+   public class MonsterGetEnergy : MonoBehaviour
    {
-      _camera = GetComponent<BK_MonsterDetecidInCamera>();
-      _monsterHendle = GetComponent<BK_MonsterHendle>();
-      _source = new CancellationTokenSource();
-      uniTaskDelayTime = _monsterHendle.monsterData.energyDelayTime * 1000; //SO에 있는 값에서 1000곱해서 유니태스크에서 쓸 수 있게 만들기
-   }
+      private BK_MonsterDetecidInCamera _camera;
+      private BK_MonsterHendle _monsterHendle;
 
-   private void Start()
-   {
-      GetEnergy();
-   }
+      public int Energy { get; private set; }
 
-   private void Update()
-   {
-      if (_camera.IsInCameraRange(gameObject.transform.position)) //카메라 안에 들어오다
+      public CancellationTokenSource _source;
+
+      private bool _cancellToken = false; //토큰 끝남 알아내기
+      private int uniTaskDelayTime = 0; //유니태스크에서 기다리는 시간
+
+      private void Awake()
       {
-         if (_cancellToken) //토큰 끝났으면 
+         _camera = GetComponent<BK_MonsterDetecidInCamera>();
+         _monsterHendle = GetComponent<BK_MonsterHendle>();
+         _source = new CancellationTokenSource();
+         uniTaskDelayTime = _monsterHendle.monsterData.energyDelayTime * 1000; //SO에 있는 값에서 1000곱해서 유니태스크에서 쓸 수 있게 만들기
+      }
+
+      private void Start()
+      {
+         GetEnergy();
+      }
+
+      private void Update()
+      {
+         if (_camera.IsInCameraRange(gameObject.transform.position)) //카메라 안에 들어오다
          {
-            _source = new CancellationTokenSource(); //다시 발급
-            GetEnergy(); //다시 메서드로 자원 얻기
-            _cancellToken = false; //다시 안끝남 상태로 만들기
+            if (_cancellToken) //토큰 끝났으면 
+            {
+               _source = new CancellationTokenSource(); //다시 발급
+               GetEnergy(); //다시 메서드로 자원 얻기
+               _cancellToken = false; //다시 안끝남 상태로 만들기
+            }
+         }
+         else
+         {
+            if (_cancellToken == true) return;
+            _source?.Cancel();
+            _source?.Dispose();
+            _source = null;
          }
       }
-      else
+
+      public async UniTask GetEnergy() //에너지 획득
       {
-         if(_cancellToken == true) return;
+         try
+         {
+            Logging.Log("유니태스크 진입");
+            await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
+            Energy += _monsterHendle.monsterData.getEnergy; //에너지에 더해주기
+            AllEnageCode.Instance.GetAllEnage(_monsterHendle.monsterData.getEnergy);
+            Logging.Log(Energy);
+            await GetEnergy(); //재귀로 다시 없게 만들기
+         }
+         catch (OperationCanceledException e)
+         {
+            _cancellToken = true;
+            Logging.Log("끝나다");
+         }
+      }
+
+      private void OnDestroy()
+      {
          _source?.Cancel();
          _source?.Dispose();
          _source = null;
       }
-   }
-
-   public async UniTask GetEnergy() //에너지 획득
-   {
-      try
-      {
-         Debug.Log("유니태스크 진입");
-         await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
-         Energy += _monsterHendle.monsterData.getEnergy; //에너지에 더해주기
-         Debug.Log(Energy);
-         await GetEnergy(); //재귀로 다시 없게 만들기
-      }
-      catch (OperationCanceledException e )
-      {
-         _cancellToken = true;
-        Debug.Log("끝나다");
-      }
-   }
-
-   private void OnDestroy()
-   {
-      _source?.Cancel();
-      _source?.Dispose();
-      _source = null;
    }
 }

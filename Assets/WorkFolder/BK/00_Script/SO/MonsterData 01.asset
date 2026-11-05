@@ -15,7 +15,9 @@ MonoBehaviour:
   monsterID: 1
   monsterName: Player
   monsterIntroduction:
-  - "\uB2F9\uC2E0\uC774\uB2E4."
+  - "\uB2F9\uC2E0\uC774\uB2E4. \uB610\uB294 \uB2F9\uC2E0\uC774 \uC544\uB2D0\uC218\uB3C4?"
   getEnergy: 0
   getRisk: 0
+  energyDelayTime: 0
+  riskDelayTime: 0
   monsterSprite: {fileID: 0}

@@ -1,0 +1,1027 @@
+fileFormatVersion: 2
+guid: 879c855feb6407d4ebd895d77d2abafd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1144636998591028466
+    second: FixIconCCTV_0
+  - first:
+      213: 4991616317742536539
+    second: FixIconCCTV_1
+  - first:
+      213: 1491311322765235822
+    second: FixIconCCTV_2
+  - first:
+      213: -7052463362572563905
+    second: FixIconCCTV_3
+  - first:
+      213: 4915119284041487413
+    second: FixIconCCTV_4
+  - first:
+      213: 3077696827725014125
+    second: FixIconCCTV_5
+  - first:
+      213: -1319968662126718577
+    second: FixIconCCTV_6
+  - first:
+      213: 4183630052818024574
+    second: FixIconCCTV_7
+  - first:
+      213: 5925354650934244827
+    second: FixIconCCTV_8
+  - first:
+      213: -908513440279080048
+    second: FixIconCCTV_9
+  - first:
+      213: 8528070854376589960
+    second: FixIconCCTV_10
+  - first:
+      213: 3994349525350723138
+    second: FixIconCCTV_11
+  - first:
+      213: -2020796180982620778
+    second: FixIconCCTV_12
+  - first:
+      213: 3674089493328135681
+    second: FixIconCCTV_13
+  - first:
+      213: 4523685164751412844
+    second: FixIconCCTV_14
+  - first:
+      213: 8017206139200407558
+    second: FixIconCCTV_15
+  - first:
+      213: 3735577913208577585
+    second: FixIconCCTV_16
+  - first:
+      213: 4129370709272061050
+    second: FixIconCCTV_17
+  - first:
+      213: 2643073480868106454
+    second: FixIconCCTV_18
+  - first:
+      213: 750535792500492121
+    second: FixIconCCTV_19
+  - first:
+      213: 6492598055242801787
+    second: FixIconCCTV_20
+  - first:
+      213: -2613620264031418105
+    second: FixIconCCTV_21
+  - first:
+      213: -515787802950688126
+    second: FixIconCCTV_22
+  - first:
+      213: -1063534536490636414
+    second: FixIconCCTV_23
+  - first:
+      213: -914985136583059069
+    second: FixIconCCTV_24
+  - first:
+      213: 1313797875576483399
+    second: FixIconCCTV_25
+  - first:
+      213: -7671102585480502617
+    second: FixIconCCTV_26
+  - first:
+      213: -9100039273479574928
+    second: FixIconCCTV_27
+  - first:
+      213: 539139030390880317
+    second: FixIconCCTV_28
+  - first:
+      213: -7570615676180164705
+    second: FixIconCCTV_29
+  - first:
+      213: -284342074308835998
+    second: FixIconCCTV_30
+  - first:
+      213: 606216316328603411
+    second: FixIconCCTV_31
+  - first:
+      213: -4305658312203968600
+    second: FixIconCCTV_32
+  - first:
+      213: 2719386316018262854
+    second: FixIconCCTV_33
+  - first:
+      213: 5963321834173985497
+    second: FixIconCCTV_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FixIconCCTV_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 1199
+        height: 1224
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc99c1294192ef00800000000000000
+      internalID: 1144636998591028466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_1
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 1205
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5756122898c54540800000000000000
+      internalID: 4991616317742536539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_2
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 1173
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6690fa2fb332b410800000000000000
+      internalID: 1491311322765235822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_3
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 1139
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ac762ffed902e90800000000000000
+      internalID: -7052463362572563905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_4
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 1143
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53417f982f2063440800000000000000
+      internalID: 4915119284041487413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_5
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 1148
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6465ee55fc26ba20800000000000000
+      internalID: 3077696827725014125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_6
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1146
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f811a4bce778eade0800000000000000
+      internalID: -1319968662126718577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_7
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1132
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78fdd10e5d3f0a30800000000000000
+      internalID: 4183630052818024574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_8
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1133
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5f42149a61b3250800000000000000
+      internalID: 5925354650934244827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_9
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 1097
+        width: 72
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0935f7ee6df4463f0800000000000000
+      internalID: -908513440279080048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_10
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 972
+        width: 56
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a8a76224bc95670800000000000000
+      internalID: 8528070854376589960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_11
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 859
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ea747fab7ce6730800000000000000
+      internalID: 3994349525350723138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_12
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 853
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d901d7490b4f3e0800000000000000
+      internalID: -2020796180982620778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_13
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 769
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10681d29decfcf230800000000000000
+      internalID: 3674089493328135681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_14
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 772
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e56b890bb57ce30800000000000000
+      internalID: 4523685164751412844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_15
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 739
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6080f12b186d24f60800000000000000
+      internalID: 8017206139200407558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_16
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 751
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e9793f15077d330800000000000000
+      internalID: 3735577913208577585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_17
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 751
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a74601028c87e4930800000000000000
+      internalID: 4129370709272061050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_18
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 742
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d01666c3551ea420800000000000000
+      internalID: 2643073480868106454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_19
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 690
+        width: 82
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9574537a3507a6a00800000000000000
+      internalID: 750535792500492121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_20
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 545
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b72a32038875a1a50800000000000000
+      internalID: 6492598055242801787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_21
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 521
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70905a8a73e8abbd0800000000000000
+      internalID: -2613620264031418105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_22
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 471
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28225a9d9bd87d8f0800000000000000
+      internalID: -515787802950688126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_23
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 328
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28bad1259f09d31f0800000000000000
+      internalID: -1063534536490636414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_24
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 328
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3895437bdd15d43f0800000000000000
+      internalID: -914985136583059069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_25
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 296
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e2660053c8b3210800000000000000
+      internalID: 1313797875576483399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_26
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 158
+        width: 44
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2aadc77d4ca8590800000000000000
+      internalID: -7671102585480502617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_27
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 111
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a652eae7a26b180800000000000000
+      internalID: -9100039273479574928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_28
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 95
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d383ff677186b7700800000000000000
+      internalID: 539139030390880317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_29
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 93
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f07424725cfe690800000000000000
+      internalID: -7570615676180164705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_30
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 111
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265cf12d360dd0cf0800000000000000
+      internalID: -284342074308835998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_31
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 63
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fefcf1786b96800800000000000000
+      internalID: 606216316328603411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_32
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 31
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afdfd0d39a3f34c0800000000000000
+      internalID: -4305658312203968600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_33
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 27
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643a35d42733db520800000000000000
+      internalID: 2719386316018262854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixIconCCTV_34
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 0
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d27547fc99f1c250800000000000000
+      internalID: 5963321834173985497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FixIconCCTV_0: 1144636998591028466
+      FixIconCCTV_1: 4991616317742536539
+      FixIconCCTV_10: 8528070854376589960
+      FixIconCCTV_11: 3994349525350723138
+      FixIconCCTV_12: -2020796180982620778
+      FixIconCCTV_13: 3674089493328135681
+      FixIconCCTV_14: 4523685164751412844
+      FixIconCCTV_15: 8017206139200407558
+      FixIconCCTV_16: 3735577913208577585
+      FixIconCCTV_17: 4129370709272061050
+      FixIconCCTV_18: 2643073480868106454
+      FixIconCCTV_19: 750535792500492121
+      FixIconCCTV_2: 1491311322765235822
+      FixIconCCTV_20: 6492598055242801787
+      FixIconCCTV_21: -2613620264031418105
+      FixIconCCTV_22: -515787802950688126
+      FixIconCCTV_23: -1063534536490636414
+      FixIconCCTV_24: -914985136583059069
+      FixIconCCTV_25: 1313797875576483399
+      FixIconCCTV_26: -7671102585480502617
+      FixIconCCTV_27: -9100039273479574928
+      FixIconCCTV_28: 539139030390880317
+      FixIconCCTV_29: -7570615676180164705
+      FixIconCCTV_3: -7052463362572563905
+      FixIconCCTV_30: -284342074308835998
+      FixIconCCTV_31: 606216316328603411
+      FixIconCCTV_32: -4305658312203968600
+      FixIconCCTV_33: 2719386316018262854
+      FixIconCCTV_34: 5963321834173985497
+      FixIconCCTV_4: 4915119284041487413
+      FixIconCCTV_5: 3077696827725014125
+      FixIconCCTV_6: -1319968662126718577
+      FixIconCCTV_7: 4183630052818024574
+      FixIconCCTV_8: 5925354650934244827
+      FixIconCCTV_9: -908513440279080048
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

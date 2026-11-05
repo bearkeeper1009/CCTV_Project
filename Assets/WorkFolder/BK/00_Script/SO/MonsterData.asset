@@ -17,8 +17,8 @@ MonoBehaviour:
   monsterIntroduction:
   - "| \uC804\uCCB4 \uB192\uC774 |\r\n\uAE30\uBCF8 \uC790\uC138\uC5D0\uC11C \uBC14\uB2E5\uBD80\uD130
     \uBA38\uB9AC \uAF2D\uB300\uAE30\uAE4C\uC9C0 \uC57D 280~300cm"
-  getEnergy: 5
-  getRisk: 1
+  getEnergy: 25
+  getRisk: 25
   energyDelayTime: 1
-  riskDelayTime: 5
+  riskDelayTime: 1
   monsterSprite: {fileID: 130600029345354424, guid: 94892a66211e2124ebfbabaacd911ab0, type: 3}

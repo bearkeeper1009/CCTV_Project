@@ -1,6 +1,10 @@
 using UnityEngine;
 
-public class BK_MonsterHendle : MonoBehaviour
+namespace WorkFolder.BK._00_Script
 {
-    public MonsterData monsterData;
+    public class BK_MonsterHendle : MonoBehaviour
+    {
+        public MonsterData monsterData;
+    }
 }
+
