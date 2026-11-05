@@ -7,6 +7,7 @@ namespace WorkFolder.BK._00_Script
     public class AllEnageCode : MonoBehaviour
     {
        public static AllEnageCode Instance;
+       public event Action<int> AllEnageChanged;
 
        public int AllEnage {get; private set; }
 
@@ -25,6 +26,7 @@ namespace WorkFolder.BK._00_Script
        public void GetAllEnage(int enage)
        {
            AllEnage += enage;
+           AllEnageChanged?.Invoke(AllEnage);
            Logging.Log("전체에너지:"+AllEnage);
        }
     }
