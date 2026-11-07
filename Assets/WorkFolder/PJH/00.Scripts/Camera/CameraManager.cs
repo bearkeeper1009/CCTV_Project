@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace WorkFolder.PJH._00.Scripts
@@ -7,19 +8,14 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private CameraMove _cameraMove;
         [SerializeField] private CameraEffect _cameraEffect;
 
+        private void Awake()
+        {
+            _cameraMove.OnSwichCamera += _cameraEffect.NoiseEffect;
+        }
 
-        public void LeftMove()
+        private void OnDestroy()
         {
-            _cameraMove.MoveLeft();
-            _cameraEffect.NoiseEffect();
+            _cameraMove.OnSwichCamera -= _cameraEffect.NoiseEffect;
         }
-        
-        public void RightMove()
-        {
-            _cameraMove.MoveRight();
-            _cameraEffect.NoiseEffect();
-        }
-        
-        
     }
 }
