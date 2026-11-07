@@ -28,7 +28,6 @@ public class TimeManager : MonoBehaviour
     private void Start()
     {
         AllEnageCode.Instance.FullMaxEnergy += HandleAddDay;
-        currentDay = Mathf.Clamp(currentDay, 1, 5);
     }
 
     private void OnDestroy()
@@ -38,6 +37,7 @@ public class TimeManager : MonoBehaviour
     
     private void HandleAddDay()
     {
+        currentDay = Mathf.Clamp(currentDay, 1, 4);
         currentDay++;
     }
 }

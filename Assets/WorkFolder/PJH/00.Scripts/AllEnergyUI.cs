@@ -38,8 +38,11 @@ namespace WorkFolder.PJH._00.Scripts
         private async UniTask FillAsync(int enage)
         {
             _fillAmountTween?.Kill();
-            await UniTask.WaitUntil(() => _fillAmountTween.IsComplete());
-            _fillAmountTween = energyUI.DOFillAmount(Mathf.Clamp01(enage/100f), duration).SetEase(ease);
+            
+            float targetFill = Mathf.Clamp01(enage / 100f);
+            
+            _fillAmountTween = energyUI.DOFillAmount(targetFill, duration).SetEase(ease);
+            await _fillAmountTween.ToUniTask(TweenCancelBehaviour.Kill, this.GetCancellationTokenOnDestroy());
         }
     }
 }
