@@ -5,12 +5,14 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using WorkFolder.BK._00_Script;
 
 public class DictionaryBtn : MonoBehaviour
 {
     private Sequence _sqn;
     [SerializeField] private TextMeshProUGUI _enemyNum;
     [SerializeField] private TextMeshProUGUI _enemyDesc;
+    [SerializeField] private TextMeshProUGUI _enemyStatText; 
     [SerializeField] private GameObject _dictionary001;
     private bool isEnable = false;
     [SerializeField] private float duration;
@@ -42,18 +44,28 @@ public class DictionaryBtn : MonoBehaviour
     {
         if (monsterDataList == null || monsterDataList.Count <= index || monsterDataList[index] == null)
         {
-            _enemyNum.text = $"관측체 0{index + 1}";
+            _enemyNum.text = $"관측체 0{index + 1} - 정보 없음";
             if (_enemyDesc != null) _enemyDesc.text = "데이터가 없습니다.";
+            if (_enemyStatText != null) _enemyStatText.text = "";
             return;
         }
 
         MonsterData data = monsterDataList[index];
 
-        _enemyNum.text = $"관측체 {data.monsterID:D3}";
+        _enemyNum.text = $"관측체 {data.monsterID:D3} - {data.monsterName}";
 
         if (_enemyDesc != null && data.monsterIntroduction != null && data.monsterIntroduction.Length > 0)
         {
             _enemyDesc.text = data.monsterIntroduction[0];
+        }
+
+       
+        if (_enemyStatText != null)
+        {
+            _enemyStatText.text = $"획득 에너지: {data.getEnergy}\n" +
+                                  $"위험도: {data.getRisk}\n" +
+                                  $"에너지 딜레이: {data.energyDelayTime}초\n" +
+                                  $"위험도 딜레이: {data.riskDelayTime}초";
         }
     }
 
