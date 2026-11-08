@@ -4,27 +4,28 @@ using WorkFolder.BK._00_Script;
 public class KHG_WebsiteMonster : MonoBehaviour
 {
     private BK_MonsterGetRisk bm;
-    [SerializeField] private GameObject website;
+
+    [SerializeField] private GameObject[] websitePrefabs;
+    [SerializeField] private Transform canvas;
+
+    private bool spawned;
 
     private void Awake()
     {
         bm = GetComponent<BK_MonsterGetRisk>();
-        website.SetActive(false);
     }
+
     private void Update()
     {
-        Website();
-    }
-    private void Website()
-    {
-        var i = bm.Risk;
-        if(i >= 100)
+        if (spawned || bm == null || bm.Risk < 100)
+            return;
+
+        spawned = true;
+
+        foreach (GameObject prefab in websitePrefabs)
         {
-            website.SetActive(true);
-        }
-        else
-        {
-            website.SetActive(false);
+            if (prefab != null)
+                Instantiate(prefab, canvas);
         }
     }
 }
