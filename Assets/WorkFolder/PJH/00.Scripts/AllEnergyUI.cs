@@ -13,6 +13,10 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private float duration = 1f;
         [SerializeField] private Ease ease = Ease.OutCubic;
         private Tween _fillAmountTween;
+        private Sequence _nextDaySeq;
+
+        [Header("Next day Sequence")]
+        [SerializeField] private float waitTime = 0.25f;
 
         private void Start()
         {
@@ -35,14 +39,29 @@ namespace WorkFolder.PJH._00.Scripts
             FillAsync(enage).Forget();
         }
 
+        private int _beforeDayEnergy;
         private async UniTask FillAsync(int enage)
         {
             _fillAmountTween?.Kill();
             
-            float targetFill = Mathf.Clamp01(enage / 100f);
+            float targetFill = Mathf.Clamp01(enage / (float)AllEnageCode.Instance.ToDayEnergy);
             
-            _fillAmountTween = energyUI.DOFillAmount(targetFill, duration).SetEase(ease);
-            await _fillAmountTween.ToUniTask(TweenCancelBehaviour.Kill, this.GetCancellationTokenOnDestroy());
+            if (enage <= 0)
+            {
+                _nextDaySeq?.Kill();
+                _nextDaySeq = DOTween.Sequence();
+                
+                _nextDaySeq.Append(energyUI.DOFillAmount(_beforeDayEnergy, duration).SetEase(ease));
+                _nextDaySeq.AppendInterval(waitTime);
+                _nextDaySeq.Append(energyUI.DOFillAmount(targetFill, duration).SetEase(ease));
+                await _nextDaySeq.ToUniTask();
+            }
+            else
+            {
+                _fillAmountTween = energyUI.DOFillAmount(targetFill, duration).SetEase(ease);
+                await _fillAmountTween.ToUniTask();
+            }
+            _beforeDayEnergy = AllEnageCode.Instance.AllEnage;
         }
     }
 }

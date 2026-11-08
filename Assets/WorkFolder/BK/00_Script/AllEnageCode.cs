@@ -8,6 +8,7 @@ namespace WorkFolder.BK._00_Script
     public class AllEnageCode : MonoBehaviour
     {
         [SerializeField] private int[] dayMaxEnergy;
+        public int ToDayEnergy { get; private set; }
         
        public static AllEnageCode Instance;
        public event Action<int> AllEnageChanged;
@@ -27,6 +28,11 @@ namespace WorkFolder.BK._00_Script
            }
        }
 
+       private void Start()
+       {
+           ToDayEnergy = dayMaxEnergy[0];
+       }
+
        private void Update()
        {
            if (Keyboard.current.tKey.wasPressedThisFrame)
@@ -43,9 +49,11 @@ namespace WorkFolder.BK._00_Script
        {
            AllEnage += enage;
            
-           if (AllEnage >= dayMaxEnergy[0])
+           if (AllEnage >= ToDayEnergy)
            {
                FullMaxEnergy?.Invoke();
+               ToDayEnergy = dayMaxEnergy[TimeManager.CurrentDay - 1];
+               Debug.Log(ToDayEnergy);
                AllEnage = 0;
            }
            
