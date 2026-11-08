@@ -14,16 +14,26 @@ public class KHG_ChangeHZ : MonoBehaviour
 
     public void InitUI()
     {
-        resolutions.AddRange(Screen.resolutions);
+        resolutions.Clear();
         resolutionDropdown.options.Clear();
 
-        foreach (Resolution item in resolutions)
+        foreach (Resolution item in Screen.resolutions)
         {
-            TMP_Dropdown.OptionData option = new TMP_Dropdown.OptionData();
-            option.text = item.width + "x" + item.height;
-            resolutionDropdown.options.Add(option);
+            bool alreadyAdded = resolutions.Exists(
+                r => r.width == item.width && r.height == item.height
+            );
+
+            if (alreadyAdded)
+                continue;
+
+            resolutions.Add(item);
+
+            resolutionDropdown.options.Add(
+                new TMP_Dropdown.OptionData($"{item.width}x{item.height}")
+            );
         }
-        resolutionDropdown.RefreshShownValue(); 
+
+        resolutionDropdown.RefreshShownValue();
     }
     public void DropDownChange(int index)
     {
