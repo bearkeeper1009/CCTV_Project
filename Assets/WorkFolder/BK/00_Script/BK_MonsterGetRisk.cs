@@ -55,16 +55,16 @@ namespace WorkFolder.BK._00_Script
         {
             try
             {
-                Logging.Log("유니태스크 진입");
+                Debug.Log("유니태스크 진입");
                 await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
                 Risk += _monsterHendle.monsterData.getRisk; //에너지에 더해주기
-                Logging.Log("얻은 리스크:" + Risk);
+                Debug.Log("얻은 리스크:" + Risk);
                 await GetRisk(); //재귀로 다시 없게 만들기
             }
             catch (OperationCanceledException e)
             {
                 _cancellToken = true;
-                Logging.Log("끝나다");
+                Debug.Log("끝나다");
             }
         }
 

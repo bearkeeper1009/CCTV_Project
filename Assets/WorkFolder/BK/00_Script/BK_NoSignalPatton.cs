@@ -10,6 +10,8 @@ namespace WorkFolder.BK._00_Script
       [SerializeField] private GameObject _noSignalImg;
       private bool pattonOn = false;
       [SerializeField]private ComingOutWepEffect _comingOutWepEffect;
+      
+      
 
 
       private void Awake()
