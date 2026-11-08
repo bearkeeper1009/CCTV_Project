@@ -50,7 +50,7 @@ namespace WorkFolder.BK._00_Script
            }
            
            AllEnageChanged?.Invoke(AllEnage);
-           Logging.Log("전체에너지:"+AllEnage);
+           Debug.Log("전체에너지:"+AllEnage);
        }
     }
 }
