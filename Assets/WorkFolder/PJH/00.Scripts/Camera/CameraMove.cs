@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,6 +8,8 @@ namespace WorkFolder.PJH._00.Scripts
     {
         [field:SerializeField] public int CurrentCameraIndex { get; private set; } = 1;
         [SerializeField] private List<GameObject> backGrounds;
+        
+        public event Action OnSwichCamera; 
         
         
         private Camera _camera;
@@ -30,6 +33,15 @@ namespace WorkFolder.PJH._00.Scripts
             AddIndex();
             _cameraX = backGrounds[CurrentCameraIndex].transform.position.x;
             _camera.transform.position = new Vector3(_cameraX, 0, _camera.transform.position.z);
+        }
+
+        public void SwichCamera(int newIndex)
+        {
+            OnSwichCamera?.Invoke();
+            CurrentCameraIndex = Mathf.Clamp(newIndex, 0, backGrounds.Count - 1);
+            
+            Vector3 targetPos = backGrounds[CurrentCameraIndex].transform.position;
+            _camera.transform.position = new  Vector3(targetPos.x, targetPos.y, _camera.transform.position.z);
         }
 
         private void AddIndex(bool isUp = true)
