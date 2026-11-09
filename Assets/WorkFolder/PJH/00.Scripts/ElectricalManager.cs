@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace WorkFolder.PJH._00.Scripts
 {
-    public class ElectricalManager : MonoBehaviour
+    public class ElectricalManager : MonoBehaviour, IUseElectrical
     {
         [Header("배터리 UI")]
         [SerializeField] private GameObject[] batteryUI;
@@ -50,6 +50,11 @@ namespace WorkFolder.PJH._00.Scripts
             {
                 batteryUI[i].SetActive(i < _currentEtLevel);
             }
+        }
+
+        public void UseElectrical(int amount)
+        {
+            CurrentEt -= amount;
         }
     }
 }
