@@ -769,7 +769,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1634295948}
         m_TargetAssemblyTypeName: DictionaryBtn, Assembly-CSharp
-        m_MethodName: DictionaryOpen_001
+        m_MethodName: DictionaryOpen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1276,7 +1276,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1634295948}
         m_TargetAssemblyTypeName: DictionaryBtn, Assembly-CSharp
-        m_MethodName: DictionaryClose_001
+        m_MethodName: DictionaryClose
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

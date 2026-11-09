@@ -7,11 +7,14 @@ namespace WorkFolder.BK._00_Script
 {
     public class AllEnageCode : MonoBehaviour
     {
-        [SerializeField] private int[] dayMaxEnergy;
+        [SerializeField] private EachDayEnergy eachDayEnergy;
+        
+        public int TodayEnergy => eachDayEnergy.ToDayEnergy;
         
        public static AllEnageCode Instance;
-       public event Action<int> AllEnageChanged;
-       public event Action FullMaxEnergy;
+       
+       public event Action<int> AllEnageChanged; // 에너지 얻어질때 마다
+       public event Action FullMaxEnergy; // 각 일차 할당량 다 채웠을 때
 
        public int AllEnage {get; private set; }
 
@@ -25,7 +28,16 @@ namespace WorkFolder.BK._00_Script
            {
                Destroy(gameObject);
            }
+
+           FullMaxEnergy += GameManager.Instance.dayCutScene.FadeAndCutScene;
        }
+
+
+       private void OnDestroy()
+       {
+           FullMaxEnergy -= GameManager.Instance.dayCutScene.FadeAndCutScene;
+       }
+
 
        private void Update()
        {
@@ -43,9 +55,11 @@ namespace WorkFolder.BK._00_Script
        {
            AllEnage += enage;
            
-           if (AllEnage >= dayMaxEnergy[0])
+           if (AllEnage >= eachDayEnergy.ToDayEnergy)
            {
                FullMaxEnergy?.Invoke();
+               eachDayEnergy.NextDay();
+               Debug.Log(eachDayEnergy.ToDayEnergy);
                AllEnage = 0;
            }
            

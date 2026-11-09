@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using WorkFolder.BK._00_Script;
+using WorkFolder.PJH._00.Scripts;
 
 public class TimeManager : MonoBehaviour
 {
@@ -12,17 +13,19 @@ public class TimeManager : MonoBehaviour
     [Header("values")]
     [SerializeField] private int addTimeMount;
 
-    [SerializeField] private int currentDay = 1;
+    public static int CurrentDay = 1;
     private float _currentTime = 0f;
 
     
     private void Update()
     {
+        if (!GameManager.Instance.isGamePlaying) return;
+        
         _currentTime += addTimeMount;
         TimeSpan timeSpan = TimeSpan.FromSeconds(_currentTime);
         
         timerText.text = $"{timeSpan.Hours} AM";
-        dayText.text = $"0{currentDay} / 05";
+        dayText.text = $"0{CurrentDay} / 05";
     }
 
     private void Start()
@@ -37,7 +40,6 @@ public class TimeManager : MonoBehaviour
     
     private void HandleAddDay()
     {
-        currentDay = Mathf.Clamp(currentDay, 1, 4);
-        currentDay++;
+        CurrentDay = Mathf.Clamp(CurrentDay + 1, 1, 5);
     }
 }

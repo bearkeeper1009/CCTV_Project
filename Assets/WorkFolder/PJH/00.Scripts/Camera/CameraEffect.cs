@@ -19,7 +19,6 @@ namespace WorkFolder.PJH._00.Scripts
     
         private void Start()
         {
-        
             targetMaterial.SetFloat(propertyName, 0f);
         }
 
