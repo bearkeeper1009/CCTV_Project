@@ -34,7 +34,6 @@ namespace WorkFolder.PJH._00.Scripts
             }
 
             int level = CurrentEt / 10;
-            Debug.Log(level);
 
             ShowBattery(level);
             
