@@ -14,6 +14,8 @@ public class DictionaryBtn : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _enemyDesc;
     [SerializeField] private TextMeshProUGUI _enemyStatText; 
     [SerializeField] private GameObject _dictionary001;
+    [SerializeField] private Image _enemyImage;
+    [SerializeField] private TextMeshProUGUI _enemyName;
     private bool isEnable = false;
     [SerializeField] private float duration;
 
@@ -52,7 +54,8 @@ public class DictionaryBtn : MonoBehaviour
 
         MonsterData data = monsterDataList[index];
 
-        _enemyNum.text = $"관측체 {data.monsterID:D3} - {data.monsterName}";
+        _enemyNum.text = $"관측체 {data.monsterID:D3} ";
+        _enemyName.text = data.monsterName;
 
         if (_enemyDesc != null && data.monsterIntroduction != null && data.monsterIntroduction.Length > 0)
         {
@@ -62,10 +65,15 @@ public class DictionaryBtn : MonoBehaviour
        
         if (_enemyStatText != null)
         {
-            _enemyStatText.text = $"획득 에너지: {data.getEnergy}\n" +
-                                  $"위험도: {data.getRisk}\n" +
-                                  $"에너지 딜레이: {data.energyDelayTime}초\n" +
-                                  $"위험도 딜레이: {data.riskDelayTime}초";
+            _enemyStatText.text = $"획득한 에너지:        {data.getEnergy}\n" +
+                                  $"위험도:                 {data.getRisk}\n" +
+                                  $"에너지 딜레이:        {data.energyDelayTime}초\n" +
+                                  $"위험도 딜레이:        {data.riskDelayTime}초";
+        }
+
+        if (_enemyImage != null)
+        {
+            _enemyImage.sprite = data.monsterSprite;
         }
     }
 
