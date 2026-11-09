@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -17,5 +18,13 @@ public class MovePanel : MonoBehaviour, IPointerDownHandler,IDragHandler
        downPos = eventData.position;
        _dictionary.anchoredPosition += offset;
      
+    }
+    private void Update()
+    {
+        if (_dictionary.anchoredPosition.y > 600 || _dictionary.anchoredPosition.y < -600 || _dictionary.anchoredPosition.x>1000 || _dictionary.anchoredPosition.x < -1000)
+        {
+            _dictionary.anchoredPosition = new Vector2(0,0);
+        }
+
     }
 }
