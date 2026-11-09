@@ -46,7 +46,6 @@ namespace WorkFolder.BK._00_Script
 
             if (_onFix == true)
             {
-                transform.parent.transform.transform.DOScale(new Vector3(0,0,0),0.0001f);
                 _bkNoSignalPatton.OffPatton();
                 _onFix = false;
             }

@@ -29,8 +29,7 @@ namespace WorkFolder.BK._00_Script
             }
             else
             {
-                transform.DOScale(new Vector3(0,0,0), duration);
-                isEnable = false;
+              DictionaryClose();
             }
         }
         
