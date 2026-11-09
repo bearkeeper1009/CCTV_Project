@@ -17,7 +17,7 @@ public class KHG_WebsiteMonster : MonoBehaviour
 
     private void Update()
     {
-        if (spawned || bm == null || bm.Risk < 100)
+        if (spawned || bm == null || bm.Risk <= 100)
             return;
 
         spawned = true;
