@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using WorkFolder.BK._00_Script;
+using WorkFolder.PJH._00.Scripts;
 
 public class TimeManager : MonoBehaviour
 {
@@ -18,6 +19,8 @@ public class TimeManager : MonoBehaviour
     
     private void Update()
     {
+        if (!GameManager.Instance.isGamePlaying) return;
+        
         _currentTime += addTimeMount;
         TimeSpan timeSpan = TimeSpan.FromSeconds(_currentTime);
         
