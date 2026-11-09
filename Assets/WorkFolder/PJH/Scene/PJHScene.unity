@@ -5590,6 +5590,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2007733981}
   - component: {fileID: 2007733980}
+  - component: {fileID: 2007733982}
   m_Layer: 0
   m_Name: TestEnergy
   m_TagString: Untagged
@@ -5609,7 +5610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b41894c9645055409bfed0b056cec44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.AllEnageCode
-  dayMaxEnergy: 64000000c80000002c01000090010000f4010000
+  eachDayEnergy: {fileID: 2007733982}
 --- !u!4 &2007733981
 Transform:
   m_ObjectHideFlags: 0
@@ -5625,6 +5626,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2007733982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007733979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b5ef617adda9fb4b838ef9795fc67ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EachDayEnergy
+  dayMaxEnergy: 64000000c80000002c01000090010000f4010000
 --- !u!1 &2018724898
 GameObject:
   m_ObjectHideFlags: 0

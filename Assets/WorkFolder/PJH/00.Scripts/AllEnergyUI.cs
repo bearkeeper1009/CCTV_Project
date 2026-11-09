@@ -44,7 +44,7 @@ namespace WorkFolder.PJH._00.Scripts
         {
             _fillAmountTween?.Kill();
             
-            float targetFill = Mathf.Clamp01(enage / (float)AllEnageCode.Instance.ToDayEnergy);
+            float targetFill = Mathf.Clamp01(enage / (float)AllEnageCode.Instance.TodayEnergy);
             
             if (enage <= 0)
             {
