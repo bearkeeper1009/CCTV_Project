@@ -29,13 +29,13 @@ namespace WorkFolder.BK._00_Script
                Destroy(gameObject);
            }
 
-           FullMaxEnergy += GameManager.Instance.dayCutScene.FadeAndCutScene;
+           FullMaxEnergy += GameManager.Instance.dayFade.FadeAndCutScene;
        }
 
 
        private void OnDestroy()
        {
-           FullMaxEnergy -= GameManager.Instance.dayCutScene.FadeAndCutScene;
+           FullMaxEnergy -= GameManager.Instance.dayFade.FadeAndCutScene;
        }
 
 

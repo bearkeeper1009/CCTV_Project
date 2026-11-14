@@ -3,7 +3,7 @@ using UnityEngine;
 using DG.Tweening;
 namespace WorkFolder.PJH._00.Scripts
 {
-    public class DayCutScene : MonoBehaviour
+    public class DayFade : MonoBehaviour
     {
         [Header("Fade Settings")]
         [SerializeField] private CanvasGroup fadePanel;
