@@ -9,8 +9,8 @@ namespace WorkFolder.BK._00_Script
       private BK_MonsterHendle _monsterHendle;
       [SerializeField] private GameObject _noSignalImg;
       private bool pattonOn = false;
-      [SerializeField]private ComingOutWepEffect _comingOutWepEffect;
-      
+      [SerializeField]private GameObject _comingOutWepEffect;
+      [SerializeField] private GameObject canvas;
       
 
 
@@ -34,7 +34,7 @@ namespace WorkFolder.BK._00_Script
             _monsterHendle.monsterData.getRisk *= 2;*/ // -> 아니 이러면 매 업데이트마다 곱셈이 되서 오버플로우가 난다고!!!!
             if (pattonOn == false)
             {
-               _comingOutWepEffect.DictionaryOpen();
+               Instantiate(_comingOutWepEffect, canvas.transform.position, Quaternion.identity);
                return;
             }
             pattonOn = true;
