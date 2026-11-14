@@ -13,7 +13,7 @@ namespace WorkFolder.PJH._00.Scripts
         public static GameManager Instance{get; private set;}
         public bool isGamePlaying = true;
 
-        public DayCutScene dayCutScene;
+        public DayFade dayFade;
 
         private void Awake()
         {

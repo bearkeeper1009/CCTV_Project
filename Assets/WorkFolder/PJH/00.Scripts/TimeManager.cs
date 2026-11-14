@@ -15,18 +15,17 @@ public class TimeManager : MonoBehaviour
 
     public static int CurrentDay = 1;
     private float _currentTime = 0f;
+    
 
     
     private void Update()
     {
-        Debug.Log(CurrentDay);
         if (GameManager.Instance.isGamePlaying) return;
         
         _currentTime += addTimeMount;
         TimeSpan timeSpan = TimeSpan.FromSeconds(_currentTime);
         
         timerText.text = $"{timeSpan.Hours} AM";
-        dayText.text = $"0{CurrentDay} / 05";
     }
 
     private void Awake()
@@ -38,6 +37,7 @@ public class TimeManager : MonoBehaviour
     private void Start()
     {
         AllEnageCode.Instance.FullMaxEnergy += HandleAddDay;
+        dayText.text = $"0{CurrentDay} / 05";
     }
 
     private void OnDestroy()
@@ -48,5 +48,6 @@ public class TimeManager : MonoBehaviour
     private void HandleAddDay()
     {
         CurrentDay = Mathf.Clamp(CurrentDay + 1, 1, 5);
+        dayText.text = $"0{CurrentDay} / 05";
     }
 }
