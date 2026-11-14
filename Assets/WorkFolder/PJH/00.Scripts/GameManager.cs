@@ -11,7 +11,7 @@ namespace WorkFolder.PJH._00.Scripts
         
         
         public static GameManager Instance{get; private set;}
-        public bool isGamePlaying;
+        public bool isGamePlaying = true;
 
         public DayCutScene dayCutScene;
 

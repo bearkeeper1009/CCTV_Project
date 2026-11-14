@@ -19,7 +19,8 @@ public class TimeManager : MonoBehaviour
     
     private void Update()
     {
-        if (!GameManager.Instance.isGamePlaying) return;
+        Debug.Log(CurrentDay);
+        if (GameManager.Instance.isGamePlaying) return;
         
         _currentTime += addTimeMount;
         TimeSpan timeSpan = TimeSpan.FromSeconds(_currentTime);
@@ -27,6 +28,12 @@ public class TimeManager : MonoBehaviour
         timerText.text = $"{timeSpan.Hours} AM";
         dayText.text = $"0{CurrentDay} / 05";
     }
+
+    private void Awake()
+    {
+        CurrentDay = 1;
+    }
+
 
     private void Start()
     {
