@@ -1578,7 +1578,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3468244779728606172, guid: 9e26a1b128f5f5b40a976cb679878f0c, type: 3}
+  m_Sprite: {fileID: 5417557096534047519, guid: 3b060ab6e47e3a042bc36126d6913c04, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3354,6 +3354,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 186405772616ade4684990a4bec080b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.GameManager
+  <ElectricalManager>k__BackingField: {fileID: 1528164290}
   isGamePlaying: 0
   dayCutScene: {fileID: 1088570744}
 --- !u!114 &1088570744
@@ -4246,8 +4247,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 660, y: -353}
-  m_SizeDelta: {x: 512, y: 341.33334}
+  m_AnchoredPosition: {x: 660, y: -118.7572}
+  m_SizeDelta: {x: 512, y: 809.8188}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1373094273
 MonoBehaviour:
@@ -4842,8 +4843,8 @@ Transform:
   m_GameObject: {fileID: 1521638639}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -43.23, y: -0.57, z: 0}
-  m_LocalScale: {x: 0.69, y: 0.69, z: 0.69}
+  m_LocalPosition: {x: -35.18, y: -1.08, z: 0}
+  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
