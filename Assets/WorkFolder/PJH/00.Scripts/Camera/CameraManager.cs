@@ -22,17 +22,5 @@ namespace WorkFolder.PJH._00.Scripts
         {
             _cameraMove.OnSwichCamera -= _cameraEffect.NoiseEffect;
         }
-
-
-        public void OnoffMapPanel()
-        {
-            isON = !isON;
-
-            if (isON)
-            {
-                
-            }
-        }
-        
     }
 }

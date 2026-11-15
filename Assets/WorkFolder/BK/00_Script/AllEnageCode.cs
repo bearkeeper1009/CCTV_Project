@@ -29,6 +29,10 @@ namespace WorkFolder.BK._00_Script
                Destroy(gameObject);
            }
 
+       }
+
+       private void OnEnable()
+       {
            FullMaxEnergy += GameManager.Instance.dayFade.FadeAndCutScene;
        }
 

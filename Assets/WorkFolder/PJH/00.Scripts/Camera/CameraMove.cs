@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace WorkFolder.PJH._00.Scripts
 {
@@ -11,9 +12,12 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private List<GameObject> backGrounds;
         
         [Header("Electrical Settings")]
-        [SerializeField] private ElectricalManager electricalManager;
         [SerializeField] private int useElectrical = 1;
+        
 
+        [Header("Cams List")]
+        [SerializeField] private Button cams;
+        
         public event Action OnSwichCamera;
 
 
