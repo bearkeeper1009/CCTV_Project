@@ -7,7 +7,7 @@ public class SoundManager : MonoBehaviour
 {
     [SerializeField] public AudioMixer audioMixer;
     [SerializeField] public AudioSource sfxSource;
-    [SerializeField] public AudioClip buttonClickClip;
+    [SerializeField] public AudioClip buttonClickClip;  
 
     public void SetMasterVolume(float volume)
     {
