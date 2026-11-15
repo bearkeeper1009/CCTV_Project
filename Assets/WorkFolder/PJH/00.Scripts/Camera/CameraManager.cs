@@ -7,6 +7,11 @@ namespace WorkFolder.PJH._00.Scripts
     {
         [SerializeField] private CameraMove _cameraMove;
         [SerializeField] private CameraEffect _cameraEffect;
+        
+        [Header("Map UI")]
+        [SerializeField] private Transform mapPanel;
+        [SerializeField] private GameObject onOffIcon;
+        private bool isON = true;
 
         private void Awake()
         {
@@ -17,5 +22,17 @@ namespace WorkFolder.PJH._00.Scripts
         {
             _cameraMove.OnSwichCamera -= _cameraEffect.NoiseEffect;
         }
+
+
+        public void OnoffMapPanel()
+        {
+            isON = !isON;
+
+            if (isON)
+            {
+                
+            }
+        }
+        
     }
 }
