@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using WorkFolder.BK._00_Script;
 
 public class KHG_WebsiteMonster : MonoBehaviour
@@ -17,7 +18,7 @@ public class KHG_WebsiteMonster : MonoBehaviour
 
     private void Update()
     {
-        if (!spawned && (Input.GetKeyDown(KeyCode.T) || (bm != null && bm.Risk > 100)))
+        if (!spawned && (Keyboard.current.tKey.wasPressedThisFrame || (bm != null && bm.Risk > 100)))
         {
             spawned = true;
 

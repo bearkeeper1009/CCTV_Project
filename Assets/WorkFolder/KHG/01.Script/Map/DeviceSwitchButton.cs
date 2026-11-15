@@ -2,20 +2,28 @@ using UnityEngine;
 
 public class DeviceSwitchButton : MonoBehaviour
 {
-    [SerializeField] private MonoBehaviour deviceComponent;
+    [SerializeField] private GameObject deviceObject;
 
     private IDeviceSwitch device;
 
     private void Awake()
     {
-        device = GetComponent<IDeviceSwitch>();
+        if (deviceObject == null)
+            return;
+
+        foreach (MonoBehaviour component in deviceObject.GetComponents<MonoBehaviour>())
+        {
+            if (component is IDeviceSwitch switchable)
+            {
+                device = switchable;
+                break;
+            }
+        }
     }
 
     public void Toggle()
     {
-        if (device == null)
-            return;
-
-        device.SetOn(!device.IsOn);
+        if (device != null)
+            device.SetOn(!device.IsOn);
     }
 }
