@@ -5,7 +5,7 @@ using Random = UnityEngine.Random;
 
 namespace WorkFolder.BK._00_Script
 {
-    public class MonsterPattern3 : MonoBehaviour
+    public class MonsterMove : MonoBehaviour
     {
         private BK_MonsterGetRisk _monsterGetRisk;
         private BK_MonsterHendle _monsterHendle;
@@ -47,7 +47,12 @@ namespace WorkFolder.BK._00_Script
                 going = false;
             }
         }
-        
+
+        public void MonstersMove(Transform target)
+        {
+            transform.position = target.position;
+        }
+
     }
 }
 
