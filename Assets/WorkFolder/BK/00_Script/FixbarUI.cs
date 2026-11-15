@@ -17,8 +17,6 @@ namespace WorkFolder.BK._00_Script
         private int _count = 0;
 
         private bool _onFix = false;
-        
-        [SerializeField]private BK_NoSignalPatton _bkNoSignalPatton;
 
         private void Awake()
         {
@@ -34,23 +32,18 @@ namespace WorkFolder.BK._00_Script
         }
         private void Update()
         {
-            if (_count >= _gauge.Length)
+            if (_count >= _gauge.Length) //게이지 다 채워짐
             {
                 _source?.Cancel();
                 _source?.Dispose();
                 _source = null;
                 Debug.Log("토큰 사라짐");
                 _count = 0;
+                Destroy(gameObject.transform.parent.gameObject);
                 return;
             }
 
-            if (_onFix == true)
-            {
-                _bkNoSignalPatton.OffPatton();
-                _onFix = false;
-            }
         }
-
 
         public void SetGauge()
         {
@@ -65,14 +58,14 @@ namespace WorkFolder.BK._00_Script
                 _cancellToken = false;
             }
         }
-        public async UniTask OnGauge() //에너지 획득
+        public async UniTask OnGauge()
         {
             try
             {
-                await UniTask.Delay(_timer, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
+                await UniTask.Delay(_timer, cancellationToken: _source.Token);
                 _gauge[_count].SetActive(true);
                 _count++;
-                await OnGauge(); //재귀로 다시 없게 만들기
+                await OnGauge();
             }
             catch (OperationCanceledException e)
             {

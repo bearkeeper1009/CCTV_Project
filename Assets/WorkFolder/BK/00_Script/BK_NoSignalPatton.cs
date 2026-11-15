@@ -27,37 +27,37 @@ namespace WorkFolder.BK._00_Script
 
       private void Update()
       {
-         if (ChackOnPatton())
+         /*if (ChackOnPatton())
          {
             _noSignalImg.SetActive(true);
             /*_monsterHendle.monsterData.getEnergy *= 2;
-            _monsterHendle.monsterData.getRisk *= 2;*/ // -> 아니 이러면 매 업데이트마다 곱셈이 되서 오버플로우가 난다고!!!!
-            if (pattonOn == false)
+            _monsterHendle.monsterData.getRisk *= 2;#1# // -> 아니 이러면 매 업데이트마다 곱셈이 되서 오버플로우가 난다고!!!!
+           /* if (pattonOn == false)
             {
-               Instantiate(_comingOutWepEffect, canvas.transform.position, Quaternion.identity);
+               Instantiate(_comingOutWepEffect, canvas.transform.position, Quaternion.identity,canvas.transform);
                return;
-            }
+            }#1#
             pattonOn = true;
          }
          else
          {
             _noSignalImg.SetActive(false);
             /*_monsterHendle.monsterData.getEnergy /= 2;
-            _monsterHendle.monsterData.getRisk /= 2;*/
+            _monsterHendle.monsterData.getRisk /= 2;#1#
 
-         }
+         }*/
+         ChackOnPatton();
 
       }
 
-      private bool ChackOnPatton()
+      private void ChackOnPatton()
       {
          if (_monsterGetRisk.Risk >= 100)
          {
-            return true;
-         }
-         else
-         {
-            return false;
+            Debug.Log("진입");
+            _noSignalImg.SetActive(true);
+            Instantiate(_comingOutWepEffect, canvas.transform.position, Quaternion.identity,canvas.transform);  
+            OffPatton();
          }
       }
 
