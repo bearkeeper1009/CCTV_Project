@@ -32,6 +32,11 @@ namespace WorkFolder.PJH._00.Scripts
         {
             _camera = Camera.main;
         }
+        
+        private void Start()
+        {
+            ChangeCamColor();
+        }
 
 
 
