@@ -70,7 +70,12 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
         Camera currentCamera = Camera.main;
 
         if (currentCamera != null)
-            monsterMove.MonstersMove(currentCamera.transform);
+        {
+            Vector3 targetPosition = currentCamera.transform.position;
+            targetPosition.z = monsterMove.transform.position.z;
+
+            monsterMove.MonstersMove(targetPosition);
+        }
     }
     private IEnumerator useElectrical()
     {
