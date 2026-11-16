@@ -48,10 +48,11 @@ public class DictionaryBtn : MonoBehaviour
         {
             _enemyNum.text = $"관측체 0{index + 1} - 정보 없음";
             if (_enemyDesc != null) _enemyDesc.text = "데이터가 없습니다.";
+            if (_enemyName != null) _enemyName.text = "알수없음";
             if (_enemyStatText != null) _enemyStatText.text = "";
             return;
         }
-
+        
         MonsterData data = monsterDataList[index];
 
         _enemyNum.text = $"관측체 {data.monsterID:D3} ";

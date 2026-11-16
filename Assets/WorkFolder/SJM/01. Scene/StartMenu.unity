@@ -1092,8 +1092,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 690, y: -50}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 804.6539, y: -56.948}
+  m_SizeDelta: {x: 71.1239, y: 113.8963}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &579832958
 MonoBehaviour:
@@ -3865,6 +3865,7 @@ MonoBehaviour:
   monsterDataList:
   - {fileID: 11400000, guid: fc4e3591c5ef1e0459f4c113e9f4aa78, type: 2}
   - {fileID: 11400000, guid: 208647c4c18d3074c83bbde29432762f, type: 2}
+  - {fileID: 11400000, guid: 978bdee74fd4616439e0aa53a6125714, type: 2}
 --- !u!114 &1634295949
 MonoBehaviour:
   m_ObjectHideFlags: 0
