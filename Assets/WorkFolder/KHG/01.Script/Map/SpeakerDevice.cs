@@ -48,7 +48,7 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
             IsOn = true;
             audioSource.Play();
             MoveMonsterToCurrentCamera();
-            SpeakCoroutine = StartCoroutine(DrainElectrical());
+            SpeakCoroutine = StartCoroutine(useElectrical());
         }
         else
         {
@@ -72,7 +72,7 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
         if (currentCamera != null)
             monsterMove.MonstersMove(currentCamera.transform);
     }
-    private IEnumerator DrainElectrical()
+    private IEnumerator useElectrical()
     {
         while (IsOn)
         {
