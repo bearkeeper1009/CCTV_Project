@@ -7,8 +7,6 @@ namespace WorkFolder.BK._00_Script
 {
     public class MonsterMove : MonoBehaviour
     {
-        private BK_MonsterGetRisk _monsterGetRisk;
-        private BK_MonsterHendle _monsterHendle;
         private BK_MonsterDetecidInCamera _camera;
         public Transform[] points;
         private int count = 0;
@@ -17,8 +15,6 @@ namespace WorkFolder.BK._00_Script
 
         private void Awake()
         {
-            _monsterGetRisk = GetComponent<BK_MonsterGetRisk>();
-            _monsterHendle = GetComponent<BK_MonsterHendle>();
             _camera = GetComponent<BK_MonsterDetecidInCamera>();
         }
 
