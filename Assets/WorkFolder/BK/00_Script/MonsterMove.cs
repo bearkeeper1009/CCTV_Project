@@ -23,7 +23,7 @@ namespace WorkFolder.BK._00_Script
             if (_camera.IsInCameraRange(transform.position) ==  false)
             {
                 if (going == false)
-                { 
+                {
                     count = Random.Range(0, points.Length);
                     going = true;
                     if (transform.position == points[count].position)
@@ -44,9 +44,20 @@ namespace WorkFolder.BK._00_Script
             }
         }
 
-        public void MonstersMove(Transform target)
+        public void MonstersMove(Vector3 target)
         {
-            transform.position = target.position;
+            transform.position = target;
+        }
+
+        public void MoveCameraNum(int cameraNum)
+        {
+            if (cameraNum > points.Length)
+            {
+                Debug.Log("넘어선 인덱스");
+                return;
+            }
+
+            transform.position = points[cameraNum].position;
         }
 
     }

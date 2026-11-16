@@ -3046,8 +3046,8 @@ Transform:
   m_GameObject: {fileID: 955177837}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8, y: 0, z: 0}
-  m_LocalScale: {x: 0.4652, y: 0.4652, z: 0.4652}
+  m_LocalPosition: {x: -3.64, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 946850638}
@@ -3101,7 +3101,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 100
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 133855855570405633, guid: 6a1a8e6196128d3499a52c06ab5af0a1, type: 3}
+  m_Sprite: {fileID: 488701198593944306, guid: 16f84da355ceafe4e8878ac513ed5346, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3500,8 +3500,8 @@ MonoBehaviour:
   - {fileID: 512274240}
   - {fileID: 815257614}
   - {fileID: 1041267348}
-  electricalManager: {fileID: 1528164290}
   useElectrical: 1
+  cams: {fileID: 0}
 --- !u!1 &1088570741
 GameObject:
   m_ObjectHideFlags: 0
@@ -3549,7 +3549,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.GameManager
   <ElectricalManager>k__BackingField: {fileID: 0}
   isGamePlaying: 0
-  dayCutScene: {fileID: 1088570744}
+  dayFade: {fileID: 0}
 --- !u!114 &1088570744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4062,6 +4062,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.CameraManager
   _cameraMove: {fileID: 1076480981}
   _cameraEffect: {fileID: 1877091218}
+  mapPanel: {fileID: 0}
+  onOffIcon: {fileID: 0}
 --- !u!1 &1232879077
 GameObject:
   m_ObjectHideFlags: 0

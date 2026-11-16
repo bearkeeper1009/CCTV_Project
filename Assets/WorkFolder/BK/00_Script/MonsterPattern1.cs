@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace WorkFolder.BK._00_Script
 {
-   public class BK_NoSignalPatton : MonoBehaviour
+   public class MonsterPattern1 : MonoBehaviour,IMonster
    {
       private BK_MonsterGetRisk _monsterGetRisk;
       private BK_MonsterHendle _monsterHendle;
@@ -46,11 +46,17 @@ namespace WorkFolder.BK._00_Script
             _monsterHendle.monsterData.getRisk /= 2;#1#
 
          }*/
-         ChackOnPatton();
+         MonsterPattern();
 
       }
+      
 
-      private void ChackOnPatton()
+      public void OffPatton()
+      {
+         _monsterGetRisk.SetRisk(0);
+      }
+
+      public void MonsterPattern()
       {
          if (_monsterGetRisk.Risk >= 100)
          {
@@ -59,11 +65,6 @@ namespace WorkFolder.BK._00_Script
             Instantiate(_comingOutWepEffect, canvas.transform.position, Quaternion.identity,canvas.transform);  
             OffPatton();
          }
-      }
-
-      public void OffPatton()
-      {
-         _monsterGetRisk.SetRisk(0);
       }
    }
 }

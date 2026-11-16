@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace WorkFolder.BK._00_Script
 {
-    public class Monster2_2Pattern : MonoBehaviour
+    public class Monster2_2Pattern : MonoBehaviour,IMonster
     {   
         public Vector3 mousePos;
         private Camera _mainCam;
@@ -16,11 +16,12 @@ namespace WorkFolder.BK._00_Script
         {
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
-                Click();
+                MonsterPattern();
             }
             
         }
-        public void Click()
+
+        public void MonsterPattern()
         {
             mousePos = _mainCam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             mousePos.z = 0;
