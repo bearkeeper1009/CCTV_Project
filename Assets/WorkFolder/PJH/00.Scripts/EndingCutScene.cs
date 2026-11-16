@@ -25,12 +25,10 @@ namespace WorkFolder.PJH._00.Scripts
             {
                 if (cuts[i] == null)
                 {
-                    Debug.LogError($"Cuts의 Element {i}에 Image를 넣어주세요.", this);
                     return;
                 }
             }
 
-            // 첫 컷만 보이도록 초기화합니다.
             for (int i = 0; i < cuts.Length; i++)
             {
                 SetAlpha(cuts[i], i == 0 ? 1f : 0f);
@@ -43,13 +41,14 @@ namespace WorkFolder.PJH._00.Scripts
 
             for (int i = 1; i < cuts.Length; i++)
             {
+                
                 Image previousCut = cuts[i - 1];
                 Image nextCut = cuts[i];
 
-                // 현재 컷을 보여주는 시간입니다.
                 sequence.AppendInterval(holdTime);
+                
+                
 
-                // 이전 컷이 사라지는 동시에 다음 컷이 나타납니다.
                 sequence.Append(FadeCut(previousCut, 0f));
                 sequence.Join(FadeCut(nextCut, 1f));
             }
