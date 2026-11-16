@@ -1630,8 +1630,8 @@ MonoBehaviour:
   - {fileID: 1381466588}
   - {fileID: 109297920}
   - {fileID: 87755004}
-  electricalManager: {fileID: 1499319041}
   useElectrical: 1
+  cams: {fileID: 0}
 --- !u!1 &447974482
 GameObject:
   m_ObjectHideFlags: 0
@@ -1792,6 +1792,7 @@ GameObject:
   m_Component:
   - component: {fileID: 467976356}
   - component: {fileID: 467976355}
+  - component: {fileID: 467976357}
   m_Layer: 0
   m_Name: image (1)_0
   m_TagString: Untagged
@@ -1873,6 +1874,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &467976357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 467976354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2784d5aa819f4424f824d2603ad77576, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterMove
+  points:
+  - {fileID: 1381466589}
+  - {fileID: 109297921}
+  - {fileID: 87755006}
 --- !u!1 &482030098
 GameObject:
   m_ObjectHideFlags: 0
@@ -5907,6 +5924,7 @@ MonoBehaviour:
   electricalManager: {fileID: 1499319041}
   eleAmount: 1
   time: 2
+  monsterMove: {fileID: 467976357}
 --- !u!82 &1940325718
 AudioSource:
   m_ObjectHideFlags: 0

@@ -1,17 +1,24 @@
 using System.Collections;
 using UnityEngine;
 using WorkFolder.PJH._00.Scripts;
+using WorkFolder.BK._00_Script;
 
 public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
 {
+    [Header("Speaker")]
     [SerializeField] private AudioSource audioSource;
+
+    [Header("Power")]
     [SerializeField] private ElectricalManager electricalManager;
     [SerializeField] private int eleAmount = 1;
     [SerializeField] private float time = 2f;
 
+    [Header("Monster")]
+    [SerializeField] private MonsterMove monsterMove;
+
     public bool IsOn { get; private set; }
 
-    private Coroutine drainCoroutine;
+    private Coroutine SpeakCoroutine;
 
     private void Awake()
     {
@@ -40,20 +47,31 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
 
             IsOn = true;
             audioSource.Play();
-            drainCoroutine = StartCoroutine(DrainElectrical());
+            MoveMonsterToCurrentCamera();
+            SpeakCoroutine = StartCoroutine(DrainElectrical());
         }
         else
         {
             TurnOff();
 
-            if (drainCoroutine != null)
+            if (SpeakCoroutine != null)
             {
-                StopCoroutine(drainCoroutine);
-                drainCoroutine = null;
+                StopCoroutine(SpeakCoroutine);
+                SpeakCoroutine = null;
             }
         }
     }
 
+    private void MoveMonsterToCurrentCamera()
+    {
+        if (monsterMove == null)
+            return;
+
+        Camera currentCamera = Camera.main;
+
+        if (currentCamera != null)
+            monsterMove.MonstersMove(currentCamera.transform);
+    }
     private IEnumerator DrainElectrical()
     {
         while (IsOn)
@@ -68,12 +86,11 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
             if (electricalManager.CurrentEt <= 0)
             {
                 TurnOff();
-                drainCoroutine = null;
+                SpeakCoroutine = null;
                 yield break;
             }
         }
     }
-
     private void TurnOff()
     {
         IsOn = false;
