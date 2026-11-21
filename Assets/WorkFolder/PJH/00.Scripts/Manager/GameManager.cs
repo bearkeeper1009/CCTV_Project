@@ -8,12 +8,13 @@ namespace WorkFolder.PJH._00.Scripts
     {
         [Header("Components")]
         [field:SerializeField] public ElectricalManager ElectricalManager{get; private set;}
-        
-        
-        public static GameManager Instance{get; private set;}
-        public bool isGamePlaying = true;
+        [field:SerializeField] public TimeManager TimeManager {get; private set;}
+        [field:SerializeField] public DayFade DayFade { get; private set; }
 
-        public DayFade dayFade;
+
+        public static GameManager Instance{get; private set;}
+        public bool IsGamePlaying { get; private set; } = true;
+
 
         private void Awake()
         {

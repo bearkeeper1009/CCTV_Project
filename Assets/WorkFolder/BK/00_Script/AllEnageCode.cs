@@ -33,13 +33,13 @@ namespace WorkFolder.BK._00_Script
 
        private void OnEnable()
        {
-           FullMaxEnergy += GameManager.Instance.dayFade.FadeAndCutScene;
+           FullMaxEnergy += GameManager.Instance.DayFade.FadeAndCutScene;
        }
 
 
        private void OnDestroy()
        {
-           FullMaxEnergy -= GameManager.Instance.dayFade.FadeAndCutScene;
+           FullMaxEnergy -= GameManager.Instance.DayFade.FadeAndCutScene;
        }
 
 

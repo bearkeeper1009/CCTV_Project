@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using WorkFolder.BK._00_Script;
@@ -11,22 +12,38 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dayText;
     
     [Header("values")]
-    [SerializeField] private int addTimeMount;
+    [SerializeField] private int addTimeAmount;
 
     public static int CurrentDay = 1;
     private float _currentTime = 0f;
+
+    private int _lastHours = -1;
     
 
     
     private void Update()
     {
-        if (GameManager.Instance.isGamePlaying) return;
+        if (!GameManager.Instance.IsGamePlaying) return;
+
+        _currentTime += addTimeAmount;
+        Debug.Log(_currentTime);
         
-        _currentTime += addTimeMount;
         TimeSpan timeSpan = TimeSpan.FromSeconds(_currentTime);
+        int currentHour = timeSpan.Hours;
         
-        timerText.text = $"{timeSpan.Hours} AM";
+        // 일차 시간 다 되면 죽는 코드 여따 넣으면 될듯
+
+
+        if (currentHour != _lastHours)
+        {
+            _lastHours = currentHour;
+            timerText.text = $"{currentHour} AM"; 
+        }
+        
+        
+        
     }
+
 
     private void Awake()
     {
@@ -36,16 +53,11 @@ public class TimeManager : MonoBehaviour
 
     private void Start()
     {
-        AllEnageCode.Instance.FullMaxEnergy += HandleAddDay;
         dayText.text = $"0{CurrentDay} / 05";
     }
 
-    private void OnDestroy()
-    {
-        AllEnageCode.Instance.FullMaxEnergy -= HandleAddDay;
-    }
     
-    private void HandleAddDay()
+    public void HandleAddDay()
     {
         CurrentDay = Mathf.Clamp(CurrentDay + 1, 1, 5);
         dayText.text = $"0{CurrentDay} / 05";

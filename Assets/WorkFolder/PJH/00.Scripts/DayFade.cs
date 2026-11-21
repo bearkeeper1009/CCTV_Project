@@ -29,6 +29,7 @@ namespace WorkFolder.PJH._00.Scripts
             fadePanel.DOFade(0, fadeDuration);
             fadePanel.blocksRaycasts = false;
             fadePanel.blocksRaycasts = false;
+            GameManager.Instance.TimeManager.HandleAddDay();
         }
 
     }
