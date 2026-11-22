@@ -13,9 +13,11 @@ namespace WorkFolder.PJH._00.Scripts
         
         [SerializeField] private Material targetMaterial;
         public readonly string propertyName = "_NoiseIntensity";
-
-
         [SerializeField] private GameObject[] EnabledObjects;
+        
+        [Header("Sound Effect")]
+        [SerializeField] private AudioClip noiseSound;
+        [SerializeField] private float noiseVolume;
     
         private void Start()
         {
@@ -24,6 +26,7 @@ namespace WorkFolder.PJH._00.Scripts
 
         public void NoiseEffect()
         {
+            GameManager.Instance.SoundManager.PlayCameraNoise();
             ShowEffect().Forget();
         }
         

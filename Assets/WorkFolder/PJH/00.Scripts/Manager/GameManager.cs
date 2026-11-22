@@ -1,6 +1,7 @@
 using System;
 using DG.Tweening;
 using UnityEngine;
+using WorkFolder.PJH._00.Scripts.Manager;
 
 namespace WorkFolder.PJH._00.Scripts
 {
@@ -10,6 +11,7 @@ namespace WorkFolder.PJH._00.Scripts
         [field:SerializeField] public ElectricalManager ElectricalManager{get; private set;}
         [field:SerializeField] public TimeManager TimeManager {get; private set;}
         [field:SerializeField] public DayFade DayFade { get; private set; }
+        [field:SerializeField] public PJH_SoundManager SoundManager { get; private set; }
 
 
         public static GameManager Instance{get; private set;}
