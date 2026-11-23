@@ -19,6 +19,9 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         private float cameraNoiseVolume = 0.2f;
 
         private Coroutine cameraNoiseRoutine;
+        
+        [Header("백색 소음 효과음")]
+        [SerializeField] private AudioSource whiteNoiseSource;
 
 
 

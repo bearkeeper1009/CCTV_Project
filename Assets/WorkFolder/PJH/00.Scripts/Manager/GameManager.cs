@@ -12,6 +12,7 @@ namespace WorkFolder.PJH._00.Scripts
         [field:SerializeField] public TimeManager TimeManager {get; private set;}
         [field:SerializeField] public DayFade DayFade { get; private set; }
         [field:SerializeField] public PJH_SoundManager SoundManager { get; private set; }
+        [field:SerializeField] public CameraManager CameraManager { get; private set; }
 
 
         public static GameManager Instance{get; private set;}
