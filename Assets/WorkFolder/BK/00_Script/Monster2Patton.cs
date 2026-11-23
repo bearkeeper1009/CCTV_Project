@@ -4,7 +4,7 @@ using Random = UnityEngine.Random;
 
 namespace WorkFolder.BK._00_Script
 {
-    public class Monster2Patton : MonoBehaviour
+    public class Monster2Patton : MonoBehaviour, IMonster
     {
         private Vector2 moveDir;
         private Rigidbody2D rigid;
@@ -25,12 +25,18 @@ namespace WorkFolder.BK._00_Script
 
         private void Update()
         {
+           MonsterPattern();
+        }
+
+        public void MonsterPattern()
+        {
             moveDir = new Vector2(Random.Range(minLimit.x, maxLimit.x),Random.Range(minLimit.y, maxLimit.y));
-           // gameObject.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0, 360)); //회전 이긴한데 짜쳐
+            // gameObject.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0, 360)); //회전 이긴한데 짜쳐
             rigid.linearVelocity = moveDir * speed;
             currentPos.x = Mathf.Clamp(transform.position.x, minLimit.x, maxLimit.x);
             currentPos.y = Mathf.Clamp(transform.position.y, minLimit.y, maxLimit.y);
             transform.position = currentPos;
-        } 
+        }
+        }
     }   
-}
+

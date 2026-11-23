@@ -13,19 +13,30 @@ namespace WorkFolder.PJH._00.Scripts
         
         [SerializeField] private Material targetMaterial;
         public readonly string propertyName = "_NoiseIntensity";
-
-
         [SerializeField] private GameObject[] EnabledObjects;
+        
+        [Header("Sound Effect")]
+        [SerializeField] private AudioClip noiseSound;
+        [SerializeField] private float noiseVolume;
+        
+        [Header("컷씬")]
+        [SerializeField] private float noiseDuration;
     
         private void Start()
         {
-        
             targetMaterial.SetFloat(propertyName, 0f);
         }
 
         public void NoiseEffect()
         {
+            GameManager.Instance.SoundManager.PlayCameraNoise();
             ShowEffect().Forget();
+        }
+
+        public void CutSceneEffect()
+        {
+            GameManager.Instance.SoundManager.PlayCameraNoise();
+            CutSceneNoise().Forget();
         }
         
         private async UniTask ShowEffect(CancellationToken ct = default)
@@ -33,6 +44,15 @@ namespace WorkFolder.PJH._00.Scripts
             targetMaterial.SetFloat(propertyName, intensityAmount);
             DisableUI();
             await UniTask.Delay(TimeSpan.FromSeconds(effectTime), cancellationToken:ct);
+            targetMaterial.SetFloat(propertyName, 0f);
+            EnableUI();
+        }
+        
+        private async UniTask CutSceneNoise(CancellationToken ct = default)
+        {
+            targetMaterial.SetFloat(propertyName, intensityAmount);
+            DisableUI();
+            await UniTask.Delay(TimeSpan.FromSeconds(noiseDuration), cancellationToken:ct);
             targetMaterial.SetFloat(propertyName, 0f);
             EnableUI();
         }

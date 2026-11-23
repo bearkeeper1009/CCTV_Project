@@ -15,17 +15,13 @@ public class KHG_SettingUI : MonoBehaviour
     {
         isWindowed = !isWindowed;
 
-        if (isWindowed)
-        {
-            Screen.fullScreenMode = FullScreenMode.Windowed;
-            Debug.Log("창");
-        }
-        else
-        {
-            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-            Debug.Log("전체");
-        }
-        
+        Screen.fullScreenMode = FullScreenMode.Windowed;
+        Debug.Log("창");
+    }
+    public void ChangeNotMode()
+    {
+        Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+        Debug.Log("전체");
     }
 
     public void OpenSettings()
