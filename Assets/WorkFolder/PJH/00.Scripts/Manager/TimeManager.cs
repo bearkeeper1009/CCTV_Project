@@ -26,7 +26,6 @@ public class TimeManager : MonoBehaviour
         if (!GameManager.Instance.IsGamePlaying) return;
 
         _currentTime += addTimeAmount;
-        Debug.Log(_currentTime);
         
         TimeSpan timeSpan = TimeSpan.FromSeconds(_currentTime);
         int currentHour = timeSpan.Hours;

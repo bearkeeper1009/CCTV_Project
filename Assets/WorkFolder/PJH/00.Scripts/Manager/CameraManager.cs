@@ -18,5 +18,12 @@ namespace WorkFolder.PJH._00.Scripts
         {
             _cameraMove.OnSwichCamera -= _cameraEffect.NoiseEffect;
         }
+
+        public void CutSceneNoise()
+        {
+            _cameraEffect.CutSceneEffect();
+        }
+        
+        
     }
 }
