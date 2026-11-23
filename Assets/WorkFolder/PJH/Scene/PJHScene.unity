@@ -1853,6 +1853,56 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &492847797
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 492847798}
+  - component: {fileID: 492847799}
+  m_Layer: 0
+  m_Name: DayManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &492847798
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492847797}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1259792089}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &492847799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492847797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0291b1d700833547bc0da8be12e2490, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.DayCutScene
+  fadePanel: {fileID: 294502274}
+  fadeDuration: 3
+  dayVideoClip:
+  - {fileID: 32900000, guid: 0d81738fa8dcefd4e9b5ee3e5f747210, type: 3}
+  - {fileID: 32900000, guid: ab0668b657f7de04fac9ea49f2cacf07, type: 3}
+  - {fileID: 32900000, guid: 8e497ad1b7c77ab4088d591796086bc3, type: 3}
 --- !u!1 &502034244
 GameObject:
   m_ObjectHideFlags: 0
@@ -4038,7 +4088,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1088570742}
   - component: {fileID: 1088570743}
-  - component: {fileID: 1088570744}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -4075,23 +4124,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.GameManager
   <ElectricalManager>k__BackingField: {fileID: 1528164290}
   <TimeManager>k__BackingField: {fileID: 1369539437}
-  <DayFade>k__BackingField: {fileID: 1088570744}
+  <DayManager>k__BackingField: {fileID: 492847799}
   <SoundManager>k__BackingField: {fileID: 108212029}
   <CameraManager>k__BackingField: {fileID: 1161172754}
---- !u!114 &1088570744
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1088570741}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0291b1d700833547bc0da8be12e2490, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.DayCutScene
-  fadePanel: {fileID: 294502274}
-  fadeDuration: 3
+  <VideoManager>k__BackingField: {fileID: 1856340932}
 --- !u!1 &1091182027
 GameObject:
   m_ObjectHideFlags: 0
@@ -4701,6 +4737,8 @@ Transform:
   - {fileID: 1088570742}
   - {fileID: 1528164291}
   - {fileID: 1161172753}
+  - {fileID: 492847798}
+  - {fileID: 1369539436}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1323698192
@@ -4940,12 +4978,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1369539435}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1259792089}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1369539437
 MonoBehaviour:
@@ -6227,7 +6265,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!328 &1856340930
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -6248,7 +6286,7 @@ VideoPlayer:
   m_AspectRatio: 3
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 1
+  m_PlaybackSpeed: 3.49
   m_AudioOutputMode: 2
   m_TargetAudioSources:
   - {fileID: 0}
@@ -6293,7 +6331,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.UI.VideoPanelController
   videoPlayer: {fileID: 1856340930}
   panelCanvas: {fileID: 551687163}
-  firstClip: {fileID: 32900000, guid: a71a5d64585ea59498c7214504832aae, type: 3}
   fadeDuration: 1.5
   videoImage: {fileID: 1870482112}
 --- !u!1 &1870482110
@@ -7392,7 +7429,6 @@ SceneRoots:
   - {fileID: 547258785}
   - {fileID: 944662136}
   - {fileID: 336757476}
-  - {fileID: 1369539436}
   - {fileID: 1573521257}
   - {fileID: 1259792089}
   - {fileID: 1856340931}

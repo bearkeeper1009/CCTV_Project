@@ -55,10 +55,21 @@ public class TimeManager : MonoBehaviour
         dayText.text = $"0{CurrentDay} / 05";
     }
 
+
+    public void ResetCurrentTime()
+    {
+        _currentTime = 0f;
+    }
+
     
     public void HandleAddDay()
     {
         CurrentDay = Mathf.Clamp(CurrentDay + 1, 1, 5);
+        ResetCurrentTime();
+    }
+
+    public void ResetUI()
+    {
         dayText.text = $"0{CurrentDay} / 05";
     }
 }
