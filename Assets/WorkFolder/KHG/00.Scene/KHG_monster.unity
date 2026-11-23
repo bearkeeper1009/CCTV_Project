@@ -536,6 +536,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeakerDevice
   audioSource: {fileID: 535621311}
+  electricalManager: {fileID: 0}
+  eleAmount: 1
+  time: 2
+  monsterMove: {fileID: 0}
 --- !u!1 &1142735301
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,6 +711,7 @@ Transform:
   - {fileID: 1522971476}
   - {fileID: 1168658275}
   - {fileID: 535621309}
+  - {fileID: 1759245919}
   - {fileID: 2086673284}
   - {fileID: 1647676436}
   m_Father: {fileID: 0}
@@ -1131,6 +1136,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1155081734}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1759245918
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1759245919}
+  - component: {fileID: 1759245920}
+  m_Layer: 0
+  m_Name: CCTVManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1759245919
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759245918}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 591.67755, y: 722.7166, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1155081734}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1759245920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759245918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 295dc99976833354e8f98ebcf0b3af47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CctvDevice
+  cameraIndex: 0
 --- !u!1 &2010939315
 GameObject:
   m_ObjectHideFlags: 0
