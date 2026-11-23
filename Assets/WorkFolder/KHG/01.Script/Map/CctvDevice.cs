@@ -3,23 +3,23 @@ using UnityEngine;
 
 public class CctvDevice : MonoBehaviour, IDeviceSwitch
 {
-    [SerializeField] private int cameraIndex;
-
-    private static readonly HashSet<int> disabledCameras =
+    private static readonly HashSet<int> blockedCameras =
         new HashSet<int>();
 
-    public bool IsOn => !disabledCameras.Contains(cameraIndex);
+    [SerializeField] private int cameraIndex;
+
+    public bool IsOn => !blockedCameras.Contains(cameraIndex);
 
     public void SetOn(bool isOn)
     {
         if (isOn)
-            disabledCameras.Remove(cameraIndex);
+            blockedCameras.Remove(cameraIndex);
         else
-            disabledCameras.Add(cameraIndex);
+            blockedCameras.Add(cameraIndex);
     }
 
     public static bool IsCameraEnabled(int index)
     {
-        return !disabledCameras.Contains(index);
+        return !blockedCameras.Contains(index);
     }
 }
