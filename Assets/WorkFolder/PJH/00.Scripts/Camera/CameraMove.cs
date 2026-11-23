@@ -32,6 +32,11 @@ namespace WorkFolder.PJH._00.Scripts
         {
             _camera = Camera.main;
         }
+        
+        private void Start()
+        {
+            ChangeCamColor();
+        }
 
 
 
@@ -56,7 +61,6 @@ namespace WorkFolder.PJH._00.Scripts
                 if (i == CurrentCameraIndex)
                 {
                     cams[i].sprite = activeSprite;
-                    Debug.Log(i);
                 }
                 else
                 {
