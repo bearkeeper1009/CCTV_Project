@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: ab8a7b2467cb1d945a45147a0b6981e3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -959540263126776537
+    second: Glowing Pixel Gear UI Icon_0
+  - first:
+      213: -8051184982261094857
+    second: Glowing Pixel Gear UI Icon_1
+  - first:
+      213: 5883057370103187882
+    second: Glowing Pixel Gear UI Icon_2
+  - first:
+      213: 2326300969526119070
+    second: Glowing Pixel Gear UI Icon_3
+  - first:
+      213: 1121483213457570958
+    second: Glowing Pixel Gear UI Icon_4
+  - first:
+      213: 395940881800712722
+    second: Glowing Pixel Gear UI Icon_5
+  - first:
+      213: 3919301354836282112
+    second: Glowing Pixel Gear UI Icon_6
+  - first:
+      213: 2844126660049776724
+    second: Glowing Pixel Gear UI Icon_7
+  - first:
+      213: 2544703610716100814
+    second: Glowing Pixel Gear UI Icon_8
+  - first:
+      213: -9197049675821350824
+    second: Glowing Pixel Gear UI Icon_9
+  - first:
+      213: -3879848795928184403
+    second: Glowing Pixel Gear UI Icon_10
+  - first:
+      213: -2487262453131495785
+    second: Glowing Pixel Gear UI Icon_11
+  - first:
+      213: 8346777793687353048
+    second: Glowing Pixel Gear UI Icon_12
+  - first:
+      213: -228577561863627777
+    second: Glowing Pixel Gear UI Icon_13
+  - first:
+      213: -6243497425727789887
+    second: Glowing Pixel Gear UI Icon_14
+  - first:
+      213: -247279043383524891
+    second: Glowing Pixel Gear UI Icon_15
+  - first:
+      213: 5379235295917294892
+    second: Glowing Pixel Gear UI Icon_16
+  - first:
+      213: 6948252188547980205
+    second: Glowing Pixel Gear UI Icon_17
+  - first:
+      213: -4899433472714605378
+    second: Glowing Pixel Gear UI Icon_18
+  - first:
+      213: 8953214724996997884
+    second: Glowing Pixel Gear UI Icon_19
+  - first:
+      213: -3716588267323154012
+    second: Glowing Pixel Gear UI Icon_20
+  - first:
+      213: 8324452979429711952
+    second: Glowing Pixel Gear UI Icon_21
+  - first:
+      213: -5565789713665089369
+    second: Glowing Pixel Gear UI Icon_22
+  - first:
+      213: -642585560911314025
+    second: Glowing Pixel Gear UI Icon_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1127
+        width: 601
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725c4ace6370fa2f0800000000000000
+      internalID: -959540263126776537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_1
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 1178
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7362e576ae1744090800000000000000
+      internalID: -8051184982261094857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_2
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 1133
+        width: 58
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa98e322281d4a150800000000000000
+      internalID: 5883057370103187882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_3
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 1081
+        width: 335
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9a4041186ea84020800000000000000
+      internalID: 2326300969526119070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_4
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 1045
+        width: 112
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8cb3bf6a0f409f00800000000000000
+      internalID: 1121483213457570958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_5
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 1148
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21259cb522aae7500800000000000000
+      internalID: 395940881800712722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_6
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 1131
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b49be11d7246630800000000000000
+      internalID: 3919301354836282112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_7
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 1111
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4503c74e02e587720800000000000000
+      internalID: 2844126660049776724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_8
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 1029
+        width: 41
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec81367937a905320800000000000000
+      internalID: 2544703610716100814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_9
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1027
+        width: 72
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8500c034c048d5080800000000000000
+      internalID: -9197049675821350824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_10
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 1049
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da939709312082ac0800000000000000
+      internalID: -3879848795928184403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 1226
+        height: 1015
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7963ee91af77b7dd0800000000000000
+      internalID: -2487262453131495785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_12
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1029
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d67ad32e26b5d370800000000000000
+      internalID: 8346777793687353048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_13
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 1032
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb5e752bede3dcf0800000000000000
+      internalID: -228577561863627777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_14
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 1032
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4ed67bb24aa59a0800000000000000
+      internalID: -6243497425727789887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_15
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 1031
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e10aba250d719cf0800000000000000
+      internalID: -247279043383524891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_16
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 1029
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25c4605002e6aa40800000000000000
+      internalID: 5379235295917294892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_17
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 1035
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab9b345d862d6060800000000000000
+      internalID: 6948252188547980205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 198
+        width: 5
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebcff220737b10cb0800000000000000
+      internalID: -4899433472714605378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_19
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 184
+        width: 45
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf22e313b55304c70800000000000000
+      internalID: 8953214724996997884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_20
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 193
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1a1d589a60c6cc0800000000000000
+      internalID: -3716588267323154012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_21
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 167
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050a95441e5668370800000000000000
+      internalID: 8324452979429711952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_22
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 117
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a028768eb752c2b0800000000000000
+      internalID: -5565789713665089369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Gear UI Icon_23
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 39
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793061046d31517f0800000000000000
+      internalID: -642585560911314025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glowing Pixel Gear UI Icon_0: -959540263126776537
+      Glowing Pixel Gear UI Icon_1: -8051184982261094857
+      Glowing Pixel Gear UI Icon_10: -3879848795928184403
+      Glowing Pixel Gear UI Icon_11: -2487262453131495785
+      Glowing Pixel Gear UI Icon_12: 8346777793687353048
+      Glowing Pixel Gear UI Icon_13: -228577561863627777
+      Glowing Pixel Gear UI Icon_14: -6243497425727789887
+      Glowing Pixel Gear UI Icon_15: -247279043383524891
+      Glowing Pixel Gear UI Icon_16: 5379235295917294892
+      Glowing Pixel Gear UI Icon_17: 6948252188547980205
+      Glowing Pixel Gear UI Icon_18: -4899433472714605378
+      Glowing Pixel Gear UI Icon_19: 8953214724996997884
+      Glowing Pixel Gear UI Icon_2: 5883057370103187882
+      Glowing Pixel Gear UI Icon_20: -3716588267323154012
+      Glowing Pixel Gear UI Icon_21: 8324452979429711952
+      Glowing Pixel Gear UI Icon_22: -5565789713665089369
+      Glowing Pixel Gear UI Icon_23: -642585560911314025
+      Glowing Pixel Gear UI Icon_3: 2326300969526119070
+      Glowing Pixel Gear UI Icon_4: 1121483213457570958
+      Glowing Pixel Gear UI Icon_5: 395940881800712722
+      Glowing Pixel Gear UI Icon_6: 3919301354836282112
+      Glowing Pixel Gear UI Icon_7: 2844126660049776724
+      Glowing Pixel Gear UI Icon_8: 2544703610716100814
+      Glowing Pixel Gear UI Icon_9: -9197049675821350824
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

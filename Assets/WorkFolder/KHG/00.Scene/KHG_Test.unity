@@ -803,9 +803,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 391188554}
-        m_TargetAssemblyTypeName: CctvCameraNavigation, Assembly-CSharp
-        m_MethodName: OpenCamera
+      - m_Target: {fileID: 391188553}
+        m_TargetAssemblyTypeName: WorkFolder.PJH._00.Scripts.CameraMove, Assembly-CSharp
+        m_MethodName: SwichCamera
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1728,7 +1728,6 @@ GameObject:
   m_Component:
   - component: {fileID: 391188552}
   - component: {fileID: 391188553}
-  - component: {fileID: 391188554}
   m_Layer: 0
   m_Name: CameraMove
   m_TagString: Untagged
@@ -1773,19 +1772,6 @@ MonoBehaviour:
   - {fileID: 0}
   baseSprite: {fileID: 0}
   activeSprite: {fileID: 0}
---- !u!114 &391188554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 391188551}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb04ea2a0f855f34abefc73a2e2eed36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CctvCameraNavigation
-  cameraMove: {fileID: 391188553}
 --- !u!1 &447974482
 GameObject:
   m_ObjectHideFlags: 0
@@ -2752,6 +2738,7 @@ GameObject:
   m_Component:
   - component: {fileID: 549717517}
   - component: {fileID: 549717516}
+  - component: {fileID: 549717518}
   m_Layer: 0
   m_Name: CCTVManager
   m_TagString: Untagged
@@ -2787,6 +2774,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &549717518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549717515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb04ea2a0f855f34abefc73a2e2eed36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CctvCameraNavigation
+  cameraMove: {fileID: 391188553}
 --- !u!1 &561959539
 GameObject:
   m_ObjectHideFlags: 0
@@ -3315,7 +3315,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
   timerText: {fileID: 577822578}
   dayText: {fileID: 501915355}
-  addTimeMount: 1
+  addTimeAmount: 0
 --- !u!4 &695164052
 Transform:
   m_ObjectHideFlags: 0
@@ -3935,6 +3935,8 @@ MonoBehaviour:
   targetMaterial: {fileID: 2100000, guid: fa3d8c623482bf4418a49ebcdf209a74, type: 2}
   EnabledObjects:
   - {fileID: 749599411}
+  noiseSound: {fileID: 0}
+  noiseVolume: 0
 --- !u!1 &960842059
 GameObject:
   m_ObjectHideFlags: 0
@@ -4705,8 +4707,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.GameManager
   <ElectricalManager>k__BackingField: {fileID: 1499319041}
-  isGamePlaying: 0
-  dayFade: {fileID: 1346670732}
+  <TimeManager>k__BackingField: {fileID: 0}
+  <DayFade>k__BackingField: {fileID: 0}
+  <SoundManager>k__BackingField: {fileID: 0}
 --- !u!4 &1346670734
 Transform:
   m_ObjectHideFlags: 0
@@ -5912,9 +5915,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 391188554}
-        m_TargetAssemblyTypeName: CctvCameraNavigation, Assembly-CSharp
-        m_MethodName: OpenCamera
+      - m_Target: {fileID: 391188553}
+        m_TargetAssemblyTypeName: WorkFolder.PJH._00.Scripts.CameraMove, Assembly-CSharp
+        m_MethodName: SwichCamera
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6508,9 +6511,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 391188554}
-        m_TargetAssemblyTypeName: CctvCameraNavigation, Assembly-CSharp
-        m_MethodName: OpenCamera
+      - m_Target: {fileID: 391188553}
+        m_TargetAssemblyTypeName: WorkFolder.PJH._00.Scripts.CameraMove, Assembly-CSharp
+        m_MethodName: SwichCamera
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
