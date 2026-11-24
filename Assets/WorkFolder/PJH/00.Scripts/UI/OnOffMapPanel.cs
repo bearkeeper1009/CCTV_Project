@@ -6,6 +6,8 @@ namespace WorkFolder.PJH._00.Scripts
 {
     public class OnOffMapPanel : MonoBehaviour
     {
+        [SerializeField] private AudioClip slideSound;
+        
         private RectTransform mapPanelRT;
         [SerializeField] private RectTransform onoffButton;
         [SerializeField] private float moveX;
@@ -14,7 +16,7 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private float duration;
         [SerializeField] private Ease Easing;
 
-        private bool isON = true;
+        private bool isON;
 
         private Vector3 rotaion;
         
@@ -28,7 +30,6 @@ namespace WorkFolder.PJH._00.Scripts
 
         private void Start()
         {
-            OnOffPanel();
         }
 
 
@@ -38,6 +39,7 @@ namespace WorkFolder.PJH._00.Scripts
             onOffSequence?.Kill();
             onOffSequence = DOTween.Sequence();
             isON = !isON;
+            GameManager.Instance.SoundManager.PlaySfx(slideSound);
 
             if (isON)
             {

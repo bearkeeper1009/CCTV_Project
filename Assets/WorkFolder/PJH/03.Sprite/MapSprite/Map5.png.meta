@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: bff28fce3f49d8d42b080f58658ff199
+guid: fc9bc09cd9a8bb34e9399e092cf82f97
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1448964295234299756
-    second: photo_1920x1080_0
+      213: -277801534842738058
+    second: photo_021523_1920x1080_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: photo_1920x1080_0
+      name: photo_021523_1920x1080_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c672aad7951cb1410800000000000000
-      internalID: 1448964295234299756
+      spriteID: 67ae3a5d9fc052cf0800000000000000
+      internalID: -277801534842738058
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      photo_1920x1080_0: 1448964295234299756
+      photo_021523_1920x1080_0: -277801534842738058
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
