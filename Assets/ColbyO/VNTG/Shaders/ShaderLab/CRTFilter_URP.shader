@@ -36,6 +36,9 @@ Shader "Hidden/CRTFilter_URP"
             float _DecayRate;
             int _EnableInterlacedRendering;
             int _IsMonochrome;
+            int _EnableNightVision;
+            float4 _NightVisionTint;
+            float _NightVisionGain;
             
             float _NoiseSpeed, _NoiseScale, _NoiseFade;
             float2 _NoiseRGBOffset;
@@ -674,6 +677,14 @@ Shader "Hidden/CRTFilter_URP"
                 col = ApplyColorShift(col);
 
                 col = ApplyCRTSubPixels(uv, col, _SubPixelDesnity, _SubPixelMode);
+
+                if (_EnableNightVision == 1)
+                {
+                    // Map luminance to green while preserving black pixels.
+                    float luminance = max(dot(col, float3(0.2126, 0.7152, 0.0722)), 0.0);
+                    float intensity = saturate(luminance * _NightVisionGain);
+                    col = intensity * _NightVisionTint.rgb;
+                }
 
                 // TODO: Should be in curved coordinates but using uv causes Moire artifacting.
                 col *= GetScanlineFactor(IN.texcoord);

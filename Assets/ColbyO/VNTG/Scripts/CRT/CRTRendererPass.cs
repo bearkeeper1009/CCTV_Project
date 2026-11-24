@@ -98,6 +98,9 @@ namespace ColbyO.VNTG.CRT
 
             mat.SetFloat("_GlitchChance", settings.EnableGlitch.value ? settings.GlitchChance.value : 0f);
             mat.SetFloat("_GlitchLength", settings.GlitchLength.value);
+            mat.SetInt("_EnableNightVision", settings.EnableNightVision.value ? 1 : 0);
+            mat.SetColor("_NightVisionTint", settings.NightVisionTint.value);
+            mat.SetFloat("_NightVisionGain", settings.NightVisionGain.value);
         }
 
 #if UNITY_6000_4_OR_NEWER

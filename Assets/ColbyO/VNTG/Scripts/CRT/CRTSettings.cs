@@ -83,6 +83,11 @@ namespace ColbyO.VNTG.CRT
         public ClampedFloatParameter UnsharpRadius = new ClampedFloatParameter(1f, 0f, 5f, overrideState: true);
         public ClampedFloatParameter UnsharpThreshold = new ClampedFloatParameter(0.02f, 0f, 0.5f, overrideState: true);
 
+        // Night Vision (disabled by default)
+        public BoolParameter EnableNightVision = new BoolParameter(false, overrideState: true);
+        public ColorParameter NightVisionTint = new ColorParameter(new Color(0.12f, 1f, 0.08f, 1f), overrideState: true);
+        public ClampedFloatParameter NightVisionGain = new ClampedFloatParameter(2f, 0.1f, 8f, overrideState: true);
+
         // Color Clamp
         public BoolParameter EnableClampColor = new BoolParameter(true, overrideState: true);
         public ClampedFloatParameter ClampBlack = new ClampedFloatParameter(0.05f, 0f, 1f, overrideState: true);
