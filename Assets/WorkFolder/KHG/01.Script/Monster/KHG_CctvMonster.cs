@@ -4,24 +4,26 @@ using WorkFolder.BK._00_Script;
 public class KHG_CctvMonster : MonoBehaviour
 {
     [SerializeField] private Transform controlRoom;
-    [SerializeField] private float moveSpeed = 2f;
+    [SerializeField] private float moveInterval = 3f;
     [SerializeField] private float observeTime = 8f;
     [SerializeField] private float waitTime = 20f;
 
-    private BK_MonsterDetecidInCamera camera;
+    private BK_MonsterDetecidInCamera cameraDetector;
     private MonsterMove monsterMove;
+
     private Vector3 startingPosition;
     private float observedTimer;
+    private float moveTimer;
     private float waitTimer;
     private bool isWaiting;
 
     private void Awake()
     {
-        camera = GetComponent<BK_MonsterDetecidInCamera>();
+        cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
         monsterMove = GetComponent<MonsterMove>();
         startingPosition = transform.position;
 
-        // 기존 랜덤 이동과 겹치지 않게 비활성화
+        // 기존 랜덤 이동이 새 이동과 겹치지 않게 비활성화
         if (monsterMove != null)
             monsterMove.enabled = false;
     }
@@ -36,41 +38,53 @@ public class KHG_CctvMonster : MonoBehaviour
             {
                 isWaiting = false;
                 waitTimer = 0f;
+                moveTimer = 0f;
             }
 
             return;
         }
 
-        bool isObserved = camera != null && camera.IsInCameraRange(transform.position);
+        bool isObserved =
+            cameraDetector != null &&
+            cameraDetector.IsInCameraRange(transform.position);
 
         if (isObserved)
         {
+            moveTimer = 0f; // 관측 중에는 관리실 이동 타이머를 멈춤
             observedTimer += Time.deltaTime;
 
             if (observedTimer >= observeTime)
             {
-                // 8초 관측되면 처음 위치로 순간이동
-                if (monsterMove != null)
-                    monsterMove.MonstersMove(startingPosition);
-                else
-                    transform.position = startingPosition;
+                TeleportTo(startingPosition);
 
                 observedTimer = 0f;
                 waitTimer = 0f;
                 isWaiting = true;
-                return;
             }
-        }
-        else
-        {
-            // 관측이 끊기면 8초 카운트를 다시 시작
-            observedTimer = 0f;
+
+            return;
         }
 
-        // 평소에는 관리실을 향해 이동
-        if (controlRoom != null)
+        // 관측이 끊기면 8초 카운트를 다시 시작
+        observedTimer = 0f;
+
+        if (controlRoom == null)
+            return;
+
+        moveTimer += Time.deltaTime;
+
+        if (moveTimer >= moveInterval)
         {
-            transform.position = Vector3.MoveTowards(transform.position, controlRoom.position, moveSpeed * Time.deltaTime);
+            TeleportTo(controlRoom.position);
+            moveTimer = 0f;
         }
+    }
+
+    private void TeleportTo(Vector3 targetPosition)
+    {
+        if (monsterMove != null)
+            monsterMove.MonstersMove(targetPosition);
+        else
+            transform.position = targetPosition;
     }
 }

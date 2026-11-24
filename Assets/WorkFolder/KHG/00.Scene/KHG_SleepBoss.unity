@@ -2792,7 +2792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KHG_CctvMonster
   controlRoom: {fileID: 1894463433}
-  moveSpeed: 2
+  moveInterval: 8
   observeTime: 8
   waitTime: 20
 --- !u!1 &938313091
