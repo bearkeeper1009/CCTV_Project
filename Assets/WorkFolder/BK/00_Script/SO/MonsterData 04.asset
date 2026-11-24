@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: MonsterData 04
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterData
   monsterID: 2
-  monsterName: "\uBC14\uD034\uBC8C\uB808"
+  monsterName: "\uC0AC\uB78C\uC744 \uBA39\uC740 \uAF43"
   monsterIntroduction:
-  - "\uAC4D \uBCF4\uAE30\uAC00 \uC2EB\uC5B4(\uAC1C\uBC1C\uBE44\uACE0)"
+  - "\uBB34\uC11C\uC6CC \u3160\u3160\n"
   getEnergy: 1
   getRisk: 1
   energyDelayTime: 1
   riskDelayTime: 1
-  monsterSprite: {fileID: 9191934879238576324, guid: 1cb0829c05b7a054ca96f5f9e1361269, type: 3}
+  monsterSprite: {fileID: 1208040086343421634, guid: b4a35adb0f9e4974390acae336748997, type: 3}

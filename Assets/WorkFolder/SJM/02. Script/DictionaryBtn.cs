@@ -92,6 +92,22 @@ public class DictionaryBtn : MonoBehaviour
     {
         ShowMonsterByIndex(2);
     }
+    public void Dictionary004()
+    {
+        ShowMonsterByIndex(3);
+    }
+    public void Dictionary005()
+    {
+        ShowMonsterByIndex(4);
+    }
+    public void Dictionary006()
+    {
+        ShowMonsterByIndex(5);
+    }
+    public void Dictionary007()
+    {
+        ShowMonsterByIndex(6);
+    }
 
     public void DictionaryClose()
     {
