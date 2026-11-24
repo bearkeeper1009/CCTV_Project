@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 31cf1c46620d9604398cbc71eedab63a
+guid: c7d09f88f3be347498bba05ee886ed24
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9057511014897320855
-    second: EngineTeamProjectTestBackGround1_0
+      213: -6367444619715966390
+    second: 08_Arm_Forearm_ScreenRight_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: EngineTeamProjectTestBackGround1_0
+      name: 08_Arm_Forearm_ScreenRight_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1512
-        height: 2016
+        x: 598
+        y: 705
+        width: 86
+        height: 173
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7938420874eb2bd70800000000000000
-      internalID: 9057511014897320855
+      spriteID: a4a8bd2cada42a7a0800000000000000
+      internalID: -6367444619715966390
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      EngineTeamProjectTestBackGround1_0: 9057511014897320855
+      08_Arm_Forearm_ScreenRight_0: -6367444619715966390
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

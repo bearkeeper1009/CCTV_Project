@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: bbdc2d710b7d79f44b4d6580d18cbd1c
+guid: 98fee1f17832552499ff4c6b952c4986
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8211341698292675108
-    second: adfasdfasdfasd_0
+      213: -3129768461232599908
+    second: 13_Leg_Thigh_ScreenRight_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: adfasdfasdfasd_0
+      name: 13_Leg_Thigh_ScreenRight_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 554
-        height: 479
+        x: 540
+        y: 403
+        width: 195
+        height: 393
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4227610e4cb84f170800000000000000
-      internalID: 8211341698292675108
+      spriteID: c9c820faa24d094d0800000000000000
+      internalID: -3129768461232599908
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      adfasdfasdfasd_0: 8211341698292675108
+      13_Leg_Thigh_ScreenRight_0: -3129768461232599908
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

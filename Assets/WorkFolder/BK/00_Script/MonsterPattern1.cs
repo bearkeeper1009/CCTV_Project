@@ -7,10 +7,11 @@ namespace WorkFolder.BK._00_Script
    {
       private BK_MonsterGetRisk _monsterGetRisk;
       private BK_MonsterHendle _monsterHendle;
-      [SerializeField] private GameObject _noSignalImg;
+      
       private bool pattonOn = false;
       [SerializeField]private GameObject _comingOutWepEffect;
       [SerializeField] private GameObject canvas;
+      [SerializeField]private Transform canvasPoint;
       
 
 
@@ -19,12 +20,7 @@ namespace WorkFolder.BK._00_Script
          _monsterGetRisk = GetComponent<BK_MonsterGetRisk>();
          _monsterHendle = GetComponent<BK_MonsterHendle>();
       }
-
-      private void Start()
-      {
-         _noSignalImg.SetActive(false);
-      }
-
+      
       private void Update()
       {
          /*if (ChackOnPatton())
@@ -61,8 +57,7 @@ namespace WorkFolder.BK._00_Script
          if (_monsterGetRisk.Risk >= 100)
          {
             Debug.Log("진입");
-            _noSignalImg.SetActive(true);
-            Instantiate(_comingOutWepEffect, canvas.transform.position, Quaternion.identity,canvas.transform);  
+            Instantiate(_comingOutWepEffect, canvasPoint.position, Quaternion.identity,canvas.transform);  
             OffPatton();
          }
       }

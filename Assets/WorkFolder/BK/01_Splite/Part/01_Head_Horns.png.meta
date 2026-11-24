@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3d41a42a3eb9a52489a25b3592c6e5a2
+guid: dfb9bc2ecc5bdbb4998e56dda87c8e53
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1657701847967293326
-    second: gfhhereererehtrnrn4ht5343243thtnggfegr4t5y46i767_0
+      213: -3026051940305083979
+    second: 01_Head_Horns_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: gfhhereererehtrnrn4ht5343243thtnggfegr4t5y46i767_0
+      name: 01_Head_Horns_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 400
-        height: 400
+        x: 249
+        y: 1128
+        width: 260
+        height: 412
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e8f599f3c07510710800000000000000
-      internalID: 1657701847967293326
+      spriteID: 5b1eb320bcd4106d0800000000000000
+      internalID: -3026051940305083979
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1e9aaf3f4a7a1334ca76eae78d4032ab
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      gfhhereererehtrnrn4ht5343243thtnggfegr4t5y46i767_0: 1657701847967293326
+      01_Head_Horns_0: -3026051940305083979
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

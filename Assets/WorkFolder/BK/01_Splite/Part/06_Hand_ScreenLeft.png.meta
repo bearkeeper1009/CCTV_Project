@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: 16f84da355ceafe4e8878ac513ed5346
+guid: d4d7cd56ed11b344389fd0a925bf168c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 488701198593944306
-    second: "\uC2A4\uD06C\uB9B0\uC0F7 2026-11-16 161128-Photoroom_0"
+      213: 5163190695394288729
+    second: 06_Hand_ScreenLeft_0
+  - first:
+      213: -2083000943449992798
+    second: 06_Hand_ScreenLeft_1
+  - first:
+      213: -5395612097784228130
+    second: 06_Hand_ScreenLeft_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +106,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uC2A4\uD06C\uB9B0\uC0F7 2026-11-16 161128-Photoroom_0"
+      name: 06_Hand_ScreenLeft_0
       rect:
         serializedVersion: 2
-        x: 46
-        y: 22
-        width: 385
-        height: 777
+        x: 335
+        y: 595
+        width: 75
+        height: 122
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +121,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2faef7f962738c600800000000000000
-      internalID: 488701198593944306
+      spriteID: 954249ae49657a740800000000000000
+      internalID: 5163190695394288729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Hand_ScreenLeft_1
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 603
+        width: 17
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a11cda9da1b713e0800000000000000
+      internalID: -2083000943449992798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Hand_ScreenLeft_2
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 578
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed655cd526fee15b0800000000000000
+      internalID: -5395612097784228130
       vertices: []
       indices: 
       edges: []
@@ -135,7 +185,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\uC2A4\uD06C\uB9B0\uC0F7 2026-11-16 161128-Photoroom_0": 488701198593944306
+      06_Hand_ScreenLeft_0: 5163190695394288729
+      06_Hand_ScreenLeft_1: -2083000943449992798
+      06_Hand_ScreenLeft_2: -5395612097784228130
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

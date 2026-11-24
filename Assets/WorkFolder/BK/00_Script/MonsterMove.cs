@@ -20,6 +20,16 @@ namespace WorkFolder.BK._00_Script
 
         private void Update()
         {
+           KeepMove();
+        }
+
+        public void MonstersMove(Vector3 target)
+        {
+            transform.position = target;
+        }
+
+        public void KeepMove()
+        {  
             if (_camera.IsInCameraRange(transform.position) ==  false)
             {
                 if (going == false)
@@ -42,11 +52,6 @@ namespace WorkFolder.BK._00_Script
             {
                 going = false;
             }
-        }
-
-        public void MonstersMove(Vector3 target)
-        {
-            transform.position = target;
         }
 
         public void MoveCameraNum(int cameraNum)
