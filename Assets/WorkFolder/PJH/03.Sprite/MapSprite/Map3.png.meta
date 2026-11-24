@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3b060ab6e47e3a042bc36126d6913c04
+guid: 575528e17596b32449dd8a05d976616a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5417557096534047519
-    second: TrashMapBackground_0
+      213: -2798535499124041441
+    second: photo_021506_1920x1080_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: TrashMapBackground_0
+      name: photo_021506_1920x1080_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1672
-        height: 941
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f1bfe41d9770f2b40800000000000000
-      internalID: 5417557096534047519
+      spriteID: f1914637aca9929d0800000000000000
+      internalID: -2798535499124041441
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      TrashMapBackground_0: 5417557096534047519
+      photo_021506_1920x1080_0: -2798535499124041441
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
