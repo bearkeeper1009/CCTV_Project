@@ -61,7 +61,7 @@ namespace WorkFolder.PJH._00.Scripts
                 _fillAmountTween = energyUI.DOFillAmount(targetFill, duration).SetEase(ease);
                 await _fillAmountTween.ToUniTask();
             }
-            _beforeDayEnergy = AllEnageCode.Instance.AllEnage;
+            _beforeDayEnergy = AllEnageCode.Instance.AllEnergy;
         }
     }
 }

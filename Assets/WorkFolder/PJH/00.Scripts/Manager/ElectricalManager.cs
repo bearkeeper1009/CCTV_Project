@@ -23,16 +23,6 @@ namespace WorkFolder.PJH._00.Scripts
             CurrentEt = Mathf.Clamp(CurrentEt, 0, 100);
             batteryText.text = $"{CurrentEt.ToString()}%";
 
-            if (Keyboard.current.aKey.wasPressedThisFrame)
-            {
-                CurrentEt -= 10;
-            }
-            
-            if (Keyboard.current.dKey.wasPressedThisFrame)
-            {
-                CurrentEt += 10;
-            }
-
             int level = CurrentEt / 10;
 
             ShowBattery(level);

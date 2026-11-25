@@ -11,10 +11,13 @@ namespace WorkFolder.PJH._00.Scripts.UI
         [SerializeField] private VideoPlayer videoPlayer;
         [SerializeField] private CanvasGroup panelCanvas;
 
-        [SerializeField] private VideoClip firstClip;
 
         [SerializeField] private float fadeDuration;
         [SerializeField] private RawImage videoImage;
+        
+        [Header("일차 영상")]
+        
+        
         
         private Sequence cutSequence;
 
@@ -26,10 +29,6 @@ namespace WorkFolder.PJH._00.Scripts.UI
             
         }
 
-        private void Start()
-        {
-            ShowVideo(firstClip);
-        }
 
         public void ShowVideo(VideoClip clip)
         {
@@ -49,7 +48,6 @@ namespace WorkFolder.PJH._00.Scripts.UI
             cutSequence = DOTween.Sequence();
 
             cutSequence.Append(panelCanvas.DOFade(1f, fadeDuration));
-
             cutSequence.AppendCallback(() =>
                 GameManager.Instance.CameraManager.CutSceneNoise());
 
@@ -66,6 +64,7 @@ namespace WorkFolder.PJH._00.Scripts.UI
         private void OnVideoEnd(VideoPlayer player)
         {
             player.Stop();
+            GameManager.Instance.TimeManager.ResetUI();
             panelCanvas.DOFade(0f, fadeDuration);
             panelCanvas.blocksRaycasts = false;
             panelCanvas.interactable = false;

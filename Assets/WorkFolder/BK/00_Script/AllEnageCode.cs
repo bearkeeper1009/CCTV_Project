@@ -16,7 +16,8 @@ namespace WorkFolder.BK._00_Script
        public event Action<int> AllEnageChanged; // 에너지 얻어질때 마다
        public event Action FullMaxEnergy; // 각 일차 할당량 다 채웠을 때
 
-       public int AllEnage {get; private set; }
+       public int AllEnergy {get; private set; }
+       public int AllObservation {get; private set; }
 
        private void Awake()
        {
@@ -33,13 +34,15 @@ namespace WorkFolder.BK._00_Script
 
        private void OnEnable()
        {
-           FullMaxEnergy += GameManager.Instance.DayFade.FadeAndCutScene;
+           FullMaxEnergy += GameManager.Instance.TimeManager.HandleAddDay;
+           FullMaxEnergy += GameManager.Instance.DayManager.DayCutScene;
        }
 
 
        private void OnDestroy()
        {
-           FullMaxEnergy -= GameManager.Instance.DayFade.FadeAndCutScene;
+           FullMaxEnergy -= GameManager.Instance.TimeManager.HandleAddDay;
+           FullMaxEnergy -= GameManager.Instance.DayManager.DayCutScene;
        }
 
 
@@ -57,18 +60,19 @@ namespace WorkFolder.BK._00_Script
        
        public void GetAllEnage(int enage)
        {
-           AllEnage += enage;
+           AllEnergy += enage;
+           AllObservation += enage;
            
-           if (AllEnage >= eachDayEnergy.ToDayEnergy)
+           if (AllEnergy >= eachDayEnergy.ToDayEnergy)
            {
                FullMaxEnergy?.Invoke();
                eachDayEnergy.NextDay();
                Debug.Log(eachDayEnergy.ToDayEnergy);
-               AllEnage = 0;
+               AllEnergy = 0;
            }
            
-           AllEnageChanged?.Invoke(AllEnage);
-           Debug.Log("전체에너지:"+AllEnage);
+           AllEnageChanged?.Invoke(AllEnergy);
+           Debug.Log("전체에너지:"+AllEnergy);
        }
     }
 }
