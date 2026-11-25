@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Net.NetworkInformation;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace WorkFolder.PJH._00.Scripts
+namespace WorkFolder.PJH._00.Scripts.Camera
 {
     public class CameraMove : MonoBehaviour
     {
@@ -24,13 +23,13 @@ namespace WorkFolder.PJH._00.Scripts
         public event Action OnSwichCamera;
 
 
-        private Camera _camera;
+        private UnityEngine.Camera _camera;
         private float _cameraX;
 
 
         private void Awake()
         {
-            _camera = Camera.main;
+            _camera = UnityEngine.Camera.main;
         }
         
         private void Start()
