@@ -11,6 +11,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
 {
     public class CameraManager : MonoBehaviour
     {
+        [Header("카메라 컴포넌트")]
         [SerializeField] private CameraMove _cameraMove;
         [SerializeField] private CameraEffect _cameraEffect;
         
@@ -30,7 +31,11 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         [SerializeField] private float useDuration;
         [SerializeField] private int useAmount;
         
-        private bool isNightVisionON;
+        [Header("슬픈 조니 세팅")]
+        [SerializeField] private SadJonypattern sadJony;
+        private SpriteRenderer jonySprite;
+        
+        public bool IsNightVisionON{get; private set;}
         private CancellationTokenSource _cts;
 
         private void Awake()
@@ -42,7 +47,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             {
                 return;
             }
-
+            jonySprite = sadJony.GetComponent<SpriteRenderer>();
             originalColor = crtSettings.ShadowTint.value;
         }
         
@@ -51,25 +56,30 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         {
             if (crtSettings == null) return;
 
-            isNightVisionON = !isNightVisionON;
+            IsNightVisionON = !IsNightVisionON;
+            jonySprite.enabled = !sadJony.IsPatternAndHide || IsNightVisionON;
 
-            if (isNightVisionON)
+            if (IsNightVisionON)
             {
                 nightIcon.sprite = nightVisionOnSprite;
                 CancelNightVisionTask();
                 _cts = new  CancellationTokenSource();
                 NightVisionUseEle(_cts.Token).Forget();
+
             }
             else
             {
                 nightIcon.sprite = nightVisionOffSprite;
                 CancelNightVisionTask();
+
             }
 
             crtSettings.NightVisionTint.Override(nightVisionColor);
             crtSettings.NightVisionGain.Override(2f);
-            crtSettings.EnableNightVision.Override(isNightVisionON);
+            crtSettings.EnableNightVision.Override(IsNightVisionON);
         }
+
+
         
         private async UniTask NightVisionUseEle(CancellationToken token)
         {
