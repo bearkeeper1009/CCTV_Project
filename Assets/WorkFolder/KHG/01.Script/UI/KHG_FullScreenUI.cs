@@ -1,9 +1,7 @@
 using UnityEngine;
 
-public class KHG_SettingUI : MonoBehaviour
+public class KHG_FullScreenUI : MonoBehaviour
 {
-    [SerializeField] private GameObject settingsPanel;
-
     private bool isWindowed = false;
 
     private void Start()
@@ -16,6 +14,8 @@ public class KHG_SettingUI : MonoBehaviour
         isWindowed = !isWindowed;
 
         Screen.fullScreenMode = FullScreenMode.Windowed;
+        
+
         Debug.Log("창");
     }
     public void ChangeNotMode()
@@ -24,15 +24,5 @@ public class KHG_SettingUI : MonoBehaviour
         Debug.Log("전체");
     }
 
-    public void OpenSettings()
-    {
-        if (settingsPanel != null)
-            settingsPanel.SetActive(true);
-    }
 
-    public void CloseSettings()
-    {
-        if (settingsPanel != null)
-            settingsPanel.SetActive(false);
-    }
 }

@@ -3,46 +3,34 @@ using WorkFolder.BK._00_Script;
 
 public class KHG_CctvMonster : MonoBehaviour
 {
-    [SerializeField] private Transform controlRoom;
-    [SerializeField] private float moveInterval = 3f;
-    [SerializeField] private float observeTime = 8f;
-    [SerializeField] private float waitTime = 20f;
+    [Header("위치 설정")]
+    [SerializeField] private Transform startingPoint;
+    [SerializeField] private Transform[] approachPoints;
+
+    [Header("시간 설정")]
+    [SerializeField] private float unseenTimeToMove = 10f; //10초동안 안보면 움직임
+    [SerializeField] private float observeTimeToReturn = 8f; //이건 알지? 8초동안 보면 시작 지점으로 렛츠고
 
     private BK_MonsterDetecidInCamera cameraDetector;
     private MonsterMove monsterMove;
 
-    private Vector3 startingPosition;
+    private float unseenTimer;
     private float observedTimer;
-    private float moveTimer;
-    private float waitTimer;
-    private bool isWaiting;
+    private int nextPointIndex;
 
     private void Awake()
     {
         cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
         monsterMove = GetComponent<MonsterMove>();
-        startingPosition = transform.position;
 
-        // 기존 랜덤 이동이 새 이동과 겹치지 않게 비활성화
         if (monsterMove != null)
             monsterMove.enabled = false;
     }
 
     private void Update()
     {
-        if (isWaiting)
-        {
-            waitTimer += Time.deltaTime;
-
-            if (waitTimer >= waitTime)
-            {
-                isWaiting = false;
-                waitTimer = 0f;
-                moveTimer = 0f;
-            }
-
+        if (startingPoint == null)
             return;
-        }
 
         bool isObserved =
             cameraDetector != null &&
@@ -50,41 +38,50 @@ public class KHG_CctvMonster : MonoBehaviour
 
         if (isObserved)
         {
-            moveTimer = 0f; // 관측 중에는 관리실 이동 타이머를 멈춤
+            unseenTimer = 0f;
             observedTimer += Time.deltaTime;
 
-            if (observedTimer >= observeTime)
+            if (observedTimer >= observeTimeToReturn)
             {
-                TeleportTo(startingPosition);
+                TeleportTo(startingPoint.position);
 
                 observedTimer = 0f;
-                waitTimer = 0f;
-                isWaiting = true;
+                unseenTimer = 0f;
+                nextPointIndex = 0;
             }
 
             return;
         }
 
-        // 관측이 끊기면 8초 카운트를 다시 시작
         observedTimer = 0f;
 
-        if (controlRoom == null)
+        if (approachPoints == null ||
+            nextPointIndex >= approachPoints.Length)
             return;
 
-        moveTimer += Time.deltaTime;
+        unseenTimer += Time.deltaTime;
 
-        if (moveTimer >= moveInterval)
+        if (unseenTimer >= unseenTimeToMove)
         {
-            TeleportTo(controlRoom.position);
-            moveTimer = 0f;
+            Transform nextPoint = approachPoints[nextPointIndex];
+
+            if (nextPoint != null)
+            {
+                TeleportTo(nextPoint.position);
+                nextPointIndex++;
+            }
+
+            unseenTimer = 0f;
         }
     }
 
-    private void TeleportTo(Vector3 targetPosition)
+    private void TeleportTo(Vector3 position)
     {
         if (monsterMove != null)
-            monsterMove.MonstersMove(targetPosition);
+            monsterMove.MonstersMove(position);
         else
-            transform.position = targetPosition;
+            transform.position = position;
     }
 }
+
+

@@ -1461,6 +1461,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.CameraManager
   _cameraMove: {fileID: 438171312}
   _cameraEffect: {fileID: 2029451059}
+  crtVolume: {fileID: 0}
+  nightVisionColor: {r: 0, g: 0, b: 0, a: 0}
+  nightVisionOnSprite: {fileID: 0}
+  nightVisionOffSprite: {fileID: 0}
+  nightIcon: {fileID: 0}
+  lightVisionColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &517611816
 GameObject:
   m_ObjectHideFlags: 0
@@ -1550,7 +1556,7 @@ SpriteRenderer:
   m_Size: {x: 19.2, y: 10.8}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &557870867
 GameObject:
@@ -1592,13 +1598,17 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 557870867}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e0291b1d700833547bc0da8be12e2490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.DayCutScene
   fadePanel: {fileID: 1103956999}
   fadeDuration: 3
+  dayVideoClip:
+  - {fileID: 32900000, guid: 0d81738fa8dcefd4e9b5ee3e5f747210, type: 3}
+  - {fileID: 32900000, guid: ab0668b657f7de04fac9ea49f2cacf07, type: 3}
+  - {fileID: 32900000, guid: 8e497ad1b7c77ab4088d591796086bc3, type: 3}
 --- !u!114 &557870870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1613,9 +1623,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.GameManager
   <ElectricalManager>k__BackingField: {fileID: 1392415367}
   <TimeManager>k__BackingField: {fileID: 219791687}
-  <DayFade>k__BackingField: {fileID: 557870869}
+  <DayManager>k__BackingField: {fileID: 557870869}
   <SoundManager>k__BackingField: {fileID: 1858332347}
   <CameraManager>k__BackingField: {fileID: 492970850}
+  <VideoManager>k__BackingField: {fileID: 752275554}
 --- !u!1 &561116890
 GameObject:
   m_ObjectHideFlags: 0
@@ -1844,7 +1855,7 @@ SpriteRenderer:
   m_Size: {x: 19.2, y: 10.8}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &667545073
 GameObject:
@@ -2166,7 +2177,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.UI.VideoPanelController
   videoPlayer: {fileID: 752275555}
   panelCanvas: {fileID: 881861825}
-  firstClip: {fileID: 32900000, guid: a71a5d64585ea59498c7214504832aae, type: 3}
   fadeDuration: 1.5
   videoImage: {fileID: 2073041798}
 --- !u!328 &752275555
@@ -2459,7 +2469,7 @@ SpriteRenderer:
   m_Size: {x: 16.72, y: 9.41}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &881861823
 GameObject:
@@ -2752,7 +2762,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3378
+  m_SortingOrder: 173
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3025038500780575291, guid: 665a8e2ca4b391145aaaad269360d2c6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2791,10 +2801,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a61e21c20609e74d826cd975f8130ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KHG_CctvMonster
-  controlRoom: {fileID: 1894463433}
-  moveInterval: 8
-  observeTime: 8
-  waitTime: 20
+  startingPoint: {fileID: 874413868}
+  approachPoints:
+  - {fileID: 651862772}
+  - {fileID: 517611817}
+  - {fileID: 1894463433}
+  unseenTimeToMove: 10
+  observeTimeToReturn: 8
 --- !u!1 &938313091
 GameObject:
   m_ObjectHideFlags: 0
@@ -5331,6 +5344,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c78a8f0772059ec48b24a103033959ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.OnOffMapPanel
+  slideSound: {fileID: 0}
   onoffButton: {fileID: 1571188534}
   moveX: 1213
   duration: 0.3
@@ -6787,7 +6801,7 @@ SpriteRenderer:
   m_Size: {x: 16.72, y: 9.41}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1894463433
 Transform:
