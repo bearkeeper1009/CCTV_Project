@@ -49,7 +49,11 @@ namespace WorkFolder.PJH._00.Scripts.UI
 
             cutSequence.Append(panelCanvas.DOFade(1f, fadeDuration));
             cutSequence.AppendCallback(() =>
-                GameManager.Instance.CameraManager.CutSceneNoise());
+            {
+                GameManager.Instance.CameraManager.CutSceneNoise();
+                GameManager.Instance.StopGame();
+
+            });
 
             cutSequence.AppendInterval(1f);
 
@@ -65,6 +69,7 @@ namespace WorkFolder.PJH._00.Scripts.UI
         {
             player.Stop();
             GameManager.Instance.TimeManager.ResetUI();
+            GameManager.Instance.ResumeGame();
             panelCanvas.DOFade(0f, fadeDuration);
             panelCanvas.blocksRaycasts = false;
             panelCanvas.interactable = false;
