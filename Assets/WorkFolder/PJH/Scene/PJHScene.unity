@@ -2307,16 +2307,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 313879331}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.4285713, y: 1.4285713, z: 1.4285713}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2001616089}
+  m_Father: {fileID: 2135458126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -840, y: -300}
+  m_AnchoredPosition: {x: -1200, y: 227.85712}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &313879333
@@ -2861,7 +2861,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &492847798
 Transform:
   m_ObjectHideFlags: 0
@@ -3200,8 +3200,13 @@ GameObject:
   m_Component:
   - component: {fileID: 547258785}
   - component: {fileID: 547258784}
+  - component: {fileID: 547258789}
+  - component: {fileID: 547258788}
+  - component: {fileID: 547258787}
+  - component: {fileID: 547258786}
+  - component: {fileID: 547258790}
   m_Layer: 0
-  m_Name: image (1)_0
+  m_Name: Sad jony - Monster
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3281,6 +3286,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &547258786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547258783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb356a1857473f438614b6139e5e302, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterGetEnergy
+--- !u!114 &547258787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547258783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04979a40eb219f84d88719b81c5640dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.BK_MonsterHendle
+  monsterData: {fileID: 11400000, guid: 978bdee74fd4616439e0aa53a6125714, type: 2}
+--- !u!114 &547258788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547258783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63606ded66056614d90f0c00cacdb8d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.BK_MonsterGetRisk
+--- !u!114 &547258789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547258783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 084e121b5b5f141428de0054f05e2342, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.BK_MonsterDetecidInCamera
+--- !u!114 &547258790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547258783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17b9fa7a80b4ca44fa219af1f44d56b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SadJonypattern
+  patternTime: 8
 --- !u!1 &548692948
 GameObject:
   m_ObjectHideFlags: 0
@@ -5359,6 +5426,7 @@ MonoBehaviour:
   lightVisionColor: {r: 1, g: 1, b: 1, a: 0}
   useDuration: 1
   useAmount: 1
+  sadJony: {fileID: 547258790}
 --- !u!1 &1188271232
 GameObject:
   m_ObjectHideFlags: 0
@@ -8045,7 +8113,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!328 &1856340930
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -8066,7 +8134,7 @@ VideoPlayer:
   m_AspectRatio: 3
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 3.49
+  m_PlaybackSpeed: 10
   m_AudioOutputMode: 2
   m_TargetAudioSources:
   - {fileID: 0}
@@ -8807,7 +8875,6 @@ RectTransform:
   - {fileID: 1373094272}
   - {fileID: 294502271}
   - {fileID: 551687160}
-  - {fileID: 313879332}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9238,6 +9305,7 @@ RectTransform:
   m_Children:
   - {fileID: 1991234364}
   - {fileID: 548692949}
+  - {fileID: 313879332}
   m_Father: {fileID: 2001616089}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}

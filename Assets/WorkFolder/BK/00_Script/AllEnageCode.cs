@@ -36,6 +36,7 @@ namespace WorkFolder.BK._00_Script
        {
            FullMaxEnergy += GameManager.Instance.TimeManager.HandleAddDay;
            FullMaxEnergy += GameManager.Instance.DayManager.DayCutScene;
+           FullMaxEnergy += GameManager.Instance.ElectricalManager.RefreshElectrical;
        }
 
 
@@ -43,6 +44,7 @@ namespace WorkFolder.BK._00_Script
        {
            FullMaxEnergy -= GameManager.Instance.TimeManager.HandleAddDay;
            FullMaxEnergy -= GameManager.Instance.DayManager.DayCutScene;
+           FullMaxEnergy -= GameManager.Instance.ElectricalManager.RefreshElectrical;
        }
 
 
