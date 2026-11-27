@@ -197,7 +197,7 @@ GameObject:
   m_Component:
   - component: {fileID: 600572400885792556}
   - component: {fileID: 3502145785205756447}
-  - component: {fileID: 8316458934970921992}
+  - component: {fileID: 2264289879440458407}
   m_Layer: 5
   m_Name: Fixbar
   m_TagString: Untagged
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &8316458934970921992
+--- !u!114 &2264289879440458407
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -273,8 +273,8 @@ MonoBehaviour:
   - {fileID: 438316444810136090}
   - {fileID: 6201219040801709249}
   - {fileID: 4804745486041795717}
-  _noise: {fileID: 0}
   _timer: 2000
+  _btn: {fileID: 7445887916425993883}
 --- !u!1 &2155333592338327005
 GameObject:
   m_ObjectHideFlags: 0
@@ -892,7 +892,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8316458934970921992}
+      - m_Target: {fileID: 2264289879440458407}
         m_TargetAssemblyTypeName: WorkFolder.BK._00_Script.FixbarUI, Assembly-CSharp
         m_MethodName: SetGauge
         m_Mode: 1

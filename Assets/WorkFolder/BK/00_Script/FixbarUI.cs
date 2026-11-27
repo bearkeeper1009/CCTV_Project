@@ -10,8 +10,8 @@ namespace WorkFolder.BK._00_Script
     public class FixbarUI : MonoBehaviour
     {
         [SerializeField]private GameObject[] _gauge;
-        [SerializeField]private GameObject _noise;
         [SerializeField] private int _timer = 2000;
+        [SerializeField] private GameObject _btn;
         public CancellationTokenSource _source;
         private bool _cancellToken = false; //토큰 끝남 알아내기
         private int _count = 0;
@@ -39,7 +39,7 @@ namespace WorkFolder.BK._00_Script
                 _source = null;
                 Debug.Log("토큰 사라짐");
                 _count = 0;
-                Destroy(gameObject.transform.parent.gameObject);
+                gameObject.transform.parent.parent.gameObject.SetActive(false);
                 return;
             }
 
@@ -47,6 +47,7 @@ namespace WorkFolder.BK._00_Script
 
         public void SetGauge()
         {
+            _btn.SetActive(false);
             if (_cancellToken == false)
             {
                 OnGauge();

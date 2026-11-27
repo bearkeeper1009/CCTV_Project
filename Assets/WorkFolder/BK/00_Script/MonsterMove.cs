@@ -7,20 +7,21 @@ namespace WorkFolder.BK._00_Script
 {
     public class MonsterMove : MonoBehaviour
     {
-        private BK_MonsterDetecidInCamera _camera;
         public Transform[] points;
         private int count = 0;
         private bool going;
 
-
-        private void Awake()
-        {
-            _camera = GetComponent<BK_MonsterDetecidInCamera>();
-        }
-
+       private float _timer = 0;
+       [SerializeField] private float timeRemaining = 10f;
+        
         private void Update()
         {
-           KeepMove();
+            _timer += Time.deltaTime;
+            if (_timer > timeRemaining)
+            {
+                KeepMove();
+                _timer = 0;
+            }
         }
 
         public void MonstersMove(Vector3 target)
@@ -30,27 +31,17 @@ namespace WorkFolder.BK._00_Script
 
         public void KeepMove()
         {  
-            if (_camera.IsInCameraRange(transform.position) ==  false)
+            count = Random.Range(0, points.Length); 
+            if (transform.position == points[count].position) 
             {
-                if (going == false)
-                {
-                    count = Random.Range(0, points.Length);
-                    going = true;
-                    if (transform.position == points[count].position)
-                    {
-                        count = Random.Range(0, points.Length);
-                        going = false;
-                    }
-                }
-                //transform.DOMove(points[count].position, 2f);
-                else
-                {
-                    transform.position = points[count].position;
-                }
+                /*count = Random.Range(0, points.Length); 
+                transform.position = points[count].position; 
+                going = false; */
+                KeepMove();
             }
             else
             {
-                going = false;
+                transform.position = points[count].position;
             }
         }
 

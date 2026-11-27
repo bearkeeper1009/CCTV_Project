@@ -7,12 +7,13 @@ namespace WorkFolder.BK._00_Script
    {
       private BK_MonsterGetRisk _monsterGetRisk;
       private BK_MonsterHendle _monsterHendle;
-      
-      private bool pattonOn = false;
+
+      public bool pattonOn = false;
       [SerializeField]private GameObject _comingOutWepEffect;
       [SerializeField] private GameObject canvas;
       [SerializeField]private Transform canvasPoint;
-      
+
+      private float timer = 0;
 
 
       private void Awake()
@@ -43,6 +44,16 @@ namespace WorkFolder.BK._00_Script
 
          }*/
          MonsterPattern();
+         if(pattonOn)
+         {
+            timer += Time.deltaTime;
+            if (timer >= 10)
+            {
+               timer = 0;
+               OffPatton();
+               pattonOn = false;
+            }
+         }
 
       }
       
@@ -54,11 +65,12 @@ namespace WorkFolder.BK._00_Script
 
       public void MonsterPattern()
       {
-         if (_monsterGetRisk.Risk >= 100)
+         if (_monsterGetRisk.Risk >= 100&&pattonOn == false)
          {
             Debug.Log("진입");
             Instantiate(_comingOutWepEffect, canvasPoint.position, Quaternion.identity,canvas.transform);  
             OffPatton();
+            pattonOn = true;
          }
       }
    }

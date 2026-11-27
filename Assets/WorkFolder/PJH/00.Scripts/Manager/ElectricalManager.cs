@@ -41,6 +41,11 @@ namespace WorkFolder.PJH._00.Scripts
             }
         }
 
+        public void RefreshElectrical()
+        {
+            CurrentEt = 100;
+        }
+
         public void UseElectrical(int amount)
         {
             CurrentEt -= amount;
