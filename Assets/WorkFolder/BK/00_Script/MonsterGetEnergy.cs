@@ -35,6 +35,8 @@ namespace WorkFolder.BK._00_Script
 
       private void Update()
       {
+         if (!GameManager.Instance.IsGamePlaying) return;
+         
          if (_camera.IsInCameraRange(gameObject.transform.position)) //카메라 안에 들어오다
          {
             if (_cancellToken) //토큰 끝났으면 

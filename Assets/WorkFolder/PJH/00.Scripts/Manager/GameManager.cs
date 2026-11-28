@@ -32,6 +32,17 @@ namespace WorkFolder.PJH._00.Scripts
             }
         }
 
+
+        public void ResumeGame()
+        {
+            IsGamePlaying = true;
+        }
+
+        public void StopGame()
+        {
+            IsGamePlaying = false;
+        }
+
         
     }
 }
