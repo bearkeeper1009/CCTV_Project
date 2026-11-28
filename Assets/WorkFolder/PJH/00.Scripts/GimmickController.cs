@@ -13,16 +13,14 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private TextMeshProUGUI gimmickText;
         [SerializeField] private Button gimmickButton;
         [SerializeField] private Image mapImage; 
+        
+        [Header("기믹 컴포넌트")]
         [SerializeField] private SoundGimmick soundGimmick;
+        [SerializeField] private LightGimmick lightGimmick;
         
         private int currentIndex = 0;
 
 
-        public void LightGimmick()
-        {
-            camText.text = gimmickDatas[0].camNumber;
-            gimmickText.text = gimmickDatas[0].gimmickDescription;
-        }
 
         public void UseGimmick()
         {
@@ -33,9 +31,8 @@ namespace WorkFolder.PJH._00.Scripts
                 case GimmickType.Light:
                     if (selected.targetCameraIndex >= 0)
                     {
-                        GameManager.Instance.CameraManager.TurnOnOffLight(selected.targetCameraIndex);
+                        lightGimmick.TurnOnOffLight(selected.targetCameraIndex);
                     }
-
                     break;
                 
                 case GimmickType.Noise:

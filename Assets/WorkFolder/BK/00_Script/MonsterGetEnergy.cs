@@ -35,8 +35,6 @@ namespace WorkFolder.BK._00_Script
 
       private void Update()
       {
-         if (!GameManager.Instance.IsGamePlaying) return;
-         
          if (_camera.IsInCameraRange(gameObject.transform.position)) //카메라 안에 들어오다
          {
             if (_cancellToken) //토큰 끝났으면 
@@ -57,19 +55,28 @@ namespace WorkFolder.BK._00_Script
 
       public async UniTask GetEnergy() //에너지 획득
       {
+         var token = _source.Token;
+         
+         
          try
          {
-            Debug.Log("유니태스크 진입");
-            await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
-            Energy += _monsterHendle.monsterData.getEnergy; //에너지에 더해주기
-            AllEnageCode.Instance.GetAllEnage(_monsterHendle.monsterData.getEnergy);
-            Debug.Log(Energy);
-            await GetEnergy(); //재귀로 다시 없게 만들기
+            while (!token.IsCancellationRequested)
+            {
+               await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
+               if(!isActiveAndEnabled || !GameManager.Instance.IsGamePlaying)
+                  continue;
+
+               int amount = _monsterHendle.monsterData.getEnergy;
+               Energy += amount;
+               AllEnageCode.Instance.GetAllEnage(amount);
+               //Debug.Log("유니태스크 진입");
+            }
          }
-         catch (OperationCanceledException e)
+         catch (OperationCanceledException) when (token.IsCancellationRequested)
          {
             _cancellToken = true;
-            Debug.Log("끝나다");
+            
+            //Debug.Log("끝나다");
          }
       }
 
