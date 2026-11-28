@@ -1,6 +1,7 @@
 using System;
 using DG.Tweening;
 using UnityEngine;
+using WorkFolder.PJH._00.Scripts;
 
 public class KHG_SettingUI : MonoBehaviour
 {
@@ -21,9 +22,10 @@ public class KHG_SettingUI : MonoBehaviour
     {
         if (settingsPanel != null)
         {
+            settingsPanel.SetActive(true);
             _sequence = DOTween.Sequence();
             _sequence.Append(transform.DOScale(baseScale, OnDuration).SetEase(Ease.OutExpo));
-            settingsPanel.SetActive(true);
+            GameManager.Instance.StopGame();
         }
             
     }
@@ -33,5 +35,6 @@ public class KHG_SettingUI : MonoBehaviour
         _sequence = DOTween.Sequence();
         _sequence.Append(transform.DOScale(targetScale, OffDuration).SetEase(Ease.InExpo));
         _sequence.AppendCallback(() => gameObject.SetActive(false));
+        GameManager.Instance.ResumeGame();
     }
 }

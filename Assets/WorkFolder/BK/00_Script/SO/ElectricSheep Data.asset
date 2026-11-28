@@ -17,7 +17,7 @@ MonoBehaviour:
   monsterIntroduction:
   - "\uBB34\uC11C\uC6CC \u3160\u3160\n"
   getEnergy: 1
-  getRisk: 1
+  getRisk: 10
   energyDelayTime: 1
   riskDelayTime: 1
   monsterSprite: {fileID: -3317855545081385720, guid: d0bbe00b5f106f84d9d33b5aa424a5f3, type: 3}

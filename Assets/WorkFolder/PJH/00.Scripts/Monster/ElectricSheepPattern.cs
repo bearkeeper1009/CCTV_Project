@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -14,7 +15,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         private BK_MonsterDetecidInCamera _cameraDetector;
 
         [SerializeField] private int addDelay, addAmount;
-        private float _currentTime;
+        [SerializeField] private int waitReleaseTime;
         private int _currentElecAmount;
         private int _maxElecAmount = 10;
         private bool _isPattern;
@@ -47,13 +48,17 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         {
             mapGimmickPanel.SetActive(false);
             disturbPanel.SetActive(true);
+            StartCoroutine(WaitRelashPattern());
         }
 
-        private void ReleasePattern()
+        private IEnumerator WaitRelashPattern()
         {
+            yield return new WaitForSeconds(waitReleaseTime);
             mapGimmickPanel.SetActive(true);
             disturbPanel.SetActive(false);
-        }
+            _isPattern = false;
+            _monsterRisk.SetRisk(0);
+        } 
 
         public async UniTask AddElecRoutine()
         {
@@ -90,8 +95,6 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             {
                 _isCharging = false;
             }
-            
-            
         }
     }
 }
