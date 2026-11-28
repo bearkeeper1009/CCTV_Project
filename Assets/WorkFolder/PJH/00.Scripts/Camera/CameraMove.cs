@@ -43,8 +43,8 @@ namespace WorkFolder.PJH._00.Scripts.Camera
         {
             if (newIndex == CurrentCameraIndex) return;
 
-            OnSwichCamera?.Invoke();
             CurrentCameraIndex = Mathf.Clamp(newIndex, 0, backGrounds.Count - 1);
+            OnSwichCamera?.Invoke();
 
             Vector3 targetPos = backGrounds[CurrentCameraIndex].transform.position;
             _camera.transform.position = new Vector3(targetPos.x, targetPos.y, _camera.transform.position.z);

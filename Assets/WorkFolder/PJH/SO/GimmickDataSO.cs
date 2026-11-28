@@ -7,6 +7,14 @@ namespace WorkFolder.PJH.SO
     {
         public Sprite mapSprite;
         public string camNumber;
+        public GimmickType gimmickType;
+        public int targetCameraIndex = -1;
         [TextArea(2, 4)] public string gimmickDescription;
+    }
+
+    public enum GimmickType
+    {
+        Light,
+        Noise
     }
 }
