@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH.SO.GimmickDataSO
   mapSprite: {fileID: 7320845553741354750, guid: 6e9992a6ad5a4964e82c888c2e4a0501, type: 3}
   camNumber: CAM 7
+  gimmickType: 0
+  targetCameraIndex: 6
   gimmickDescription: "\uBE5B"

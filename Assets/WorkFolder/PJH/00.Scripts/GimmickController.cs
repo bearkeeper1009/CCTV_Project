@@ -11,7 +11,9 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private GimmickDataSO[] gimmickDatas;
         [SerializeField] private TextMeshProUGUI camText;
         [SerializeField] private TextMeshProUGUI gimmickText;
+        [SerializeField] private Button gimmickButton;
         [SerializeField] private Image mapImage; 
+        [SerializeField] private SoundGimmick soundGimmick;
         
         private int currentIndex = 0;
 
@@ -20,6 +22,26 @@ namespace WorkFolder.PJH._00.Scripts
         {
             camText.text = gimmickDatas[0].camNumber;
             gimmickText.text = gimmickDatas[0].gimmickDescription;
+        }
+
+        public void UseGimmick()
+        {
+            var selected = gimmickDatas[currentIndex];
+
+            switch (selected.gimmickType)
+            {
+                case GimmickType.Light:
+                    if (selected.targetCameraIndex >= 0)
+                    {
+                        GameManager.Instance.CameraManager.TurnOnOffLight(selected.targetCameraIndex);
+                    }
+
+                    break;
+                
+                case GimmickType.Noise:
+                    soundGimmick.MakeSound();
+                    break;
+            }
         }
 
         public void MoveLeft()
@@ -38,7 +60,6 @@ namespace WorkFolder.PJH._00.Scripts
                 gimmickText.text = gimmickDatas[currentIndex].gimmickDescription;
                 mapImage.sprite = gimmickDatas[currentIndex].mapSprite;
             }
-            
         }
 
         public void MoveRight()
@@ -59,7 +80,5 @@ namespace WorkFolder.PJH._00.Scripts
             }
     }
         
-        
-
     }
 }
