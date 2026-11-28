@@ -40,7 +40,7 @@ namespace WorkFolder.BK._00_Script
        }
 
 
-       private void OnDestroy()
+       private void OnDisable()
        {
            FullMaxEnergy -= GameManager.Instance.TimeManager.HandleAddDay;
            FullMaxEnergy -= GameManager.Instance.DayManager.DayCutScene;
