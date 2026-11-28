@@ -8,8 +8,8 @@ public class KHG_CctvMonster : MonoBehaviour
     [SerializeField] private Transform[] approachPoints;
 
     [Header("시간 설정")]
-    [SerializeField] private float unseenTimeToMove = 10f; //10초동안 안보면 움직임
-    [SerializeField] private float observeTimeToReturn = 8f; //이건 알지? 8초동안 보면 시작 지점으로 렛츠고
+    [SerializeField] private float unseenTimeToMove = 10f;
+    [SerializeField] private float observeTimeToReturn = 8f;
 
     private BK_MonsterDetecidInCamera cameraDetector;
     private MonsterMove monsterMove;
@@ -30,11 +30,21 @@ public class KHG_CctvMonster : MonoBehaviour
     private void Update()
     {
         if (startingPoint == null)
+        {
+            Debug.LogWarning("Starting Point가 연결되지 않았습니다.", this);
             return;
+        }
 
         bool isObserved =
             cameraDetector != null &&
             cameraDetector.IsInCameraRange(transform.position);
+
+        Camera cam = Camera.main;
+        Vector3 viewPos = cam != null
+            ? cam.WorldToViewportPoint(transform.position)
+            : Vector3.zero;
+
+        Debug.Log($"관찰: {isObserved}, 화면 좌표: {viewPos}, 누적 시간: {observedTimer:F1}", this);
 
         if (isObserved)
         {
@@ -48,6 +58,8 @@ public class KHG_CctvMonster : MonoBehaviour
                 observedTimer = 0f;
                 unseenTimer = 0f;
                 nextPointIndex = 0;
+
+                Debug.Log("8초 관찰 완료: 시작 위치로 이동했습니다.", this);
             }
 
             return;
@@ -55,8 +67,7 @@ public class KHG_CctvMonster : MonoBehaviour
 
         observedTimer = 0f;
 
-        if (approachPoints == null ||
-            nextPointIndex >= approachPoints.Length)
+        if (approachPoints == null || nextPointIndex >= approachPoints.Length)
             return;
 
         unseenTimer += Time.deltaTime;
@@ -83,5 +94,3 @@ public class KHG_CctvMonster : MonoBehaviour
             transform.position = position;
     }
 }
-
-

@@ -15,6 +15,7 @@ public class KHG_FullScreenUI : MonoBehaviour
     private void Start()
     {
         Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+        OnFullScreen();
     }
 
     public void OffFullScreen()
