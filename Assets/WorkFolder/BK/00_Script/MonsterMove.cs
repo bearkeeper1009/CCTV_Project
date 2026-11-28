@@ -7,14 +7,16 @@ namespace WorkFolder.BK._00_Script
 {
     public class MonsterMove : MonoBehaviour
     {
+        
         public Transform[] points;
         private int count = 0;
         private bool going;
 
        private float _timer = 0;
        [SerializeField] private float timeRemaining = 10f;
-        
-        private void Update()
+       
+
+       private void Update()
         {
             _timer += Time.deltaTime;
             if (_timer > timeRemaining)

@@ -18,6 +18,9 @@ namespace WorkFolder.BK._00_Script
         private bool _cancellToken = false; //토큰 끝남 알아내기
         private int uniTaskDelayTime = 0; //유니태스크에서 기다리는 시간
 
+        public Action OnPattern;
+        [SerializeField] private int _danger = 100;
+
         private void Awake()
         {
             _camera = GetComponent<BK_MonsterDetecidInCamera>();
@@ -48,6 +51,12 @@ namespace WorkFolder.BK._00_Script
                 _source?.Cancel();
                 _source?.Dispose();
                 _source = null;
+            }
+
+            if (Risk >= _danger)
+            {
+                if(OnPattern == null) return;
+                OnPattern.Invoke();
             }
         }
 

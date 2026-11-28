@@ -334,6 +334,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1092509624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &455920456 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1065234155230501377, guid: a380f273188f7d040ab8fa21ff555465, type: 3}
+  m_PrefabInstance: {fileID: 7629054733649640347}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1059518264
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,6 +517,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63606ded66056614d90f0c00cacdb8d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BK_MonsterGetRisk
+  _danger: 100
 --- !u!114 &1092509629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -526,7 +532,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BK_NoSignalPatton
   pattonOn: 0
   _comingOutWepEffect: {fileID: 998498631337240348, guid: 50838049a6cdca94f8496e1b5624f230, type: 3}
-  canvas: {fileID: 0}
+  canvas: {fileID: 455920456}
   canvasPoint: {fileID: 2144496315}
 --- !u!1 &1409439726
 GameObject:

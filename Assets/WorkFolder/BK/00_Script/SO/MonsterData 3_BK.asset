@@ -17,6 +17,6 @@ MonoBehaviour:
   monsterIntroduction: []
   getEnergy: 1
   getRisk: 100
-  energyDelayTime: 1
+  energyDelayTime: 10
   riskDelayTime: 1
   monsterSprite: {fileID: 0}
