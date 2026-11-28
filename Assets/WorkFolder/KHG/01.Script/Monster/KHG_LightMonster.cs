@@ -1,15 +1,11 @@
 using UnityEngine;
+using WorkFolder.PJH._00.Scripts;
 
 public class KHG_LightMonster : MonoBehaviour
 {
-    [Header("빛 설정")]
-    [SerializeField] private Light targetLight;
-    [SerializeField] private float darkIntensityThreshold = 0.5f;
-
-    [Header("위험도 설정")]
     [SerializeField] private int riskPerInterval = 1;
     [SerializeField] private int darkRiskMultiplier = 2;
-    [SerializeField] private float riskIntervalSeconds = 1f;
+    [SerializeField] private float riskSeconds = 1f;
     [SerializeField] private int maxRisk = 100;
 
     public int Risk { get; private set; }
@@ -18,31 +14,33 @@ public class KHG_LightMonster : MonoBehaviour
 
     private void Update()
     {
-        if (targetLight == null)
+        if (riskSeconds <= 0f)
             return;
 
         timer += Time.deltaTime;
 
-        if (timer >= riskIntervalSeconds)
+        if (timer >= riskSeconds)
         {
-            timer -= riskIntervalSeconds;
+            timer -= riskSeconds;
             AddRisk();
         }
     }
 
     private void AddRisk()
     {
-        int amount = riskPerInterval;
-
-        // 조명이 꺼져 있거나 어두우면 위험도가 더 빨리 오른다.
-        if (!targetLight.enabled ||
-            targetLight.intensity < darkIntensityThreshold)
+        if (GameManager.Instance == null ||
+            GameManager.Instance.CameraManager == null)
         {
-            amount *= darkRiskMultiplier;
+            return;
         }
 
+        int amount = riskPerInterval;
+
+        if (!GameManager.Instance.CameraManager.IsNightVisionON)
+            amount *= darkRiskMultiplier;
+
         Risk = Mathf.Min(Risk + amount, maxRisk);
-        Debug.Log("KHG 몬스터 위험도: " + Risk);
+        Debug.Log("몬스터 위험도: " + Risk);
     }
 
     public void SetRisk(int value)
