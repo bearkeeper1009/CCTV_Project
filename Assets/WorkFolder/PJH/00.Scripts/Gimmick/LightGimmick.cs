@@ -1,11 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using TMPro;
 using UnityEngine;
 
-namespace WorkFolder.PJH._00.Scripts
+namespace WorkFolder.PJH._00.Scripts.Gimmick
 {
     public class LightGimmick : MonoBehaviour
     {
@@ -16,7 +15,6 @@ namespace WorkFolder.PJH._00.Scripts
         private readonly Dictionary<int, CancellationTokenSource> lightTasks = new(); //AI 사용했음
         public event Action OnLightChanged;
         public bool IsLightOn(int cameraIndex) => lightTasks.ContainsKey(cameraIndex);
-        [SerializeField] private TextMeshProUGUI gimmickText;
         
         
         
@@ -51,17 +49,6 @@ namespace WorkFolder.PJH._00.Scripts
                 lightCts = new  CancellationTokenSource();
                 lightTasks.Add(targetCameraIndex, lightCts);
                 LightVisionUseEle(lightCts.Token).Forget();
-            }
-            
-            if (IsLightOn(targetCameraIndex))
-            {
-                gimmickText.text = $"CAM {targetCameraIndex + 1} 조명 ON";
-                Debug.Log("ON");
-            }
-            else
-            {
-                gimmickText.text = $"CAM {targetCameraIndex + 1} 조명 OFF";
-                Debug.Log("OFF");
             }
             
             OnLightChanged?.Invoke();

@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using WorkFolder.BK._00_Script;
 
 namespace WorkFolder.PJH._00.Scripts.Monster
@@ -10,6 +12,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         private BK_MonsterGetRisk _monsterRisk;
         private MonsterGetEnergy _monsterGetEnergy;
         private BK_MonsterDetecidInCamera _cameraDetector;
+        private MonsterMoveV2 monsterMoveV2;
         private SpriteRenderer _jony;
         private float _currentTime;
 
@@ -19,8 +22,21 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         {
             _monsterRisk = GetComponent<BK_MonsterGetRisk>();
             _cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
-            _jony = GetComponent<SpriteRenderer>();
+            _jony = GetComponentInChildren<SpriteRenderer>();
             _monsterGetEnergy = GetComponent<MonsterGetEnergy>();
+            monsterMoveV2 = GetComponent<MonsterMoveV2>();
+        }
+
+        private void OnEnable()
+        {
+            monsterMoveV2.OnDead += HandleDead;
+            monsterMoveV2.CanBeWatched = CanBeSeen;
+        }
+
+        private void OnDisable()
+        {
+            monsterMoveV2.OnDead -= HandleDead;
+            monsterMoveV2.CanBeWatched = null;
         }
 
         private void Update()
@@ -40,6 +56,12 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
             IsPatternAndHide = true;
             _monsterGetEnergy.enabled = false;   
+        }
+
+        private bool CanBeSeen()
+        {
+            return !IsPatternAndHide
+                   || GameManager.Instance.CameraManager.IsNightVisionON;
         }
 
         private void ReleasePattern(bool isNightVisionOn)
@@ -63,6 +85,13 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             _currentTime = 0f;
             _monsterRisk.SetRisk(0);
             _monsterGetEnergy.enabled = true;
+        }
+
+
+        private void HandleDead()
+        {
+            Debug.Log("조니죠스타가 죽었어 ㅅㅂ ㅠㅠㅠㅠ");
+            SceneManager.LoadScene(3);
         }
     }
 }

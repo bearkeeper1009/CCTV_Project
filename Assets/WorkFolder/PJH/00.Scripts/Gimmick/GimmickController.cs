@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using WorkFolder.PJH.SO;
 
-namespace WorkFolder.PJH._00.Scripts
+namespace WorkFolder.PJH._00.Scripts.Gimmick
 {
     public class GimmickController : MonoBehaviour
     {
@@ -20,6 +20,20 @@ namespace WorkFolder.PJH._00.Scripts
         
         private int currentIndex = 0;
 
+        private void OnEnable()
+        {
+            if (lightGimmick != null)
+                lightGimmick.OnLightChanged += RefreshSelectedGimmick;
+
+            RefreshSelectedGimmick();
+        }
+
+        private void OnDisable()
+        {
+            if (lightGimmick != null)
+                lightGimmick.OnLightChanged -= RefreshSelectedGimmick;
+        }
+
 
 
         public void UseGimmick()
@@ -29,7 +43,7 @@ namespace WorkFolder.PJH._00.Scripts
             switch (selected.gimmickType)
             {
                 case GimmickType.Light:
-                    if (selected.targetCameraIndex >= 0)
+                    if (lightGimmick != null && selected.targetCameraIndex >= 0)
                     {
                         lightGimmick.TurnOnOffLight(selected.targetCameraIndex);
                     }
@@ -45,37 +59,35 @@ namespace WorkFolder.PJH._00.Scripts
         {
             currentIndex--;
             if (currentIndex < 0)
-            {
                 currentIndex = gimmickDatas.Length - 1;
-                camText.text = gimmickDatas[currentIndex].camNumber;
-                gimmickText.text = gimmickDatas[currentIndex].gimmickDescription;
-                mapImage.sprite = gimmickDatas[currentIndex].mapSprite;
-            }
-            else
-            {
-                camText.text = gimmickDatas[currentIndex].camNumber;
-                gimmickText.text = gimmickDatas[currentIndex].gimmickDescription;
-                mapImage.sprite = gimmickDatas[currentIndex].mapSprite;
-            }
+
+            RefreshSelectedGimmick();
         }
 
         public void MoveRight()
         {
             currentIndex++;
             if (currentIndex >= gimmickDatas.Length)
-            {
                 currentIndex = 0;
-                camText.text = gimmickDatas[currentIndex].camNumber;
-                gimmickText.text = gimmickDatas[currentIndex].gimmickDescription;
-                mapImage.sprite = gimmickDatas[currentIndex].mapSprite;
-            }
-            else
+
+            RefreshSelectedGimmick();
+        }
+
+        private void RefreshSelectedGimmick()
+        {
+            var selected = gimmickDatas[currentIndex];
+            camText.text = selected.camNumber;
+            mapImage.sprite = selected.mapSprite;
+
+            if (selected.gimmickType == GimmickType.Light
+                && lightGimmick != null && selected.targetCameraIndex >= 0)
             {
-                camText.text = gimmickDatas[currentIndex].camNumber;
-                gimmickText.text = gimmickDatas[currentIndex].gimmickDescription;
-                mapImage.sprite = gimmickDatas[currentIndex].mapSprite;
+                string state = lightGimmick.IsLightOn(selected.targetCameraIndex) ? "ON" : "OFF";
+                gimmickText.text = $"{selected.camNumber} 조명 {state}";
+                return;
             }
-    }
-        
+
+            gimmickText.text = selected.gimmickDescription;
+        }
     }
 }

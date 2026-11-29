@@ -62,7 +62,6 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         public async UniTask AddElecRoutine()
         {
-            
             var token = _source.Token;
 
             try

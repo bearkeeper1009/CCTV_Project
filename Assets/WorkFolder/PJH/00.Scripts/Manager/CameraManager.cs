@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 using WorkFolder.PJH._00.Scripts.Camera;
+using WorkFolder.PJH._00.Scripts.Gimmick;
 using WorkFolder.PJH._00.Scripts.Monster;
 
 namespace WorkFolder.PJH._00.Scripts.Manager
@@ -63,7 +64,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             {
                 return;
             }
-            jonySprite = sadJony.GetComponent<SpriteRenderer>();
+            jonySprite = sadJony.GetComponentInChildren<SpriteRenderer>();
             originalColor = crtSettings.ShadowTint.value;
         }
 
