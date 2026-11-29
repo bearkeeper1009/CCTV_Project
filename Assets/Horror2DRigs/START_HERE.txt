@@ -4,6 +4,8 @@ Horror Characters 2D Rigs
 2. Assets/Horror2DRigs/Preview.unity를 열고 Play를 누릅니다. 2초 뒤 위협 동작이 시작되고 6.5초에 대기로 돌아갑니다.
 3. 프로젝트에 배치하려면 Characters의 각 폴더에서 .prefab을 씬으로 끌어 놓으세요.
 
+새로 추가된 캐릭터는 Characters/08_AntennaFigure/08_AntennaFigure.prefab에 있습니다.
+
 각 프리팹의 Model 오브젝트에 Generic Animator가 있습니다. 게임 코드에서 정수 위험도를
 보낼 때 animator.SetInteger("Danger", danger); 를 사용합니다. 기본값은 0입니다.
 100 이상이면 Threat_Enter가 한 번 재생되고 Threat_Loop이 이어집니다. 100 미만으로 내려가면
