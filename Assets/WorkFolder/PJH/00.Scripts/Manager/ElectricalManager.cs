@@ -18,6 +18,11 @@ namespace WorkFolder.PJH._00.Scripts
         private int _currentEtLevel;
 
 
+        private void Start()
+        {
+            CurrentEt = 90;
+        }
+
         private void Update()
         {
             CurrentEt = Mathf.Clamp(CurrentEt, 0, 100);
@@ -49,6 +54,12 @@ namespace WorkFolder.PJH._00.Scripts
         public void UseElectrical(int amount)
         {
             CurrentEt -= amount;
+        }
+        
+        //전기양 기믹
+        public void AddElectrical(int amount)
+        {
+            CurrentEt += amount;
         }
     }
 }

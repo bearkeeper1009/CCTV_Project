@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7fc946434d2aea44bc829fd2596dd37, type: 3}
-  m_Name: MonsterData 03
-  m_EditorClassIdentifier: Assembly-CSharp::MonsterData
-  monsterID: 3
-  monsterName: "\uC2AC\uD508 \uC870\uB2C8"
+  m_Name: ElectricSheep Data
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterData
+  monsterID: 2
+  monsterName: "\uC804\uAE30\uC591"
   monsterIntroduction:
-  - "\uC2AC\uD508 \uC870\uB2C8\uC774\uB2E4\n"
-  getEnergy: 0
+  - "\uBB34\uC11C\uC6CC \u3160\u3160\n"
+  getEnergy: 1
   getRisk: 10
-  energyDelayTime: 0
+  energyDelayTime: 1
   riskDelayTime: 1
-  monsterSprite: {fileID: 3310002292416464744, guid: 6f5c33ed5ea88e049a75b932ad24890b, type: 3}
+  monsterSprite: {fileID: -3317855545081385720, guid: d0bbe00b5f106f84d9d33b5aa424a5f3, type: 3}

@@ -1,62 +1,68 @@
 using UnityEngine;
 using WorkFolder.BK._00_Script;
-using WorkFolder.PJH._00.Scripts;
 
-public class SadJonypattern : MonoBehaviour, IMonster
+namespace WorkFolder.PJH._00.Scripts.Monster
 {
-    [SerializeField] private float patternTime = 8f;
-
-    private BK_MonsterGetRisk monsterRisk;
-    private BK_MonsterDetecidInCamera cameraDetector;
-    private SpriteRenderer jony;
-    private float currentTime;
-
-    public bool IsPatternAndHide { get; private set; }
-
-    private void Awake()
+    public class SadJonypattern : MonoBehaviour, IMonster
     {
-        monsterRisk = GetComponent<BK_MonsterGetRisk>();
-        cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
-        jony = GetComponent<SpriteRenderer>();
-    }
+        [SerializeField] private float patternTime = 8f;
 
-    private void Update()
-    {
-        bool isNightVisionOn = GameManager.Instance.CameraManager.IsNightVisionON;
+        private BK_MonsterGetRisk _monsterRisk;
+        private MonsterGetEnergy _monsterGetEnergy;
+        private BK_MonsterDetecidInCamera _cameraDetector;
+        private SpriteRenderer _jony;
+        private float _currentTime;
 
-        MonsterPattern();
-        ReleasePattern(isNightVisionOn);
+        public bool IsPatternAndHide { get; private set; }
 
-        jony.enabled = !IsPatternAndHide || isNightVisionOn;
-    }
-
-    public void MonsterPattern()
-    {
-        if (IsPatternAndHide || monsterRisk.Risk < 100)
-            return;
-
-        IsPatternAndHide = true;
-    }
-
-    private void ReleasePattern(bool isNightVisionOn)
-    {
-        bool isObserving = IsPatternAndHide
-                           && isNightVisionOn
-                           && cameraDetector.IsInCameraRange(transform.position);
-
-        if (!isObserving)
+        private void Awake()
         {
-            currentTime = 0f;
-            return;
+            _monsterRisk = GetComponent<BK_MonsterGetRisk>();
+            _cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
+            _jony = GetComponent<SpriteRenderer>();
+            _monsterGetEnergy = GetComponent<MonsterGetEnergy>();
         }
 
-        currentTime += Time.deltaTime;
+        private void Update()
+        {
+            bool isNightVisionOn = GameManager.Instance.CameraManager.IsNightVisionON;
 
-        if (currentTime < patternTime)
-            return;
+            MonsterPattern();
+            ReleasePattern(isNightVisionOn);
 
-        IsPatternAndHide = false;
-        currentTime = 0f;
-        monsterRisk.SetRisk(0);
+            _jony.enabled = !IsPatternAndHide || isNightVisionOn;
+        }
+
+        public void MonsterPattern()
+        {
+            if (IsPatternAndHide || _monsterRisk.Risk < 100)
+                return;
+
+            IsPatternAndHide = true;
+            _monsterGetEnergy.enabled = false;   
+        }
+
+        private void ReleasePattern(bool isNightVisionOn)
+        {
+            bool isObserving = IsPatternAndHide
+                               && isNightVisionOn
+                               && _cameraDetector.IsInCameraRange(transform.position);
+
+            if (!isObserving)
+            {
+                _currentTime = 0f;
+                return;
+            }
+
+            _currentTime += Time.deltaTime;
+
+            if (_currentTime < patternTime)
+                return;
+
+            IsPatternAndHide = false;
+            _currentTime = 0f;
+            _monsterRisk.SetRisk(0);
+            _monsterGetEnergy.enabled = true;
+        }
     }
 }

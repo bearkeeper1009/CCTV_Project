@@ -8,14 +8,16 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 using WorkFolder.PJH._00.Scripts.Camera;
+using WorkFolder.PJH._00.Scripts.Monster;
 
 namespace WorkFolder.PJH._00.Scripts.Manager
 {
     public class CameraManager : MonoBehaviour
     {
-        [Header("카메라 컴포넌트")]
+        [Header("컴포넌트")]
         [SerializeField] private CameraMove _cameraMove;
         [SerializeField] private CameraEffect _cameraEffect;
+        [SerializeField] private LightGimmick lightGimmick;
         
         
         [Header("CRT 세팅")]
@@ -39,14 +41,13 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         public bool IsNightVisionON {get; private set;}
         private CancellationTokenSource nightCts;
         
-        [Header("빛 세팅")]
+        [Header("빛 기믹")]
         [SerializeField] private Color lightVisionColor;
-
-        private readonly Dictionary<int, CancellationTokenSource> lightTasks = new(); //AI 사용했음
-        public bool IsLightVisionON => lightTasks.ContainsKey(_cameraMove.CurrentCameraIndex);
-        [SerializeField] private float lightUseDuration;
-        [SerializeField] private int lightUseAmount;
         [SerializeField, Range(0.1f, 8f)] private float lightVisionGain = 3f;
+        
+        
+        
+
         
         
         
@@ -56,6 +57,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         {
             _cameraMove.OnSwichCamera += _cameraEffect.NoiseEffect;
             _cameraMove.OnSwichCamera += RefeshVisionEffect;
+            lightGimmick.OnLightChanged += RefeshVisionEffect;
             if (crtVolume == null ||
                 !crtVolume.profile.TryGet(out crtSettings))
             {
@@ -92,29 +94,14 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             RefeshVisionEffect();
         }
 
-        public void TurnOnOffLight(int targetCameraIndex) //AI 사용했음
-        {
-            if (lightTasks.TryGetValue(targetCameraIndex, out var lightCts))
-            {
-                lightTasks.Remove(targetCameraIndex);
-                lightCts.Cancel();
-                lightCts.Dispose();
-            }
-            else
-            {
-                lightCts = new  CancellationTokenSource();
-                lightTasks.Add(targetCameraIndex, lightCts);
-                LightVisionUseEle(lightCts.Token).Forget();
-            }
-            
-            RefeshVisionEffect();
-        }
+        
 
         private void RefeshVisionEffect() //AI 사용했음
         {
             if(crtSettings == null) return;
 
-            bool isCurrentCameraLit = IsLightVisionON;
+            bool isCurrentCameraLit = lightGimmick != null 
+                && lightGimmick.IsLightOn(_cameraMove.CurrentCameraIndex);
             Color tint = isCurrentCameraLit ? lightVisionColor : nightVisionColor;
             
             crtSettings.NightVisionTint.Override(tint);
@@ -138,21 +125,6 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             }
         }
 
-        private async UniTask LightVisionUseEle(CancellationToken token)
-        {
-            using var  linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, 
-                this.GetCancellationTokenOnDestroy());
-            
-            var linkedToken = linkedCts.Token;
-
-            while (!linkedToken.IsCancellationRequested)
-            {
-                await UniTask.Delay(TimeSpan.FromSeconds(lightUseDuration), cancellationToken:linkedToken);
-                GameManager.Instance.ElectricalManager.UseElectrical(lightUseAmount);
-                Debug.Log("빛 되는중");
-                
-            }
-        }
 
         private void CancelNightVisionTask()
         {
@@ -169,14 +141,9 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         {
             _cameraMove.OnSwichCamera -= _cameraEffect.NoiseEffect;
             _cameraMove.OnSwichCamera -= RefeshVisionEffect;
+            lightGimmick.OnLightChanged -= RefeshVisionEffect;
             CancelNightVisionTask();
-
-            foreach (var cts in lightTasks.Values)
-            {
-                cts.Cancel();
-                cts.Dispose();
-            }
-            lightTasks.Clear();
+            
         }
 
         public void CutSceneNoise()
