@@ -44,13 +44,12 @@ namespace WorkFolder.BK._00_Script
 
          }*/
          MonsterPattern();
-         if(pattonOn)
+         if(pattonOn&&_monsterGetRisk.Risk>=100)
          {
             timer += Time.deltaTime;
             if (timer >= 10)
             {
                timer = 0;
-               OffPatton();
                pattonOn = false;
             }
          }
@@ -69,7 +68,6 @@ namespace WorkFolder.BK._00_Script
          {
             Debug.Log("진입");
             Instantiate(_comingOutWepEffect, canvasPoint.position, Quaternion.identity,canvas.transform);  
-            OffPatton();
             pattonOn = true;
          }
       }

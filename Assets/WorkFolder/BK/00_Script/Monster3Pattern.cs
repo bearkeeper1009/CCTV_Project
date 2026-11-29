@@ -14,6 +14,8 @@ namespace WorkFolder.BK._00_Script
      private bool onPatton = false;
      private Action OnPattern;
 
+     private bool onOffFu;//내가 왜 이걸 하고 있더라 힘들다
+
      public float timer;
      
 
@@ -33,17 +35,23 @@ namespace WorkFolder.BK._00_Script
          {
              OnPattern.Invoke();
              _risk.SetRisk(0);
+             onOffFu = true;
              return;
          }
-         timer += Time.deltaTime;
+
+         if (onOffFu)
+         { 
+             timer += Time.deltaTime;   
+         }
          if (timer >= 30)
          {
              foreach (Button button in buttons)
              {
                  button.onClick.RemoveListener(Test);
              }
-
+             _risk.SetRisk(0);
              timer = 0;
+             onOffFu = false;
          }
      }
      private void OnDisable()
