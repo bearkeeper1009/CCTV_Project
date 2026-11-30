@@ -18,38 +18,63 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
         
         
         
-        private async UniTask LightVisionUseEle(CancellationToken token)
+        private async UniTask LightVisionUseEle(int targetCameraIndex, CancellationToken token)
         {
             using var  linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, 
                 this.GetCancellationTokenOnDestroy());
             
             var linkedToken = linkedCts.Token;
+            var electrical = GameManager.Instance.ElectricalManager;
 
-            while (!linkedToken.IsCancellationRequested)
+            try
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(lightUseDuration), cancellationToken:linkedToken);
-                GameManager.Instance.ElectricalManager.UseElectrical(lightUseAmount);
-                Debug.Log("빛 되는중");
+                while (!linkedToken.IsCancellationRequested)
+                {
+                    await UniTask.Delay(TimeSpan.FromSeconds(lightUseDuration), cancellationToken:linkedToken);
+                    if(electrical.CanUseElectrical())
+                        electrical.UseElectrical(lightUseAmount);
+
+                    if (!electrical.CanUseElectrical())
+                    {
+                        TurnOffLight(targetCameraIndex);
+                        return;
+                    }
+                    
                 
+                }
             }
+            catch (OperationCanceledException) when  (linkedToken.IsCancellationRequested)
+            {
+            }
+            
         }
         
         public void TurnOnOffLight(int targetCameraIndex) //AI 사용했음
         {
-            
-            
-            if (lightTasks.TryGetValue(targetCameraIndex, out var lightCts))
+            if (IsLightOn(targetCameraIndex))
             {
-                lightTasks.Remove(targetCameraIndex);
-                lightCts.Cancel();
-                lightCts.Dispose();
+                TurnOffLight(targetCameraIndex);
+                return;
             }
-            else
-            {
-                lightCts = new  CancellationTokenSource();
-                lightTasks.Add(targetCameraIndex, lightCts);
-                LightVisionUseEle(lightCts.Token).Forget();
-            }
+
+            if (!GameManager.Instance.ElectricalManager.CanUseElectrical())
+                return;
+            
+            var cts = new  CancellationTokenSource();
+            lightTasks.Add(targetCameraIndex, cts);
+            
+            LightVisionUseEle(targetCameraIndex, cts.Token).Forget();
+            OnLightChanged?.Invoke();
+        }
+
+        private void TurnOffLight(int targetCameraIndex)
+        {
+            if (!lightTasks.TryGetValue(targetCameraIndex, out var cts))
+                return;
+            
+            lightTasks.Remove(targetCameraIndex);
+            cts.Cancel();
+            cts.Dispose();
             
             OnLightChanged?.Invoke();
         }

@@ -25,6 +25,10 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         [SerializeField] private GameObject mapGimmickPanel;
         [SerializeField] private GameObject disturbPanel;
+        
+        [Header("사운드")]
+        [SerializeField] private AudioClip patternStartSFX;
+        [SerializeField] private AudioClip patternEndSFX;
 
         private void Awake()
         {
@@ -46,6 +50,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         public void MonsterPattern()
         {
+            GameManager.Instance.SoundManager.PlaySfx(patternStartSFX);
             mapGimmickPanel.SetActive(false);
             disturbPanel.SetActive(true);
             StartCoroutine(WaitRelashPattern());
@@ -56,6 +61,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             yield return new WaitForSeconds(waitReleaseTime);
             mapGimmickPanel.SetActive(true);
             disturbPanel.SetActive(false);
+            GameManager.Instance.SoundManager.PlaySfx(patternEndSFX);
             _isPattern = false;
             _monsterRisk.SetRisk(0);
         } 
