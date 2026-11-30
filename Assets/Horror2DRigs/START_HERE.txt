@@ -4,14 +4,20 @@ Horror Characters 2D Rigs
 2. Assets/Horror2DRigs/Preview.unity를 열고 Play를 누릅니다. 2초 뒤 위협 동작이 시작되고 6.5초에 대기로 돌아갑니다.
 3. 프로젝트에 배치하려면 Characters의 각 폴더에서 .prefab을 씬으로 끌어 놓으세요.
 
-새로 추가된 캐릭터는 Characters/08_AntennaFigure/08_AntennaFigure.prefab에 있습니다.
+기도와 찬양의 두 자세를 가진 새 캐릭터는 Characters/09_Cantor/09_Cantor.prefab입니다.
+09번은 기본 상태에서 고개와 손의 자세를 유지하며 손가락과 옷단이 미세하게 움직입니다.
+위험도 100부터 두 팔을 든 자세로 바뀌어 찬양 동작을 반복합니다.
+
+10_WatchfulEye는 두 눈 이미지를 사용합니다. 위험도 100부터 위아래 눈꺼풀이 움직여
+홍채가 드러나며, 100 미만이면 다시 감깁니다. Threat_Enter와 Threat_Exit의 Opening
+곡선을 편집해 눈을 뜨고 감는 타이밍을 바꿀 수 있습니다.
 
 각 프리팹의 Model 오브젝트에 Generic Animator가 있습니다. 게임 코드에서 정수 위험도를
 보낼 때 animator.SetInteger("Danger", danger); 를 사용합니다. 기본값은 0입니다.
 100 이상이면 Threat_Enter가 한 번 재생되고 Threat_Loop이 이어집니다. 100 미만으로 내려가면
 Idle_Loop으로 돌아갑니다. 샘플 씬의 카메라만 예시 위험도를 자동으로 보냅니다.
 
-세 개의 .anim은 Animation 창에서 수정할 수 있습니다. 씬에 놓은 프리팹의 Model을
+.anim 클립은 Animation 창에서 수정할 수 있습니다. 씬에 놓은 프리팹의 Model을
 선택하고 Animation 창에서 새 클립을 만들어 본 Transform에 키프레임을 넣으세요.
 별도 카메라를 쓰는 경우 캐릭터는 XY 평면으로 배치하고 카메라를 -Z 쪽에 둡니다.
 
