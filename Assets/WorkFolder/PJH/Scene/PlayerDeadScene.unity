@@ -426,9 +426,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.DeadSceneController
   audioSource: {fileID: 944414686}
-  buttonClip: {fileID: 8300000, guid: d8e5d6992c91db9458a4da3c9cbabd74, type: 3}
-  panelGroup: {fileID: 0}
-  fadeDuration: 2
+  buttonClip: {fileID: 8300000, guid: 99524ea24fe94404fbff672f6ca926e6, type: 3}
   topPanel: {fileID: 1148111936}
   bottomPanel: {fileID: 1207406437}
   moveDuration: 0.5
@@ -446,7 +444,7 @@ AudioSource:
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
-  m_Pitch: 1
+  m_Pitch: 2
   Loop: 0
   Mute: 0
   Spatialize: 0

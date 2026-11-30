@@ -47,12 +47,6 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         [SerializeField, Range(0.1f, 8f)] private float lightVisionGain = 3f;
         
         
-        
-
-        
-        
-        
-        
 
         private void Awake()
         {
@@ -72,27 +66,23 @@ namespace WorkFolder.PJH._00.Scripts.Manager
 
         public void NightVisionOnOff()
         {
-            if (crtSettings == null) return;
-
-            IsNightVisionON = !IsNightVisionON;
-            jonySprite.enabled = !sadJony.IsPatternAndHide || IsNightVisionON;
-
             if (IsNightVisionON)
             {
-                nightIcon.sprite = nightVisionOnSprite;
-                CancelNightVisionTask();
-                nightCts = new  CancellationTokenSource();
-                NightVisionUseEle(nightCts.Token).Forget();
-
-            }
-            else
-            {
-                nightIcon.sprite = nightVisionOffSprite;
-                CancelNightVisionTask();
-
+                TurnOffNightVision();
+                return;
             }
 
+            if (crtSettings == null ||
+                !GameManager.Instance.ElectricalManager.CanUseElectrical())
+                return;
+
+            IsNightVisionON = true;
+            nightIcon.sprite = nightVisionOnSprite;
+            jonySprite.enabled = true;
             RefeshVisionEffect();
+
+            nightCts = new CancellationTokenSource();
+            NightVisionUseEle(nightCts.Token).Forget();
         }
 
         
@@ -110,20 +100,44 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             crtSettings.EnableNightVision.Override(isCurrentCameraLit || IsNightVisionON);
         }
 
+        private void TurnOffNightVision()
+        {
+            IsNightVisionON = false;
+            nightIcon.sprite = nightVisionOffSprite;
+            jonySprite.enabled = !sadJony.IsPatternAndHide;
+            
+            RefeshVisionEffect();
+            CancelNightVisionTask();
+        }
+
 
         private async UniTask NightVisionUseEle(CancellationToken token)
         {
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token,
                 this.GetCancellationTokenOnDestroy());
-            
             var linkedToken = linkedCts.Token;
+            
+            var electrical = GameManager.Instance.ElectricalManager;
 
             while (!linkedToken.IsCancellationRequested)
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(nightUseDuration), cancellationToken:linkedToken);
-                GameManager.Instance.ElectricalManager.UseElectrical(nightUseAmount);
-                Debug.Log("야간투시 되는중");
+                await UniTask.Delay(
+                    TimeSpan.FromSeconds(nightUseDuration),
+                    cancellationToken: linkedToken);
+
+                // 기다리는 동안 다른 기능이 전력을 다 썼을 수 있음
+                if (electrical.CanUseElectrical())
+                    electrical.UseElectrical(nightUseAmount);
+
+                // 이번 차감으로 0이 된 경우도 여기서 바로 처리
+                if (!electrical.CanUseElectrical())
+                {
+                    TurnOffNightVision();
+                    return;
+                }
             }
+
+           
         }
 
 
