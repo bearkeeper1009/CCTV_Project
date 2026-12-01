@@ -28,7 +28,8 @@ namespace WorkFolder.BK._00_Script
         private static readonly List<MonsterMoveV2> allMonsters = new List<MonsterMoveV2>();
         private static readonly List<int> freeCams = new List<int>();
 
-        // 평소 랜덤 이동용 인접 카메라 표
+        // 평소 랜덤 이동용 인접 카메라 표 이것이 왜 하드코딩인줄 아는 데스와?
+        // that it is 그 칸 마다마다 이동 경로 so 이것은 만약에 4칸에서 위험도 100이 되면 5 6 2를 통해서 8로 향하는 고정된 위치로만 이동하는 레전드 하드 코딩 데스ㅋㅋㅋㅋ
         private static readonly int[][] links =
         {
             new int[] { },
