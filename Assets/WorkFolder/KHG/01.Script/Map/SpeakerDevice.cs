@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using WorkFolder.PJH._00.Scripts;
 using WorkFolder.BK._00_Script;
@@ -10,15 +9,12 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
 
     [Header("Power")]
     [SerializeField] private ElectricalManager electricalManager;
-    [SerializeField] private int eleAmount = 1;
-    [SerializeField] private float time = 2f;
+    [SerializeField] private int eleAmount = 10;
 
     [Header("Monster")]
     [SerializeField] private MonsterMove monsterMove;
 
     public bool IsOn { get; private set; }
-
-    private Coroutine SpeakCoroutine;
 
     private void Awake()
     {
@@ -28,7 +24,7 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
         if (audioSource != null)
         {
             audioSource.playOnAwake = false;
-            audioSource.loop = true;
+            audioSource.loop = false; 
             audioSource.Stop();
         }
 
@@ -42,27 +38,22 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
             if (IsOn || audioSource == null || electricalManager == null)
                 return;
 
-            if (electricalManager.CurrentEt <= 0)
+            if (electricalManager.CurrentEt < eleAmount)
                 return;
+
+            electricalManager.UseElectrical(eleAmount);
 
             IsOn = true;
             audioSource.Play();
             MoveMonsterToCurrentCamera();
-            SpeakCoroutine = StartCoroutine(useElectrical());
         }
         else
         {
             TurnOff();
-
-            if (SpeakCoroutine != null)
-            {
-                StopCoroutine(SpeakCoroutine);
-                SpeakCoroutine = null;
-            }
         }
     }
 
-    private void MoveMonsterToCurrentCamera()
+    private void MoveMonsterToCurrentCamera() //AI 사용
     {
         if (monsterMove == null)
             return;
@@ -77,25 +68,7 @@ public class SpeakerDevice : MonoBehaviour, IDeviceSwitch
             monsterMove.MonstersMove(targetPosition);
         }
     }
-    private IEnumerator useElectrical()
-    {
-        while (IsOn)
-        {
-            yield return new WaitForSeconds(time);
 
-            if (!IsOn)
-                yield break;
-
-            electricalManager.UseElectrical(eleAmount);
-
-            if (electricalManager.CurrentEt <= 0)
-            {
-                TurnOff();
-                SpeakCoroutine = null;
-                yield break;
-            }
-        }
-    }
     private void TurnOff()
     {
         IsOn = false;

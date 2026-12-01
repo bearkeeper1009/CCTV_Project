@@ -341,7 +341,7 @@ SpriteRenderer:
   m_Size: {x: 19.2, y: 10.8}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &14022603
 GameObject:
@@ -2613,6 +2613,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63606ded66056614d90f0c00cacdb8d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.BK_MonsterGetRisk
+  _danger: 100
 --- !u!114 &376517127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5520,6 +5521,7 @@ MonoBehaviour:
   gimmickButton: {fileID: 1551340325}
   mapImage: {fileID: 1876177223}
   soundGimmick: {fileID: 862705874}
+  lightGimmick: {fileID: 0}
 --- !u!114 &1113719756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5779,6 +5781,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.CameraManager
   _cameraMove: {fileID: 834044890}
   _cameraEffect: {fileID: 14022604}
+  lightGimmick: {fileID: 0}
   crtVolume: {fileID: 682690930}
   nightVisionColor: {r: 0.12156863, g: 1, b: 0.078431375, a: 1}
   nightVisionOnSprite: {fileID: 7189205996660817025, guid: 43d89d324de7e8740bea6794ec3a6bb8, type: 3}
@@ -5788,8 +5791,6 @@ MonoBehaviour:
   nightUseAmount: 2
   sadJony: {fileID: 376517123}
   lightVisionColor: {r: 1, g: 1, b: 1, a: 0}
-  lightUseDuration: 1
-  lightUseAmount: 2
   lightVisionGain: 8
 --- !u!4 &1167509364
 Transform:
