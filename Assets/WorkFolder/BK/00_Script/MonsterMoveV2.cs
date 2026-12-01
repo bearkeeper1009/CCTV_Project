@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using WorkFolder.PJH._00.Scripts.Camera;
@@ -6,27 +7,28 @@ using Random = UnityEngine.Random;
 
 namespace WorkFolder.BK._00_Script
 {
-    
-
-public class MonsterMoveV2 : MonoBehaviour
-{
-     [SerializeField] private Transform[] points;       // CAM1~9 순서로
+    public class MonsterMoveV2 : MonoBehaviour
+    {
+        [SerializeField] private Transform[] points;       // CAM1~9 순서로
         [SerializeField] private CameraMove cameraMove;
         [SerializeField] private float roamTime = 10f;      // 평소 이동 간격
         [SerializeField] private float approachTime = 5f;   // 위험도 100일 때 이동 간격
         [SerializeField] private int startCam = 4;
         [SerializeField] private bool alwaysApproach;       // 사람 가구처럼 항상 다가오는 놈
-        
+
         public int Cam { get; private set; }
         private BK_MonsterGetRisk risk;
         private float timer;
-        
+
         public Func<bool> CanBeWatched { get; set; }
-        
 
         public event Action OnDead;
 
-        // 연결 정보 (평소 랜덤 이동용) 레전드 하드 코딩 데스와 why? 비커스 이거 각 카메라마다에서의 최단 거리인데스ㅋㅋㅋㅋ
+        // 씬에 있는 모든 몬스터 목록 (칸 중복 체크용)
+        private static readonly List<MonsterMoveV2> allMonsters = new List<MonsterMoveV2>();
+        private static readonly List<int> freeCams = new List<int>();
+
+        // 평소 랜덤 이동용 인접 카메라 표
         private static readonly int[][] links =
         {
             new int[] { },
@@ -43,6 +45,9 @@ public class MonsterMoveV2 : MonoBehaviour
 
         private void Awake() => risk = GetComponent<BK_MonsterGetRisk>();
 
+        private void OnEnable() => allMonsters.Add(this);
+        private void OnDisable() => allMonsters.Remove(this);
+
         private void Start() => MoveTo(startCam);
 
         private void Update()
@@ -56,8 +61,7 @@ public class MonsterMoveV2 : MonoBehaviour
 
             if (!approaching)
             {
-                int[] near = links[Cam];
-                MoveTo(near[Random.Range(0, near.Length)]);
+                Roam();
             }
             else if (Cam == 8)
             {
@@ -65,8 +69,33 @@ public class MonsterMoveV2 : MonoBehaviour
             }
             else
             {
-                MoveTo(NextCam(Cam));
+                MoveTo(NextCam(Cam));   // 위험도 100이면 다른 몬스터 있어도 그냥 이동
             }
+        }
+
+        // 평소 랜덤 이동: 다른 몬스터가 있는 칸은 제외
+        private void Roam()
+        {
+            freeCams.Clear();
+            foreach (int cam in links[Cam])
+            {
+                if (!IsOccupied(cam)) freeCams.Add(cam);
+            }
+
+            // 갈 수 있는 칸이 없으면 이번 턴은 제자리
+            if (freeCams.Count == 0) return;
+
+            MoveTo(freeCams[Random.Range(0, freeCams.Count)]);
+        }
+
+        // 나 말고 다른 몬스터가 그 칸에 있는지
+        private bool IsOccupied(int cam)
+        {
+            foreach (var m in allMonsters)
+            {
+                if (m != this && m.Cam == cam) return true;
+            }
+            return false;
         }
 
         private bool IsWatched()
