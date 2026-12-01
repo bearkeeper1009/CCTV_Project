@@ -179,7 +179,7 @@ MonoBehaviour:
     m_Value: 1
   ClampBlack:
     m_OverrideState: 1
-    m_Value: 0.05
+    m_Value: 0
   ClampWhite:
     m_OverrideState: 1
     m_Value: 1

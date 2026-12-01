@@ -37,7 +37,6 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         
         [Header("슬픈 조니 세팅")]
         [SerializeField] private SadJonypattern sadJony;
-        private SpriteRenderer jonySprite;
         
         public bool IsNightVisionON {get; private set;}
         private CancellationTokenSource nightCts;
@@ -58,7 +57,6 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             {
                 return;
             }
-            jonySprite = sadJony.GetComponentInChildren<SpriteRenderer>();
             originalColor = crtSettings.ShadowTint.value;
         }
 
@@ -78,7 +76,6 @@ namespace WorkFolder.PJH._00.Scripts.Manager
 
             IsNightVisionON = true;
             nightIcon.sprite = nightVisionOnSprite;
-            jonySprite.enabled = true;
             RefeshVisionEffect();
 
             nightCts = new CancellationTokenSource();
@@ -104,8 +101,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         {
             IsNightVisionON = false;
             nightIcon.sprite = nightVisionOffSprite;
-            jonySprite.enabled = !sadJony.IsPatternAndHide;
-            
+                
             RefeshVisionEffect();
             CancelNightVisionTask();
         }

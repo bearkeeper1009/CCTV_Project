@@ -8,12 +8,13 @@ namespace WorkFolder.PJH._00.Scripts.Monster
     public class SadJonypattern : MonoBehaviour, IMonster
     {
         [SerializeField] private float patternTime = 8f;
+        [SerializeField] private GameObject jonyVisual;
+        private Renderer[] _jonyRenderers;
 
         private BK_MonsterGetRisk _monsterRisk;
         private MonsterGetEnergy _monsterGetEnergy;
         private BK_MonsterDetecidInCamera _cameraDetector;
         private MonsterMoveV2 monsterMoveV2;
-        private SpriteRenderer _jony;
         private float _currentTime;
 
         public bool IsPatternAndHide { get; private set; }
@@ -22,7 +23,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         {
             _monsterRisk = GetComponent<BK_MonsterGetRisk>();
             _cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
-            _jony = GetComponentInChildren<SpriteRenderer>();
+            _jonyRenderers = jonyVisual.GetComponentsInChildren<Renderer>(true);
             _monsterGetEnergy = GetComponent<MonsterGetEnergy>();
             monsterMoveV2 = GetComponent<MonsterMoveV2>();
         }
@@ -46,7 +47,12 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             MonsterPattern();
             ReleasePattern(isNightVisionOn);
 
-            _jony.enabled = !IsPatternAndHide || isNightVisionOn;
+            bool isVisible = CanBeSeen();
+
+            foreach (Renderer part in _jonyRenderers)
+            {
+                part.enabled = isVisible;
+            }
         }
 
         public void MonsterPattern()

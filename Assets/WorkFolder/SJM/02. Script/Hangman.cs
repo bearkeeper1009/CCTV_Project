@@ -1,17 +1,23 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace WorkFolder.BK._00_Script
 {
-    public class Hangman : MonoBehaviour
+    public class Hangman : MonoBehaviour, IMonster
     {
         [Header("조건 및 할당량 차감 설정")]
-        [SerializeField] private int _targetRisk = 100;
-        [SerializeField] private int _minEnergy = 50;
+        [SerializeField] private int targetRisk = 100;
+        [SerializeField] private int minusEnergyAmount;
+        [SerializeField] private int minusDuration;
 
         private BK_MonsterGetRisk _monsterRisk;
         private MonsterGetEnergy _monsterEnergy;
 
-        private bool _hasReducedOnce;
+        private bool isPattern;
+        
+        private CancellationTokenSource patternCts;
 
         private void Awake()
         {
@@ -25,36 +31,66 @@ namespace WorkFolder.BK._00_Script
 
             int currentRisk = _monsterRisk.Risk;
 
-            if (currentRisk < _targetRisk)
+            if (currentRisk >= targetRisk)
             {
-                _hasReducedOnce = false;
-                return;
+                MonsterPattern();
             }
 
-            if (_hasReducedOnce) return;
-
-            ReduceQuotaToMinimum();
-            _hasReducedOnce = true;
         }
 
-        private void ReduceQuotaToMinimum()
+   
+
+        private async UniTask MinusEnergyRoutine(CancellationToken token)
         {
-            int currentEnergy = _monsterEnergy.Energy;
-            int amountToSubtract = currentEnergy - _minEnergy;
-
-            // 이미 최소 에너지(50) 이하라면 차감할 양이 없음
-            if (amountToSubtract <= 0)
+            if (!isPattern)
             {
-                Debug.Log($"[{name}] 현재 에너지({currentEnergy})가 최소치({_minEnergy}) 이하라 차감하지 않습니다.");
-                return;
+                EndPattern();
             }
+            
+            using var linkesCts = CancellationTokenSource.CreateLinkedTokenSource(token,
+                this.GetCancellationTokenOnDestroy());
+            
+            var linkedToken = linkesCts.Token;
 
-            if (AllEnageCode.Instance != null)
+            while (!linkedToken.IsCancellationRequested)
             {
-                AllEnageCode.Instance.GetAllEnage(-amountToSubtract);
-            }
+                await UniTask.Delay(
+                    TimeSpan.FromSeconds(minusDuration),
+                    cancellationToken: linkedToken);
+                
+                MinusEnergy();
 
-            Debug.LogWarning($"[{name}] Risk({_monsterRisk.Risk})가 {_targetRisk} 이상입니다. 에너지 {_minEnergy}까지 {amountToSubtract} 한 번에 감소");
+                
+                    
+
+            }
+        }
+
+        public void MonsterPattern()
+        {
+            if (isPattern) return;
+            
+            isPattern = true;
+            patternCts =  new CancellationTokenSource();
+            _monsterEnergy.enabled = false;
+            MinusEnergyRoutine(patternCts.Token).Forget();
+        }
+
+        private void EndPattern()
+        {
+            if (patternCts != null)
+            {
+                _monsterEnergy.enabled = true;
+                patternCts.Cancel();
+                patternCts.Dispose();
+                patternCts = null;
+                
+            }
+        }
+
+        private void MinusEnergy()
+        {
+            AllEnageCode.Instance.MinusAllEnergy(minusEnergyAmount);
         }
     }
 }

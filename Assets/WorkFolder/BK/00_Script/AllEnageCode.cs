@@ -46,20 +46,8 @@ namespace WorkFolder.BK._00_Script
            FullMaxEnergy -= GameManager.Instance.DayManager.DayCutScene;
            FullMaxEnergy -= GameManager.Instance.ElectricalManager.RefreshElectrical;
        }
-
-
-       private void Update()
-       {
-           if (Keyboard.current.tKey.wasPressedThisFrame)
-               Test();
-       }
-
-       [ContextMenu("Test")]
-       public void Test()
-       {
-           GetAllEnage(20);
-       }
        
+
        public void GetAllEnage(int enage)
        {
            AllEnergy += enage;
@@ -75,6 +63,12 @@ namespace WorkFolder.BK._00_Script
            
            AllEnageChanged?.Invoke(AllEnergy);
            Debug.Log("전체에너지:"+AllEnergy);
+       }
+
+       public void MinusAllEnergy(int amount)
+       {
+           AllEnergy = Mathf.Clamp(AllEnergy - amount, 0, eachDayEnergy.ToDayEnergy);
+           AllEnageChanged?.Invoke(AllEnergy);
        }
     }
 }
