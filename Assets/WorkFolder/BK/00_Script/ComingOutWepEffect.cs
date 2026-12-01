@@ -12,16 +12,23 @@ namespace WorkFolder.BK._00_Script
     {
         private bool isEnable = false;
         [SerializeField] private float duration = 0.5f;
-        private void Awake()
+        /*private void Awake()
         {
             //_dictionary001.SetActive(false);
             transform.DOScale(new Vector3(0,0,0),0.0001f);
-        }
+        }*/
+        [SerializeField] private GameObject canvas;
 
         private void OnEnable()
         {
-           DictionaryOpen();
+            canvas.SetActive(false);
         }
+
+        private void OnDisable()
+        {
+            canvas.SetActive(true);
+        }
+
 
         public void  DictionaryOpen()
         {

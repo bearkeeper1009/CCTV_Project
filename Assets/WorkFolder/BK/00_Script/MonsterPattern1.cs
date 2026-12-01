@@ -12,6 +12,7 @@ namespace WorkFolder.BK._00_Script
       [SerializeField]private GameObject _comingOutWepEffect;
       [SerializeField] private GameObject canvas;
       [SerializeField]private Transform canvasPoint;
+      
 
       private float timer = 0;
 
@@ -53,6 +54,7 @@ namespace WorkFolder.BK._00_Script
                pattonOn = false;
             }
          }
+         
 
       }
       
@@ -67,7 +69,8 @@ namespace WorkFolder.BK._00_Script
          if (_monsterGetRisk.Risk >= 100&&pattonOn == false)
          {
             Debug.Log("진입");
-            Instantiate(_comingOutWepEffect, canvasPoint.position, Quaternion.identity,canvas.transform);  
+            //Instantiate(_comingOutWepEffect, canvasPoint.position, Quaternion.identity,canvas.transform);  
+            _comingOutWepEffect.SetActive(true);
             pattonOn = true;
          }
       }

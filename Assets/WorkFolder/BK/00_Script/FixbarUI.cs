@@ -40,6 +40,11 @@ namespace WorkFolder.BK._00_Script
                 Debug.Log("토큰 사라짐");
                 _count = 0;
                 gameObject.transform.parent.parent.gameObject.SetActive(false);
+                foreach (var v in _gauge)
+                {
+                    v.SetActive(false);
+                }
+                _btn.SetActive(true);
                 return;
             }
 
@@ -75,6 +80,7 @@ namespace WorkFolder.BK._00_Script
                 Debug.Log("노이즈효과토큰이사라짐");
             }
         }
+     
     }
 
 }
