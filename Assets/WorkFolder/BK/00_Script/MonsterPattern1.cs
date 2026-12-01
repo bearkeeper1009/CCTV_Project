@@ -11,7 +11,6 @@ namespace WorkFolder.BK._00_Script
       public bool pattonOn = false;
       [SerializeField]private GameObject _comingOutWepEffect;
       [SerializeField] private GameObject canvas;
-      [SerializeField]private Transform canvasPoint;
       
 
       private float timer = 0;

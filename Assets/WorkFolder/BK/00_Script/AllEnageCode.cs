@@ -32,6 +32,7 @@ namespace WorkFolder.BK._00_Script
 
        }
 
+
        private void OnEnable()
        {
            FullMaxEnergy += GameManager.Instance.TimeManager.HandleAddDay;

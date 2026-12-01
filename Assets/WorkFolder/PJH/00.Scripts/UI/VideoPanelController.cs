@@ -69,6 +69,7 @@ namespace WorkFolder.PJH._00.Scripts.UI
         {
             player.Stop();
             GameManager.Instance.TimeManager.ResetUI();
+            GameManager.Instance.MonsterSpawnManager.ApplyDay(TimeManager.CurrentDay);
             GameManager.Instance.ResumeGame();
             panelCanvas.DOFade(0f, fadeDuration);
             panelCanvas.blocksRaycasts = false;
