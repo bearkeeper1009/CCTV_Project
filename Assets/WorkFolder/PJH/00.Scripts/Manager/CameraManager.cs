@@ -8,14 +8,17 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 using WorkFolder.PJH._00.Scripts.Camera;
+using WorkFolder.PJH._00.Scripts.Gimmick;
+using WorkFolder.PJH._00.Scripts.Monster;
 
 namespace WorkFolder.PJH._00.Scripts.Manager
 {
     public class CameraManager : MonoBehaviour
     {
-        [Header("카메라 컴포넌트")]
+        [Header("컴포넌트")]
         [SerializeField] private CameraMove _cameraMove;
         [SerializeField] private CameraEffect _cameraEffect;
+        [SerializeField] private LightGimmick lightGimmick;
         
         
         [Header("CRT 세팅")]
@@ -39,16 +42,9 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         public bool IsNightVisionON {get; private set;}
         private CancellationTokenSource nightCts;
         
-        [Header("빛 세팅")]
+        [Header("빛 기믹")]
         [SerializeField] private Color lightVisionColor;
-
-        private readonly Dictionary<int, CancellationTokenSource> lightTasks = new(); //AI 사용했음
-        public bool IsLightVisionON => lightTasks.ContainsKey(_cameraMove.CurrentCameraIndex);
-        [SerializeField] private float lightUseDuration;
-        [SerializeField] private int lightUseAmount;
         [SerializeField, Range(0.1f, 8f)] private float lightVisionGain = 3f;
-        
-        
         
         
 
@@ -56,12 +52,13 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         {
             _cameraMove.OnSwichCamera += _cameraEffect.NoiseEffect;
             _cameraMove.OnSwichCamera += RefeshVisionEffect;
+            lightGimmick.OnLightChanged += RefeshVisionEffect;
             if (crtVolume == null ||
                 !crtVolume.profile.TryGet(out crtSettings))
             {
                 return;
             }
-            jonySprite = sadJony.GetComponent<SpriteRenderer>();
+            jonySprite = sadJony.GetComponentInChildren<SpriteRenderer>();
             originalColor = crtSettings.ShadowTint.value;
         }
 
@@ -69,52 +66,33 @@ namespace WorkFolder.PJH._00.Scripts.Manager
 
         public void NightVisionOnOff()
         {
-            if (crtSettings == null) return;
-
-            IsNightVisionON = !IsNightVisionON;
-            jonySprite.enabled = !sadJony.IsPatternAndHide || IsNightVisionON;
-
             if (IsNightVisionON)
             {
-                nightIcon.sprite = nightVisionOnSprite;
-                CancelNightVisionTask();
-                nightCts = new  CancellationTokenSource();
-                NightVisionUseEle(nightCts.Token).Forget();
-
-            }
-            else
-            {
-                nightIcon.sprite = nightVisionOffSprite;
-                CancelNightVisionTask();
-
+                TurnOffNightVision();
+                return;
             }
 
+            if (crtSettings == null ||
+                !GameManager.Instance.ElectricalManager.CanUseElectrical())
+                return;
+
+            IsNightVisionON = true;
+            nightIcon.sprite = nightVisionOnSprite;
+            jonySprite.enabled = true;
             RefeshVisionEffect();
+
+            nightCts = new CancellationTokenSource();
+            NightVisionUseEle(nightCts.Token).Forget();
         }
 
-        public void TurnOnOffLight(int targetCameraIndex) //AI 사용했음
-        {
-            if (lightTasks.TryGetValue(targetCameraIndex, out var lightCts))
-            {
-                lightTasks.Remove(targetCameraIndex);
-                lightCts.Cancel();
-                lightCts.Dispose();
-            }
-            else
-            {
-                lightCts = new  CancellationTokenSource();
-                lightTasks.Add(targetCameraIndex, lightCts);
-                LightVisionUseEle(lightCts.Token).Forget();
-            }
-            
-            RefeshVisionEffect();
-        }
+        
 
         private void RefeshVisionEffect() //AI 사용했음
         {
             if(crtSettings == null) return;
 
-            bool isCurrentCameraLit = IsLightVisionON;
+            bool isCurrentCameraLit = lightGimmick != null 
+                && lightGimmick.IsLightOn(_cameraMove.CurrentCameraIndex);
             Color tint = isCurrentCameraLit ? lightVisionColor : nightVisionColor;
             
             crtSettings.NightVisionTint.Override(tint);
@@ -122,37 +100,46 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             crtSettings.EnableNightVision.Override(isCurrentCameraLit || IsNightVisionON);
         }
 
+        private void TurnOffNightVision()
+        {
+            IsNightVisionON = false;
+            nightIcon.sprite = nightVisionOffSprite;
+            jonySprite.enabled = !sadJony.IsPatternAndHide;
+            
+            RefeshVisionEffect();
+            CancelNightVisionTask();
+        }
+
 
         private async UniTask NightVisionUseEle(CancellationToken token)
         {
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token,
                 this.GetCancellationTokenOnDestroy());
-            
             var linkedToken = linkedCts.Token;
+            
+            var electrical = GameManager.Instance.ElectricalManager;
 
             while (!linkedToken.IsCancellationRequested)
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(nightUseDuration), cancellationToken:linkedToken);
-                GameManager.Instance.ElectricalManager.UseElectrical(nightUseAmount);
-                Debug.Log("야간투시 되는중");
+                await UniTask.Delay(
+                    TimeSpan.FromSeconds(nightUseDuration),
+                    cancellationToken: linkedToken);
+
+                // 기다리는 동안 다른 기능이 전력을 다 썼을 수 있음
+                if (electrical.CanUseElectrical())
+                    electrical.UseElectrical(nightUseAmount);
+
+                // 이번 차감으로 0이 된 경우도 여기서 바로 처리
+                if (!electrical.CanUseElectrical())
+                {
+                    TurnOffNightVision();
+                    return;
+                }
             }
+
+           
         }
 
-        private async UniTask LightVisionUseEle(CancellationToken token)
-        {
-            using var  linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, 
-                this.GetCancellationTokenOnDestroy());
-            
-            var linkedToken = linkedCts.Token;
-
-            while (!linkedToken.IsCancellationRequested)
-            {
-                await UniTask.Delay(TimeSpan.FromSeconds(lightUseDuration), cancellationToken:linkedToken);
-                GameManager.Instance.ElectricalManager.UseElectrical(lightUseAmount);
-                Debug.Log("빛 되는중");
-                
-            }
-        }
 
         private void CancelNightVisionTask()
         {
@@ -169,14 +156,9 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         {
             _cameraMove.OnSwichCamera -= _cameraEffect.NoiseEffect;
             _cameraMove.OnSwichCamera -= RefeshVisionEffect;
+            lightGimmick.OnLightChanged -= RefeshVisionEffect;
             CancelNightVisionTask();
-
-            foreach (var cts in lightTasks.Values)
-            {
-                cts.Cancel();
-                cts.Dispose();
-            }
-            lightTasks.Clear();
+            
         }
 
         public void CutSceneNoise()

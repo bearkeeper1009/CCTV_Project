@@ -5356,10 +5356,13 @@ MonoBehaviour:
   nightVisionOnSprite: {fileID: 7189205996660817025, guid: 43d89d324de7e8740bea6794ec3a6bb8, type: 3}
   nightVisionOffSprite: {fileID: 3016189746139270632, guid: 0a7c54d284f242f4e978d92f3401a651, type: 3}
   nightIcon: {fileID: 313879334}
-  lightVisionColor: {r: 1, g: 1, b: 1, a: 0}
-  useDuration: 1
-  useAmount: 1
+  nightUseDuration: 0
+  nightUseAmount: 0
   sadJony: {fileID: 0}
+  lightVisionColor: {r: 1, g: 1, b: 1, a: 0}
+  lightUseDuration: 0
+  lightUseAmount: 0
+  lightVisionGain: 3
 --- !u!1 &1188271232
 GameObject:
   m_ObjectHideFlags: 0
@@ -5495,6 +5498,7 @@ GameObject:
   - component: {fileID: 1196908126}
   - component: {fileID: 1196908125}
   - component: {fileID: 1196908130}
+  - component: {fileID: 1196908131}
   m_Layer: 0
   m_Name: Monster1
   m_TagString: Untagged
@@ -5596,6 +5600,30 @@ MonoBehaviour:
   approachTime: 5
   startCam: 4
   alwaysApproach: 0
+--- !u!114 &1196908131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1196908122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f08f018ae87a4fae86a8812ae75845bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.Monster3Pattern
+  buttons:
+  - {fileID: 16309415}
+  - {fileID: 97355141}
+  - {fileID: 549637387}
+  - {fileID: 218142393}
+  - {fileID: 2090253008}
+  - {fileID: 1804364325}
+  - {fileID: 1588929855}
+  - {fileID: 1663380739}
+  - {fileID: 1486430479}
+  _cameraMove: {fileID: 1076480981}
+  timer: 0
 --- !u!1 &1232879077
 GameObject:
   m_ObjectHideFlags: 0

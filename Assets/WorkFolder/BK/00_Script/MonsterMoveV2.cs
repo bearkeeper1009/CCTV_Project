@@ -1,5 +1,8 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using WorkFolder.PJH._00.Scripts.Camera;
+using Random = UnityEngine.Random;
 
 namespace WorkFolder.BK._00_Script
 {
@@ -13,11 +16,15 @@ public class MonsterMoveV2 : MonoBehaviour
         [SerializeField] private float approachTime = 5f;   // 위험도 100일 때 이동 간격
         [SerializeField] private int startCam = 4;
         [SerializeField] private bool alwaysApproach;       // 사람 가구처럼 항상 다가오는 놈
-
+        
         public int Cam { get; private set; }
-
         private BK_MonsterGetRisk risk;
         private float timer;
+        
+        public Func<bool> CanBeWatched { get; set; }
+        
+
+        public event Action OnDead;
 
         // 연결 정보 (평소 랜덤 이동용) 레전드 하드 코딩 데스와 why? 비커스 이거 각 카메라마다에서의 최단 거리인데스ㅋㅋㅋㅋ
         private static readonly int[][] links =
@@ -62,7 +69,11 @@ public class MonsterMoveV2 : MonoBehaviour
             }
         }
 
-        private bool IsWatched() => cameraMove.CurrentCameraIndex == Cam - 1;
+        private bool IsWatched()
+        {
+            return cameraMove.CurrentCameraIndex == Cam - 1 &&
+                   (CanBeWatched?.Invoke() ?? true);
+        }
 
         private int NextCam(int cam)
         {
@@ -98,6 +109,7 @@ public class MonsterMoveV2 : MonoBehaviour
         {
             enabled = false;
             Debug.Log("관리실 도착 → 사망");
+            OnDead?.Invoke();
             // 여기서 HandDead 실행
         }
     }

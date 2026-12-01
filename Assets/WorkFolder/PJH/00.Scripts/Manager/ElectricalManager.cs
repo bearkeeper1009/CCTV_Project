@@ -14,9 +14,14 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private GameObject[] batteryUI;
         [SerializeField] private TextMeshProUGUI batteryText;
 
-        public int CurrentEt { get; private set; } = 100;
+        public int CurrentEt { get; private set; }
         private int _currentEtLevel;
 
+
+        private void Start()
+        {
+            CurrentEt = 100;
+        }
 
         private void Update()
         {
@@ -49,6 +54,17 @@ namespace WorkFolder.PJH._00.Scripts
         public void UseElectrical(int amount)
         {
             CurrentEt -= amount;
+        }
+
+        public bool CanUseElectrical()
+        {
+            return CurrentEt > 0;
+        }
+        
+        //전기양 기믹
+        public void AddElectrical(int amount)
+        {
+            CurrentEt += amount;
         }
     }
 }

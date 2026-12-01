@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d7fcff74d1724ab4284fcbbf45a26da8
+guid: 59f65bbea00c92949a0a0b62f5075d5e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4610208323531948063
-    second: playground_1920x1080_0
+      213: 7925925568219295027
+    second: playground_empty_1920x1080_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: playground_1920x1080_0
+      name: playground_empty_1920x1080_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1ef3457a4ff3500c0800000000000000
-      internalID: -4610208323531948063
+      spriteID: 33da5e99f4b8efd60800000000000000
+      internalID: 7925925568219295027
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      playground_1920x1080_0: -4610208323531948063
+      playground_empty_1920x1080_0: 7925925568219295027
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

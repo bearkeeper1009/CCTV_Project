@@ -33,6 +33,7 @@ namespace WorkFolder.PJH._00.Scripts.UI
         public void ShowVideo(VideoClip clip)
         {
             if (clip == null) return;
+            GameManager.Instance.StopGame();
 
             cutSequence?.Kill();
             panelCanvas.DOKill();
@@ -51,7 +52,6 @@ namespace WorkFolder.PJH._00.Scripts.UI
             cutSequence.AppendCallback(() =>
             {
                 GameManager.Instance.CameraManager.CutSceneNoise();
-                GameManager.Instance.StopGame();
 
             });
 
