@@ -66,10 +66,10 @@ public class DictionaryBtn : MonoBehaviour
        
         if (_enemyStatText != null)
         {
-            _enemyStatText.text = $"획득한 에너지:        {data.getEnergy}\n" +
-                                  $"위험도:                 {data.getRisk}\n" +
-                                  $"에너지 딜레이:        {data.energyDelayTime}초\n" +
-                                  $"위험도 딜레이:        {data.riskDelayTime}초";
+            _enemyStatText.text = $"획득한 에너지              {data.getEnergy}\n" +
+                                  $"위험도              {data.getRisk} / 100\n\n\n\n" +
+                                  $"에너지                  +{data.energyDelayTime}/회\n" +
+                                  $"위험도 딜레이            {data.riskDelayTime}초";
         }
 
         if (_enemyImage != null)
