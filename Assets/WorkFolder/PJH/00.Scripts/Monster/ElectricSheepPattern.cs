@@ -3,6 +3,7 @@ using System.Collections;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Video;
 using WorkFolder.BK._00_Script;
 
 namespace WorkFolder.PJH._00.Scripts.Monster
@@ -13,6 +14,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         private BK_MonsterGetRisk _monsterRisk;
         private MonsterGetEnergy _monsterEnergy;
         private BK_MonsterDetecidInCamera _cameraDetector;
+        private MonsterMoveV2 monsterMove;
 
         [SerializeField] private int addDelay, addAmount;
         [SerializeField] private int waitReleaseTime;
@@ -20,11 +22,13 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         private int _maxElecAmount = 10;
         private bool _isPattern;
         private bool _isCharging;
+        private Coroutine _realeaseRoutine;
 
         private CancellationTokenSource _source;
 
         [SerializeField] private GameObject mapGimmickPanel;
         [SerializeField] private GameObject disturbPanel;
+        [SerializeField] private VideoClip deadClip;
         
         [Header("사운드")]
         [SerializeField] private AudioClip patternStartSFX;
@@ -35,7 +39,26 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             _monsterRisk = GetComponent<BK_MonsterGetRisk>();
             _monsterEnergy = GetComponent<MonsterGetEnergy>();
             _cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
+            monsterMove = GetComponent<MonsterMoveV2>();
             _source = new CancellationTokenSource();
+        }
+
+        private void OnEnable()
+        {
+            _source =  new CancellationTokenSource();
+            monsterMove.OnDead += KillPlayer;
+        }
+
+        private void OnDisable()
+        {
+            EndPattern();
+            
+            monsterMove.OnDead -= KillPlayer;
+            
+            _source?.Cancel();
+            _source?.Dispose();
+            _source = null;
+            _isCharging = false;
         }
 
         private void Update()
@@ -53,18 +76,46 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             GameManager.Instance.SoundManager.PlaySfx(patternStartSFX);
             mapGimmickPanel.SetActive(false);
             disturbPanel.SetActive(true);
-            StartCoroutine(WaitRelashPattern());
+            _realeaseRoutine = StartCoroutine(WaitRelashPattern());
+        }
+
+        public void KillPlayer()
+        {
+            GameManager.Instance.MonsterDeadPlayer.ShowVideo(deadClip);
         }
 
         private IEnumerator WaitRelashPattern()
         {
             yield return new WaitForSeconds(waitReleaseTime);
-            mapGimmickPanel.SetActive(true);
-            disturbPanel.SetActive(false);
+
+            _realeaseRoutine = null;
+            EndPattern();
             GameManager.Instance.SoundManager.PlaySfx(patternEndSFX);
-            _isPattern = false;
+            
+        }
+
+        public void ResetForNewDay()
+        {
+            EndPattern();
+        }
+
+        private void EndPattern()
+        {
+            if (_realeaseRoutine != null)
+            {
+                StopCoroutine(_realeaseRoutine);
+                _realeaseRoutine = null;
+            }
+            
+            _currentElecAmount = 0;
             _monsterRisk.SetRisk(0);
-        } 
+
+            if (!_isPattern) return;
+
+            _isPattern = false;
+            disturbPanel.SetActive(false);
+            mapGimmickPanel.SetActive(true);
+        }
 
         public async UniTask AddElecRoutine()
         {

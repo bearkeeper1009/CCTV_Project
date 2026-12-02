@@ -30,5 +30,10 @@ namespace WorkFolder.BK._00_Script
                 Destroy(gameObject);
             }
         }
+
+        public void KillPlayer()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

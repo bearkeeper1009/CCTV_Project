@@ -1,7 +1,7 @@
 using UnityEngine;
 using WorkFolder.BK._00_Script;
 
-public class KHG_CctvMonster : MonoBehaviour
+public class KHG_CctvMonster : MonoBehaviour, IMonster
 {
     [Header("위치 설정")]
     [SerializeField] private Transform startingPoint;
@@ -92,5 +92,15 @@ public class KHG_CctvMonster : MonoBehaviour
             monsterMove.MonstersMove(position);
         else
             transform.position = position;
+    }
+
+    public void MonsterPattern()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public void KillPlayer()
+    {
+        throw new System.NotImplementedException();
     }
 }

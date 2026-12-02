@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using WorkFolder.BK._00_Script;
 using WorkFolder.PJH._00.Scripts;
+using WorkFolder.PJH._00.Scripts.Monster;
 
 public class TimeManager : MonoBehaviour
 {
@@ -11,33 +12,46 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private TextMeshProUGUI dayText;
     
-    [Header("values")]
-    [SerializeField] private int addTimeAmount;
+    [Tooltip("dayDurationSeconds 60 = 현실 시간 1분")]
+    [SerializeField] private int dayDurationSconds;
+
+    private bool _timeExpired;
 
     public static int CurrentDay = 1;
     private float _currentTime = 0f;
 
     private int _lastHours = -1;
+
+   
     
 
     
     private void Update()
     {
-        if (!GameManager.Instance.IsGamePlaying) return;
+        if (!GameManager.Instance.IsGamePlaying || _timeExpired) return;
 
-        _currentTime += addTimeAmount;
+        _currentTime = Mathf.Min(_currentTime + Time.deltaTime, dayDurationSconds);
         
-        TimeSpan timeSpan = TimeSpan.FromSeconds(_currentTime);
-        int currentHour = timeSpan.Hours;
         
-        // 일차 시간 다 되면 죽는 코드 여따 넣으면 될듯
-
+        float progress = _currentTime / dayDurationSconds;
+        int currentHour = Mathf.FloorToInt(progress * 6f);
 
         if (currentHour != _lastHours)
         {
             _lastHours = currentHour;
-            timerText.text = $"{currentHour} AM"; 
+            timerText.text = $"{currentHour} AM";
         }
+
+        if (_currentTime >= dayDurationSconds)
+        {
+            _timeExpired = true;
+            GameManager.Instance.StopGame();
+        }
+        
+        
+        // 일차 시간 다 되면 죽는 코드 여따 넣으면 될듯
+
+
         
         
         
@@ -59,6 +73,9 @@ public class TimeManager : MonoBehaviour
     public void ResetCurrentTime()
     {
         _currentTime = 0f;
+        _timeExpired = false;
+        _lastHours = 0;
+        timerText.text = "0 AM";
     }
 
     

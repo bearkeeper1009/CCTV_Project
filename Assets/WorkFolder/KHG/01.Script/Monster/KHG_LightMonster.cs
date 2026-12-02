@@ -1,20 +1,36 @@
+using System;
 using UnityEngine;
+using WorkFolder.BK._00_Script;
 using WorkFolder.PJH._00.Scripts;
+using WorkFolder.PJH._00.Scripts.Gimmick;
 
-public class KHG_LightMonster : MonoBehaviour
+public class KHG_LightMonster : MonoBehaviour, IMonster
 {
     [SerializeField] private int riskPerInterval = 1;
     [SerializeField] private int darkRiskMultiplier = 2;
     [SerializeField] private float riskSeconds = 1f;
     [SerializeField] private int maxRisk = 100;
 
-    public int Risk { get; private set; }
+    [SerializeField] private LightGimmick lightGimmick;
+    [SerializeField, Range(1, 9)] private int monsterCamNumber = 1;
+
+    private BK_MonsterGetRisk _monsterRisk;
+    public int Risk => _monsterRisk.Risk;
+    
+
 
     private float timer;
 
+
+    private void Awake()
+    {
+        _monsterRisk = GetComponent<BK_MonsterGetRisk>();
+    }
+
     private void Update()
     {
-        if (riskSeconds <= 0f)
+        if (riskSeconds <= 0f || lightGimmick == null || _monsterRisk == null ||
+            GameManager.Instance == null || GameManager.Instance.IsGamePlaying)
             return;
 
         timer += Time.deltaTime;
@@ -28,23 +44,24 @@ public class KHG_LightMonster : MonoBehaviour
 
     private void AddRisk()
     {
-        if (GameManager.Instance == null ||
-            GameManager.Instance.CameraManager == null)
-        {
-            return;
-        }
-
-        int amount = riskPerInterval;
-
-        if (!GameManager.Instance.CameraManager.IsNightVisionON)
-            amount *= darkRiskMultiplier;
-
-        Risk = Mathf.Min(Risk + amount, maxRisk);
-        Debug.Log("몬스터 위험도: " + Risk);
+        bool isLightOn = lightGimmick.IsLightOn(monsterCamNumber - 1);
+        int amount = isLightOn ? riskPerInterval : riskPerInterval * darkRiskMultiplier;
+        
+        SetRisk(Risk + amount);
     }
 
     public void SetRisk(int value)
     {
-        Risk = Mathf.Clamp(value, 0, maxRisk);
+        _monsterRisk.SetRisk(Mathf.Clamp(value, 0, maxRisk));
+    }
+
+    public void MonsterPattern()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public void KillPlayer()
+    {
+        
     }
 }

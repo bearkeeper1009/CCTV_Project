@@ -109,6 +109,8 @@ namespace WorkFolder.PJH._00.Scripts.Manager
 
         private async UniTask NightVisionUseEle(CancellationToken token)
         {
+            if (!GameManager.Instance.IsGamePlaying) return;
+            
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token,
                 this.GetCancellationTokenOnDestroy());
             var linkedToken = linkedCts.Token;

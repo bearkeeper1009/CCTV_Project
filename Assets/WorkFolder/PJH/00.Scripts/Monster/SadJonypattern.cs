@@ -64,6 +64,11 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             _monsterGetEnergy.enabled = false;   
         }
 
+        public void KillPlayer()
+        {
+            throw new NotImplementedException();
+        }
+
         private bool CanBeSeen()
         {
             return !IsPatternAndHide

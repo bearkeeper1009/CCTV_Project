@@ -37,6 +37,11 @@ namespace WorkFolder.BK._00_Script
             currentPos.y = Mathf.Clamp(transform.position.y, minLimit.y, maxLimit.y);
             transform.position = currentPos;
         }
+
+        public void KillPlayer()
+        {
+            throw new NotImplementedException();
         }
+    }
     }   
 

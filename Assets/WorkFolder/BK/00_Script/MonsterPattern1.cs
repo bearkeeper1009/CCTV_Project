@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using UnityEngine.Video;
+using WorkFolder.PJH._00.Scripts;
 
 namespace WorkFolder.BK._00_Script
 {
@@ -7,11 +9,13 @@ namespace WorkFolder.BK._00_Script
    {
       private BK_MonsterGetRisk _monsterGetRisk;
       private BK_MonsterHendle _monsterHendle;
+      private MonsterMoveV2 monsterMove;
+      
 
       public bool pattonOn = false;
-      [SerializeField]private GameObject _comingOutWepEffect;
+      [SerializeField] private GameObject _comingOutWepEffect;
       [SerializeField] private GameObject canvas;
-      
+      [SerializeField] private VideoClip deadClip; 
 
       private float timer = 0;
 
@@ -20,8 +24,19 @@ namespace WorkFolder.BK._00_Script
       {
          _monsterGetRisk = GetComponent<BK_MonsterGetRisk>();
          _monsterHendle = GetComponent<BK_MonsterHendle>();
+         monsterMove = GetComponent<MonsterMoveV2>();
       }
-      
+
+      private void OnEnable()
+      {
+         monsterMove.OnDead += KillPlayer;
+      }
+
+      private void OnDisable()
+      {
+         monsterMove.OnDead -= KillPlayer;
+      }
+
       private void Update()
       {
          /*if (ChackOnPatton())
@@ -53,8 +68,6 @@ namespace WorkFolder.BK._00_Script
                pattonOn = false;
             }
          }
-         
-
       }
       
 
@@ -72,6 +85,11 @@ namespace WorkFolder.BK._00_Script
             _comingOutWepEffect.SetActive(true);
             pattonOn = true;
          }
+      }
+
+      public void KillPlayer()
+      {
+         GameManager.Instance.MonsterDeadPlayer.ShowVideo(deadClip);
       }
    }
 }

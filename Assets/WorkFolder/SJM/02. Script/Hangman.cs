@@ -2,6 +2,8 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Video;
+using WorkFolder.PJH._00.Scripts;
 
 namespace WorkFolder.BK._00_Script
 {
@@ -14,15 +16,29 @@ namespace WorkFolder.BK._00_Script
 
         private BK_MonsterGetRisk _monsterRisk;
         private MonsterGetEnergy _monsterEnergy;
+        private MonsterMoveV2 monsterMove;
 
         private bool isPattern;
         
         private CancellationTokenSource patternCts;
 
+        [SerializeField] private VideoClip deadClip;
+
         private void Awake()
         {
             _monsterRisk = GetComponent<BK_MonsterGetRisk>();
             _monsterEnergy = GetComponent<MonsterGetEnergy>();
+            monsterMove = GetComponent<MonsterMoveV2>();
+        }
+
+        private void OnEnable()
+        {
+            monsterMove.OnDead += KillPlayer;
+        }
+
+        private void OnDisable()
+        {
+            monsterMove.OnDead -= KillPlayer;
         }
 
         private void Update()
@@ -74,6 +90,11 @@ namespace WorkFolder.BK._00_Script
             patternCts =  new CancellationTokenSource();
             _monsterEnergy.enabled = false;
             MinusEnergyRoutine(patternCts.Token).Forget();
+        }
+
+        public void KillPlayer()
+        {
+            GameManager.Instance.MonsterDeadPlayer.ShowVideo(deadClip);
         }
 
         private void EndPattern()

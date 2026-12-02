@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using WorkFolder.PJH._00.Scripts;
 using WorkFolder.PJH._00.Scripts.Camera;
 using Random = UnityEngine.Random;
 
@@ -53,6 +54,8 @@ namespace WorkFolder.BK._00_Script
 
         private void Update()
         {
+            if(!GameManager.Instance.IsGamePlaying) return;
+            
             bool approaching = alwaysApproach || risk.Risk >= 100;
 
             timer += Time.deltaTime;

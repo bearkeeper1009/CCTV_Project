@@ -1,6 +1,8 @@
 ﻿using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Video;
+using WorkFolder.PJH._00.Scripts;
 using WorkFolder.PJH._00.Scripts.Camera;
 using Random = UnityEngine.Random;
 
@@ -11,8 +13,11 @@ namespace WorkFolder.BK._00_Script
      [SerializeField]private Button[]  buttons;
      [SerializeField]private CameraMove _cameraMove;
      private BK_MonsterGetRisk _risk;
+     private MonsterMoveV2 _monsterMove;
      private bool onPatton = false;
      private Action OnPattern;
+     [SerializeField] private VideoClip clip;
+     
 
      private bool onOffFu;//내가 왜 이걸 하고 있더라 힘들다
 
@@ -22,11 +27,13 @@ namespace WorkFolder.BK._00_Script
      private void Awake()
      {
          _risk = GetComponent<BK_MonsterGetRisk>();
+         _monsterMove = GetComponent<MonsterMoveV2>();
      }
 
      private void OnEnable()
      {
          OnPattern += MonsterPattern;
+         _monsterMove.OnDead += KillPlayer;
      }
      
      private void Update()
@@ -57,6 +64,7 @@ namespace WorkFolder.BK._00_Script
      private void OnDisable()
      {
          OnPattern -= MonsterPattern;
+         _monsterMove.OnDead -= KillPlayer;
      }
 
 
@@ -66,6 +74,11 @@ namespace WorkFolder.BK._00_Script
             {
                 button.onClick.AddListener(Test);
             }
+     }
+
+     public void KillPlayer()
+     {
+         GameManager.Instance.MonsterDeadPlayer.ShowVideo(clip);
      }
 
      public void Test()

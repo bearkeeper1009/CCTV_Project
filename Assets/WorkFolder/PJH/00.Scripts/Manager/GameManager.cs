@@ -17,6 +17,7 @@ namespace WorkFolder.PJH._00.Scripts
         [field:SerializeField] public CameraManager CameraManager { get; private set; }
         [field:SerializeField] public VideoPanelController VideoManager { get; private set; }
         [field: SerializeField] public MonsterSpawnManager MonsterSpawnManager { get; private set; }
+        [field : SerializeField] public MonsterDeadPlayer MonsterDeadPlayer { get; private set; }
 
         public static GameManager Instance{get; private set;}
         public bool IsGamePlaying { get; private set; } = true;
