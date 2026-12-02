@@ -1,9 +1,15 @@
 using UnityEngine;
-using UnityEngine.UI;
+using TMPro;
 
 public class DailyBtn : MonoBehaviour
 {
     public GameObject[] pages;
+    public TextMeshProUGUI[] menuLabels;
+    public TextMeshProUGUI pageCounter;
+
+    public Color activeColor = new Color(0.8f, 0.65f, 0.4f); //여기도 색깔때문에 AI
+    public Color normalColor = new Color(0.5f, 0.5f, 0.5f); 
+
     private int currentPage = 0;
 
     void Start()
@@ -23,11 +29,28 @@ public class DailyBtn : MonoBehaviour
             ShowPage(currentPage - 1);
     }
 
-    void ShowPage(int index)
+    void ShowPage(int index) //이건 ai 사용함 텍스트 오류 떠서
     {
-        currentPage = index;
+        if (pages == null || pages.Length == 0) return;
+
+        currentPage = Mathf.Clamp(index, 0, pages.Length - 1);
 
         for (int i = 0; i < pages.Length; i++)
-            pages[i].SetActive(i == currentPage);
+        {
+            if (pages[i] != null)
+                pages[i].SetActive(i == currentPage);
+        }
+
+        if (menuLabels != null)
+        {
+            for (int i = 0; i < menuLabels.Length; i++)
+            {
+                if (menuLabels[i] != null)
+                    menuLabels[i].color = (i == currentPage) ? activeColor : normalColor;
+            }
+        }
+
+        if (pageCounter != null)
+            pageCounter.text = $"{currentPage + 1:00} / {pages.Length:00}";
     }
 }
