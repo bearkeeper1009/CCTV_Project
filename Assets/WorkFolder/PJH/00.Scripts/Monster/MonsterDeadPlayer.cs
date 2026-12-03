@@ -12,6 +12,8 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         [SerializeField] private RawImage videoImage;
         [SerializeField] private CanvasGroup monsterVideoPanel;
 
+        [SerializeField] private CanvasGroup gamePlayHud;
+
 
         private void Awake()
         {
@@ -28,6 +30,11 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         {
             if (clip == null) return;
             GameManager.Instance.StopGame();
+            
+            gamePlayHud.alpha = 0f;
+            gamePlayHud.interactable = false;
+            gamePlayHud.blocksRaycasts = false;
+            
             videoPlayer.Stop();
             monsterVideoPanel.alpha = 1f;
             monsterVideoPanel.blocksRaycasts = true;
