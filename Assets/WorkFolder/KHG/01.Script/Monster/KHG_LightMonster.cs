@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Video;
 using WorkFolder.BK._00_Script;
 using WorkFolder.PJH._00.Scripts;
 using WorkFolder.PJH._00.Scripts.Gimmick;
@@ -15,7 +16,10 @@ public class KHG_LightMonster : MonoBehaviour, IMonster
     [SerializeField, Range(1, 9)] private int monsterCamNumber = 1;
 
     private BK_MonsterGetRisk _monsterRisk;
+    private MonsterMoveV2 monsterMove;
     public int Risk => _monsterRisk.Risk;
+
+    [SerializeField] private VideoClip deadClip;
     
 
 
@@ -25,12 +29,23 @@ public class KHG_LightMonster : MonoBehaviour, IMonster
     private void Awake()
     {
         _monsterRisk = GetComponent<BK_MonsterGetRisk>();
+        monsterMove = GetComponent<MonsterMoveV2>();
+    }
+
+    private void OnEnable()
+    {
+        monsterMove.OnDead += KillPlayer;
+    }
+
+    private void OnDisable()
+    {
+        monsterMove.OnDead -= KillPlayer;
     }
 
     private void Update()
     {
         if (riskSeconds <= 0f || lightGimmick == null || _monsterRisk == null ||
-            GameManager.Instance == null || GameManager.Instance.IsGamePlaying)
+            GameManager.Instance == null || !GameManager.Instance.IsGamePlaying)
             return;
 
         timer += Time.deltaTime;
@@ -62,6 +77,6 @@ public class KHG_LightMonster : MonoBehaviour, IMonster
 
     public void KillPlayer()
     {
-        
+        GameManager.Instance.MonsterDeadPlayer.ShowVideo(deadClip);
     }
 }
