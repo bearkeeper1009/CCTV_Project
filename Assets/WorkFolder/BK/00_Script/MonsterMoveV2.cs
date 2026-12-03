@@ -10,16 +10,21 @@ namespace WorkFolder.BK._00_Script
 {
     public class MonsterMoveV2 : MonoBehaviour
     {
+        private const int OfficeCam = 8;    // 플레이어 바로 앞 칸
+        private const int SpecialCam = 4;   // 특수공간: 일반 몬스터 진입 금지
+
         [SerializeField] private Transform[] points;       // CAM1~9 순서로
         [SerializeField] private CameraMove cameraMove;
         [SerializeField] private float roamTime = 10f;      // 평소 이동 간격
         [SerializeField] private float approachTime = 5f;   // 위험도 100일 때 이동 간격
-        [SerializeField] private int startCam = 4;
+        [SerializeField] private int startCam = 5;          // 4 넣지 말 것
         [SerializeField] private bool alwaysApproach;       // 사람 가구처럼 항상 다가오는 놈
+        [SerializeField] private bool canEnterSpecialCam;   // CAM 4 쓰는 특수 몬스터만 체크
 
         public int Cam { get; private set; }
         private BK_MonsterGetRisk risk;
         private float timer;
+        private bool wasApproaching;
 
         public Func<bool> CanBeWatched { get; set; }
 
@@ -29,8 +34,7 @@ namespace WorkFolder.BK._00_Script
         private static readonly List<MonsterMoveV2> allMonsters = new List<MonsterMoveV2>();
         private static readonly List<int> freeCams = new List<int>();
 
-        // 평소 랜덤 이동용 인접 카메라 표 이것이 왜 하드코딩인줄 아는 데스와?
-        // that it is 그 칸 마다마다 이동 경로 so 이것은 만약에 4칸에서 위험도 100이 되면 5 6 2를 통해서 8로 향하는 고정된 위치로만 이동하는 레전드 하드 코딩 데스ㅋㅋㅋㅋ
+        // 평소 랜덤 이동용 인접 카메라 표 (지도 그대로, CAM 4는 CanEnter에서 걸러짐)
         private static readonly int[][] links =
         {
             new int[] { },
@@ -54,20 +58,29 @@ namespace WorkFolder.BK._00_Script
 
         private void Update()
         {
-            if(!GameManager.Instance.IsGamePlaying) return;
-            
+            if (!GameManager.Instance.IsGamePlaying) return;
+
             bool approaching = alwaysApproach || risk.Risk >= 100;
+
+            // 배회 → 접근 모드로 바뀌는 순간
+            if (approaching && !wasApproaching)
+            {
+                timer = 0;                                  // 밀린 시간으로 즉사 방지
+                if (Cam == OfficeCam) RelocateFromOffice(); // CAM 8에서 100 되면 다른 곳으로 튕김
+            }
+            wasApproaching = approaching;
+
+            if (IsWatched()) return;    // 보고 있는 동안은 타이머 정지
 
             timer += Time.deltaTime;
             if (timer < (approaching ? approachTime : roamTime)) return;
-            if (IsWatched()) return;    // 보고 있으면 대기. 눈 돌리는 순간 바로 움직임
             timer = 0;
 
             if (!approaching)
             {
                 Roam();
             }
-            else if (Cam == 8)
+            else if (Cam == OfficeCam)
             {
                 ReachOffice();
             }
@@ -77,13 +90,13 @@ namespace WorkFolder.BK._00_Script
             }
         }
 
-        // 평소 랜덤 이동: 다른 몬스터가 있는 칸은 제외
+        // 평소 랜덤 이동: 다른 몬스터가 있는 칸, CAM 4 제외
         private void Roam()
         {
             freeCams.Clear();
             foreach (int cam in links[Cam])
             {
-                if (!IsOccupied(cam)) freeCams.Add(cam);
+                if (CanEnter(cam) && !IsOccupied(cam)) freeCams.Add(cam);
             }
 
             // 갈 수 있는 칸이 없으면 이번 턴은 제자리
@@ -91,6 +104,23 @@ namespace WorkFolder.BK._00_Script
 
             MoveTo(freeCams[Random.Range(0, freeCams.Count)]);
         }
+
+        // CAM 8에서 위험도 100 됐을 때: 8, 4, 다른 몬스터 칸 빼고 랜덤 위치로
+        private void RelocateFromOffice()
+        {
+            freeCams.Clear();
+            for (int cam = 1; cam <= points.Length; cam++)
+            {
+                if (cam == OfficeCam || !CanEnter(cam) || IsOccupied(cam)) continue;
+                freeCams.Add(cam);
+            }
+
+            if (freeCams.Count == 0) return;
+
+            MoveTo(freeCams[Random.Range(0, freeCams.Count)]);
+        }
+
+        private bool CanEnter(int cam) => cam != SpecialCam || canEnterSpecialCam;
 
         // 나 말고 다른 몬스터가 그 칸에 있는지
         private bool IsOccupied(int cam)
@@ -108,6 +138,9 @@ namespace WorkFolder.BK._00_Script
                    (CanBeWatched?.Invoke() ?? true);
         }
 
+        // CAM 8로 가는 최단 경로 (CAM 4 안 거침) 이것
+	// 평소 랜덤 이동용 인접 카메라 표 이것이 왜 하드코딩인줄 아는 데스와?
+        // that it is 그 칸 마다마다 이동 경로 so 이것은 만약에 4칸에서 위험도 100이 되면 5 6 2를 통해서 8로 향하는 고정된 위치로만 이동하는 레전드 하드 코딩 데스ㅋㅋㅋㅋ
         private int NextCam(int cam)
         {
             switch (cam)
@@ -115,7 +148,7 @@ namespace WorkFolder.BK._00_Script
                 case 1: return 8;
                 case 2: return Random.value < 0.5f ? 3 : 9;
                 case 3: return 7;
-                case 4: return new[] { 6, 2, 5 }[Random.Range(0, 3)];
+                case 4: return new[] { 6, 2, 5 }[Random.Range(0, 3)];  // CAM 4 쓰는 특수 몬스터용
                 case 5: return 9;
                 case 6: return 3;
                 case 7: return 8;
@@ -127,6 +160,12 @@ namespace WorkFolder.BK._00_Script
         // 다른 스크립트에서도 쓰는 용도: 유인, 원위치 등
         public void MoveTo(int cam)
         {
+            if (!CanEnter(cam))
+            {
+                Debug.LogWarning($"{name}: CAM {SpecialCam}은 특수공간이라 이동 불가");
+                return;
+            }
+
             Cam = cam;
             transform.position = points[cam - 1].position;
         }
