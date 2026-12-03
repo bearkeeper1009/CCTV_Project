@@ -34,6 +34,11 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             
             
             videoPlayer.clip = clip;
+
+            if (clip.audioTrackCount > 0)
+            {
+                videoPlayer.SetTargetAudioSource(0, GetComponent<AudioSource>());
+            }
             
             videoPlayer.Play();
         }

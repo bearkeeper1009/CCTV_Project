@@ -32,6 +32,14 @@ namespace WorkFolder.BK._00_Script
 
        }
 
+       private void Update()
+       {
+           if (Keyboard.current.kKey.wasPressedThisFrame)
+           {
+               FullMaxEnergy?.Invoke();
+           }
+       }
+
 
        private void OnEnable()
        {
