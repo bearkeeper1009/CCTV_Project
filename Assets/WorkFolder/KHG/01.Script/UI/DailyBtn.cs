@@ -1,5 +1,8 @@
-using UnityEngine;
+using DG.Tweening;
 using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
+using WorkFolder.PJH._00.Scripts;
 
 public class DailyBtn : MonoBehaviour
 {
@@ -7,8 +10,12 @@ public class DailyBtn : MonoBehaviour
     public TextMeshProUGUI[] menuLabels;
     public TextMeshProUGUI pageCounter;
 
+    [SerializeField] private GameObject settingsPanel;
+
+
     public Color activeColor = new Color(0.8f, 0.65f, 0.4f); //여기도 색깔때문에 AI
-    public Color normalColor = new Color(0.5f, 0.5f, 0.5f); 
+    public Color normalColor = new Color(0.5f, 0.5f, 0.5f);
+
 
     private int currentPage = 0;
 
@@ -27,6 +34,22 @@ public class DailyBtn : MonoBehaviour
     {
         if (currentPage > 0)
             ShowPage(currentPage - 1);
+    }
+
+    public void OpenSettings()
+    {
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(true);
+        }
+
+    }
+    public void CloseSettings()
+    {
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
+        }
     }
 
     void ShowPage(int index) //이건 ai 사용함 텍스트 오류 떠서
