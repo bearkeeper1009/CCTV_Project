@@ -15012,6 +15012,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a96455255f01f22428659a7784984fa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SmallMan
+  deadClip: {fileID: 32900000, guid: e0f462ac1f357a141bf9e292db2e4401, type: 3}
 --- !u!137 &5340370494197223301
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -15107,6 +15108,7 @@ GameObject:
   - component: {fileID: 8398333771880238647}
   - component: {fileID: 7586610451337019945}
   - component: {fileID: 5309341679663209282}
+  - component: {fileID: 8398333771880238648}
   m_Layer: 0
   m_Name: Observe man - Monster
   m_TagString: Untagged
@@ -16575,6 +16577,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.BK_MonsterHendle
   monsterData: {fileID: 11400000, guid: f72bf7274cbde3e41a93887456628beb, type: 2}
+--- !u!114 &8398333771880238648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5412345101928472002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e39a583fc27fd4f80f3169131f30eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterMoveV2
+  points: []
+  cameraMove: {fileID: 1076480981}
+  roamTime: 10
+  approachTime: 5
+  startCam: 4
+  alwaysApproach: 0
+  canEnterSpecialCam: 1
 --- !u!222 &8497570855854367297
 CanvasRenderer:
   m_ObjectHideFlags: 0
