@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 using WorkFolder.BK._00_Script;
 
 namespace WorkFolder.PJH._00.Scripts.Monster
@@ -9,6 +10,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
     {
         [SerializeField] private float patternTime = 8f;
         [SerializeField] private GameObject jonyVisual;
+        [SerializeField] private VideoClip deadClip; 
         private Renderer[] _jonyRenderers;
 
         private BK_MonsterGetRisk _monsterRisk;
@@ -30,13 +32,13 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         private void OnEnable()
         {
-            monsterMoveV2.OnDead += HandleDead;
+            monsterMoveV2.OnDead += KillPlayer;
             monsterMoveV2.CanBeWatched = CanBeSeen;
         }
 
         private void OnDisable()
         {
-            monsterMoveV2.OnDead -= HandleDead;
+            monsterMoveV2.OnDead -= KillPlayer;
             monsterMoveV2.CanBeWatched = null;
         }
 
@@ -66,7 +68,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         public void KillPlayer()
         {
-            throw new NotImplementedException();
+            GameManager.Instance.MonsterDeadPlayer.ShowVideo(deadClip);
         }
 
         private bool CanBeSeen()
@@ -99,10 +101,5 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         }
 
 
-        private void HandleDead()
-        {
-            Debug.Log("조니죠스타가 죽었어 ㅅㅂ ㅠㅠㅠㅠ");
-            SceneManager.LoadScene(3);
-        }
     }
 }

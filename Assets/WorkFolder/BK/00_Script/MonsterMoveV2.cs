@@ -177,7 +177,7 @@ namespace WorkFolder.BK._00_Script
             timer = 0;
         }
 
-        private void ReachOffice()
+        public void ReachOffice()
         {
             enabled = false;
             Debug.Log("관리실 도착 → 사망");
