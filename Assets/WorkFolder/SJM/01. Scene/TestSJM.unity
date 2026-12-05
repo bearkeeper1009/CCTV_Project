@@ -5548,7 +5548,7 @@ MonoBehaviour:
   waitReleaseTime: 6
   mapGimmickPanel: {fileID: 1870983488}
   disturbPanel: {fileID: 297033173}
-  deadClip: {fileID: 32900000, guid: 911839b751afc6446bf79ab31219f2bd, type: 3}
+  deadClip: {fileID: 32900000, guid: b02e36493e946de45a800c3629d28943, type: 3}
   patternStartSFX: {fileID: 8300000, guid: 59330f481cd31ea419cc04d0db9a5939, type: 3}
   patternEndSFX: {fileID: 8300000, guid: 99524ea24fe94404fbff672f6ca926e6, type: 3}
 --- !u!114 &856609570
@@ -7040,6 +7040,7 @@ Transform:
   - {fileID: 492847798}
   - {fileID: 1369539436}
   - {fileID: 1173424282}
+  - {fileID: 1326081635}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1287733471
@@ -7333,6 +7334,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323698192}
   m_CullTransparentMesh: 1
+--- !u!1 &1326081634
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1326081635}
+  - component: {fileID: 1326081636}
+  m_Layer: 0
+  m_Name: SaveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1326081635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326081634}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1259792089}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1326081636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326081634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82efff6e217fa8a4aa9548d39c6b68d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DaySaveController
+  _timeManager: {fileID: 1369539437}
+  _minDay: 1
+  _maxDay: 5
+  _loadOnStart: 1
+  _autoSaveOnDayChange: 1
 --- !u!1 &1337324687
 GameObject:
   m_ObjectHideFlags: 0
@@ -8123,6 +8173,7 @@ GameObject:
   - component: {fileID: 1403844388}
   - component: {fileID: 1403844389}
   - component: {fileID: 1403844390}
+  - component: {fileID: 1403844391}
   m_Layer: 0
   m_Name: MonsterDeadVedioPlayer
   m_TagString: Untagged
@@ -8168,7 +8219,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1403844387}
   m_Enabled: 1
-  m_VideoClip: {fileID: 0}
+  m_VideoClip: {fileID: 32900000, guid: 7feb20f3fe55970408de44426fda7b1d, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -8181,21 +8232,118 @@ VideoPlayer:
   m_DataSource: 0
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
-  m_AudioOutputMode: 2
+  m_AudioOutputMode: 1
   m_TargetAudioSources:
-  - {fileID: 0}
+  - {fileID: 1403844391}
   m_DirectAudioVolumes:
   - 1
   m_Url: 
   m_EnabledAudioTracks: 01
   m_DirectAudioMutes: 00
   m_ControlledAudioTrackCount: 1
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_SkipOnDrop: 1
   m_Looping: 0
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!82 &1403844391
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403844387}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5260917451502051237, guid: 0583ac8c4f9c8874eb2cdd5c5e210606, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1486430477
 GameObject:
   m_ObjectHideFlags: 0
@@ -15261,7 +15409,7 @@ MonoBehaviour:
   targetRisk: 100
   minusEnergyAmount: 2
   minusDuration: 1
-  deadClip: {fileID: 32900000, guid: 84241587cdbb8ff4a9cae2b3705b8b83, type: 3}
+  deadClip: {fileID: 32900000, guid: 8fa247eaf24b8224cbd8969b04d6709b, type: 3}
 --- !u!4 &6175929228063215230
 Transform:
   m_ObjectHideFlags: 0
@@ -16420,6 +16568,7 @@ MonoBehaviour:
   maxRisk: 100
   lightGimmick: {fileID: 0}
   monsterCamNumber: 1
+  deadClip: {fileID: 32900000, guid: f55ba013ff9d6704693941942c9d4e7d, type: 3}
 --- !u!224 &8576185909092672814
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16685,6 +16834,7 @@ GameObject:
   - component: {fileID: 7018440233696647072}
   - component: {fileID: 1183535835075459582}
   - component: {fileID: 8560463265301779291}
+  - component: {fileID: 8793623279927257593}
   m_Layer: 0
   m_Name: fanaticism - Monster
   m_TagString: Untagged
@@ -16692,6 +16842,33 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
+--- !u!114 &8793623279927257593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8793623279927257592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e39a583fc27fd4f80f3169131f30eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterMoveV2
+  points:
+  - {fileID: 512274242}
+  - {fileID: 815257616}
+  - {fileID: 1041267349}
+  - {fileID: 106036653}
+  - {fileID: 1964552998}
+  - {fileID: 599589030}
+  - {fileID: 1789937495}
+  - {fileID: 1060844886}
+  - {fileID: 1136194546}
+  cameraMove: {fileID: 1076480981}
+  roamTime: 10
+  approachTime: 5
+  startCam: 4
+  alwaysApproach: 0
 --- !u!224 &8793898652642478915
 RectTransform:
   m_ObjectHideFlags: 0

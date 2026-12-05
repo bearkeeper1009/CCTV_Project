@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: MonsterData 02
   m_EditorClassIdentifier: Assembly-CSharp::MonsterData
   monsterID: 2
-  monsterName: Smile Man
+  monsterName: "\uC0AC\uB78C \uAC00\uAD6C"
   monsterIntroduction:
-  - "\uC6C3\uB294 \uB0A8\uC790\uC774\uB2E4."
+  - "\uBA38\uB9AC\uC5D4 \uC804\uB4F1\uAC13\uC774 \uC788\uC5B4\uC11C \uB9C8\uCE58
+    \uC804\uB4F1\uCC98\uB7FC \uC0DD\uACBC\uC73C\uB098 \uADF8 \uC804\uB4F1\uAC13\uC744
+    \uC9C0\uC9C0\uD558\uB294 \uC9C0\uC9C0\uB300\uB294 \uC778\uAC04\uC758 \uBAB8\uC774\uB2E4."
   getEnergy: 0
   getRisk: 0
   energyDelayTime: 0
