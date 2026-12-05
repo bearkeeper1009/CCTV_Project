@@ -20,4 +20,4 @@ MonoBehaviour:
   getRisk: 0
   energyDelayTime: 0
   riskDelayTime: 0
-  monsterSprite: {fileID: 0}
+  monsterSprite: {fileID: -4147641437122497877, guid: 9b52e4243b14ae843a7cede74ffd358d, type: 3}

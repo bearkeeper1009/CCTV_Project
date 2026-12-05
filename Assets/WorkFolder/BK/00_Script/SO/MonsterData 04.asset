@@ -12,14 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7fc946434d2aea44bc829fd2596dd37, type: 3}
   m_Name: MonsterData 04
   m_EditorClassIdentifier: Assembly-CSharp::MonsterData
-  monsterID: 2
-  monsterName: "\uC0AC\uB78C \uAC00\uAD6C"
+  monsterID: 5
+  monsterName: "\uB2E8\uC808"
   monsterIntroduction:
-  - "\uBA38\uB9AC\uC5D4 \uC804\uB4F1\uAC13\uC774 \uC788\uC5B4\uC11C \uB9C8\uCE58
-    \uC804\uB4F1\uCC98\uB7FC \uC0DD\uACBC\uC73C\uB098 \uADF8 \uC804\uB4F1\uAC13\uC744
-    \uC9C0\uC9C0\uD558\uB294 \uC9C0\uC9C0\uB300\uB294 \uC778\uAC04\uC758 \uBAB8\uC774\uB2E4."
+  - "\uC778\uAC04\uCC98\uB7FC \uC0DD\uAE34 \uAC80\uC740 \uD615\uCCB4\uB2E4."
   getEnergy: 0
   getRisk: 0
   energyDelayTime: 0
   riskDelayTime: 0
-  monsterSprite: {fileID: 3310002292416464744, guid: 52e21772105f5f045ace8d2c862215ee, type: 3}
+  monsterSprite: {fileID: 5876871927962155064, guid: 01574ea1709cacf44b13e3496b31abe7, type: 3}

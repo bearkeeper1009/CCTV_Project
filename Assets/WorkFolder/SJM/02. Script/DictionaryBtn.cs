@@ -108,7 +108,14 @@ public class DictionaryBtn : MonoBehaviour
     {
         ShowMonsterByIndex(6);
     }
-
+    public void Dictionary008()
+    {
+        ShowMonsterByIndex(7);
+    }
+    public void Dictionary009()
+    {
+        ShowMonsterByIndex(8);
+    }
     public void DictionaryClose()
     {
         transform.DOScale(new Vector3(0, 0, 0), duration);
