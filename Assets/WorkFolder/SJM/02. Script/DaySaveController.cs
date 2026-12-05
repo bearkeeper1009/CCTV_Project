@@ -1,4 +1,16 @@
+using System;
 using UnityEngine;
+
+
+
+[Serializable]
+public class DayCheckpoint
+{
+    public int day;
+    public int targetQuota;
+    public int[] monsterIds;
+}
+
 
 public class DaySaveController : MonoBehaviour
 {
