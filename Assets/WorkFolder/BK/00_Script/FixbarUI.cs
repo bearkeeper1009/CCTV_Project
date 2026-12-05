@@ -1,9 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using DG.Tweening;
 using UnityEngine;
-using WorkFolder.PJH._00.Scripts;
 
 namespace WorkFolder.BK._00_Script
 {

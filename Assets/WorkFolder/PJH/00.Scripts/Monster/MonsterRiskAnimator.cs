@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using WorkFolder.BK._00_Script;
 
 namespace WorkFolder.PJH._00.Scripts.Monster

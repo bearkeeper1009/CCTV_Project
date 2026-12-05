@@ -1,7 +1,4 @@
-using System;
-using System.Collections;
 using UnityEngine;
-using DG.Tweening;
 using UnityEngine.Video;
 using WorkFolder.BK._00_Script;
 using WorkFolder.PJH._00.Scripts.Manager;

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.Video;
 using WorkFolder.PJH._00.Scripts;
@@ -7,6 +6,8 @@ namespace WorkFolder.BK._00_Script
 {
    public class MonsterPattern1 : MonoBehaviour,IMonster
    {
+      
+      
       private BK_MonsterGetRisk _monsterGetRisk;
       private BK_MonsterHendle _monsterHendle;
       private MonsterMoveV2 monsterMove;
@@ -15,7 +16,9 @@ namespace WorkFolder.BK._00_Script
       public bool pattonOn = false;
       [SerializeField] private GameObject _comingOutWepEffect;
       [SerializeField] private GameObject canvas;
-      [SerializeField] private VideoClip deadClip; 
+      [SerializeField] private VideoClip deadClip;
+      [SerializeField] private AudioSource audioSource;
+      [SerializeField] private AudioClip noSignalClip;
 
       private float timer = 0;
 
@@ -74,6 +77,7 @@ namespace WorkFolder.BK._00_Script
       public void OffPatton()
       {
          _monsterGetRisk.SetRisk(0);
+         audioSource.Stop();
       }
 
       public void MonsterPattern()
@@ -83,6 +87,8 @@ namespace WorkFolder.BK._00_Script
             Debug.Log("진입");
             //Instantiate(_comingOutWepEffect, canvasPoint.position, Quaternion.identity,canvas.transform);  
             _comingOutWepEffect.SetActive(true);
+            audioSource.clip = noSignalClip;
+            audioSource.Play();
             pattonOn = true;
          }
       }

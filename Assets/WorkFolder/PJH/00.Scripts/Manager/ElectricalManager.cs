@@ -1,10 +1,5 @@
-using System;
-using System.Threading;
-using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 namespace WorkFolder.PJH._00.Scripts
 {

@@ -1,4 +1,3 @@
-using System;
 using ColbyO.VNTG.CRT;
 using DG.Tweening;
 using UnityEngine;

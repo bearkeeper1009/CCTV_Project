@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace WorkFolder.BK._00_Script

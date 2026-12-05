@@ -1,10 +1,5 @@
 ﻿using UnityEngine;
-using System;
-using UnityEngine;
-using UnityEngine.Serialization;
 using DG.Tweening;
-using TMPro;
-using UnityEngine.UI;
 
 namespace WorkFolder.BK._00_Script
 {

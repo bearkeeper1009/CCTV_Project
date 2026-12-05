@@ -1,9 +1,7 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Video;
 using DG.Tweening;
 using UnityEngine.UI;
-using WorkFolder.BK._00_Script;
 
 namespace WorkFolder.PJH._00.Scripts.UI
 {

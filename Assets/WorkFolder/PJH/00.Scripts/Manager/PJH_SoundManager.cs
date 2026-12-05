@@ -1,6 +1,4 @@
 using System.Collections;
-using NUnit.Framework.Internal.Filters;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace WorkFolder.PJH._00.Scripts.Manager

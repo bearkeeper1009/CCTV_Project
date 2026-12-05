@@ -1,7 +1,5 @@
-using System;
 using UnityEngine;
 using DG.Tweening;
-using UnityEngine.UI;
 
 public class ButtonMove : MonoBehaviour
 {
