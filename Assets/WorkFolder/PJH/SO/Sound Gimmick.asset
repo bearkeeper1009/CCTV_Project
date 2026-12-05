@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e38c5646e224ddf9e3178c9fee07efa, type: 3}
   m_Name: Sound Gimmick
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH.SO.GimmickDataSO
-  mapSprite: {fileID: -5126300575422740772, guid: e66fdcc6653f5b3408f4257a74c76750, type: 3}
+  mapSprite: {fileID: -2798535499124041441, guid: 575528e17596b32449dd8a05d976616a, type: 3}
   camNumber: CAM 3
   gimmickType: 1
   targetCameraIndex: 2

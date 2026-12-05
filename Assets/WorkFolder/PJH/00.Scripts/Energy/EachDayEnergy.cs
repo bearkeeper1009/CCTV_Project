@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using WorkFolder.PJH._00.Scripts.Manager;
 
 public class EachDayEnergy : MonoBehaviour
 {

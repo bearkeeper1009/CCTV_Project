@@ -69,11 +69,17 @@ namespace WorkFolder.PJH._00.Scripts.UI
         private void OnVideoEnd(VideoPlayer player)
         {
             player.Stop();
-            GameManager.Instance.DayManager.BiginDay();
 
-            panelCanvas.DOFade(0f, fadeDuration);
-            panelCanvas.blocksRaycasts = false;
-            panelCanvas.interactable = false;
+            panelCanvas.DOFade(0f, fadeDuration).OnComplete(() =>
+            {
+                videoImage.enabled = false;
+                panelCanvas.blocksRaycasts = false;
+                panelCanvas.interactable = false;
+                
+                GameManager.Instance.DayManager.OnDayVideoFinished();
+            });
+            
+            
         }
 
         private void OnDestroy()

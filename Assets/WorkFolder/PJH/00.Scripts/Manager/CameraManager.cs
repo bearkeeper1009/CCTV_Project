@@ -105,6 +105,11 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             RefeshVisionEffect();
             CancelNightVisionTask();
         }
+        
+        public bool IsCameraLit(int cameraIndex)
+        {
+            return lightGimmick != null && lightGimmick.IsLightOn(cameraIndex);
+        }
 
 
         private async UniTask NightVisionUseEle(CancellationToken token)

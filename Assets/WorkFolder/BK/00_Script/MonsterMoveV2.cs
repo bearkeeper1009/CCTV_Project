@@ -27,6 +27,13 @@ namespace WorkFolder.BK._00_Script
         private bool wasApproaching;
 
         public Func<bool> CanBeWatched { get; set; }
+        
+        public static event Action<Transform> OnCameraEntered; // PJH
+
+        public static void NotifyCameraEntered(Transform cameraPoint) // PJH
+        {
+            OnCameraEntered?.Invoke(cameraPoint);
+        }
 
         public event Action OnDead;
 
@@ -58,7 +65,11 @@ namespace WorkFolder.BK._00_Script
 
         private void Update()
         {
+            
+            
             if (!GameManager.Instance.IsGamePlaying) return;
+
+            if (Cam > 0 && GameManager.Instance.CameraManager.IsCameraLit(Cam - 1)) return;
 
             bool approaching = alwaysApproach || risk.Risk >= 100;
 
@@ -167,8 +178,14 @@ namespace WorkFolder.BK._00_Script
                 return;
             }
 
+            int previousCam = Cam;
+            Transform cameraPoint = points[cam - 1];
+
             Cam = cam;
-            transform.position = points[cam - 1].position;
+            transform.position = cameraPoint.position;
+
+            if (previousCam > 0 && previousCam != Cam)
+                NotifyCameraEntered(cameraPoint);
         }
         
         
@@ -205,6 +222,7 @@ namespace WorkFolder.BK._00_Script
                     continue;
                 
                 monster.ResetTo(targetCam);
+                monster.risk?.SetRisk(0);
                 return true;
             }
             return false;

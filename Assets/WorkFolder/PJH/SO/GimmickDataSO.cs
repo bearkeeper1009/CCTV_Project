@@ -15,6 +15,7 @@ namespace WorkFolder.PJH.SO
     public enum GimmickType
     {
         Light,
-        Noise
+        Noise,
+        Sensor
     }
 }

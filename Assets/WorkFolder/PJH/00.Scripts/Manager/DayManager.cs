@@ -4,6 +4,7 @@ using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Video;
 using WorkFolder.BK._00_Script;
+using WorkFolder.PJH._00.Scripts.Manager;
 using WorkFolder.PJH._00.Scripts.Monster;
 
 namespace WorkFolder.PJH._00.Scripts
@@ -20,6 +21,10 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private VideoClip[] dayVideoClip;
 
         [SerializeField] private ElectricSheepPattern electricSheep;
+
+        [SerializeField] private GameObject introNotePanel;
+        [SerializeField] private GameObject invisiblePanel;
+        private bool showIntroNoteAfterVideo;
 
 
         private void Start()
@@ -49,7 +54,7 @@ namespace WorkFolder.PJH._00.Scripts
                 BiginDay();
                 return;
             }
-            
+            showIntroNoteAfterVideo = checkPoint == null;
             game.VideoManager.ShowVideo(dayVideoClip[TimeManager.CurrentDay - 1]);
             
         }
@@ -79,6 +84,31 @@ namespace WorkFolder.PJH._00.Scripts
                 electricSheep.ResetForNewDay();
             GameManager.Instance.VideoManager.ShowVideo(dayVideoClip[TimeManager.CurrentDay - 1]);
             Debug.Log(TimeManager.CurrentDay-1);
+        }
+
+        public void OnDayVideoFinished()
+        {
+            bool openIntroNote = showIntroNoteAfterVideo;
+            showIntroNoteAfterVideo = false;
+
+            if (openIntroNote && introNotePanel != null)
+            {
+                introNotePanel.SetActive(true);
+                invisiblePanel.SetActive(true);
+                return;
+            }
+
+            BiginDay();
+        }
+        
+        public void StartFirstShift()
+        {
+            if (introNotePanel == null || !introNotePanel.activeSelf)
+                return;
+
+            introNotePanel.SetActive(false);
+            invisiblePanel.SetActive(false);
+            BiginDay();
         }
 
 

@@ -10,10 +10,12 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
         [SerializeField] private CameraMove cameraMove;
         [SerializeField] private AudioClip lureSfx;
         [SerializeField] private int useAmount;
+        
+        public int UseAmount => useAmount;
 
         private float cooldownDuration;
         private float cooldownEndsAt;
-        
+
         public bool IsCoolingDown => Time.unscaledTime < cooldownEndsAt;
 
         public float CooldownProgress
@@ -27,6 +29,7 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
                 return Mathf.Clamp01(1f - remaining / cooldownDuration);
             }
         }
+        
 
         public void MakeSound(int targetCameraIndex)
         {
@@ -35,13 +38,19 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
 
             if (!game.ElectricalManager.CanUseElectrical()) return;
             
-            if (game == null || !game.IsGamePlaying ||
-                cameraMove == null || targetCameraIndex < 0)
+            if (game == null || !game.IsGamePlaying || IsCoolingDown ||
+                cameraMove == null || targetCameraIndex < 0 ||
+                lureSfx == null || game.SoundManager == null)
                 return;
+            
+            if (!game.ElectricalManager.CanUseElectrical()) return;
 
             int sourceCam = cameraMove.CurrentCameraIndex + 1;
             int targetCam = targetCameraIndex + 1;
-
+            
+            cooldownDuration = lureSfx.length;
+            cooldownEndsAt = Time.unscaledTime + cooldownDuration;
+            
             game.SoundManager?.PlaySfx(lureSfx);
             game.ElectricalManager.UseElectrical(useAmount);
             MonsterMoveV2.TryLureFromCamera(sourceCam, targetCam);

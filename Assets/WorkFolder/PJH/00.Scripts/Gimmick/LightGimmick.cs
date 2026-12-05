@@ -12,6 +12,8 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
         [SerializeField] private float lightUseDuration;
         [SerializeField] private int lightUseAmount;
         
+        public int LightUseAmount => lightUseAmount;
+        
         private readonly Dictionary<int, CancellationTokenSource> lightTasks = new(); //AI 사용했음
         public event Action OnLightChanged;
         public bool IsLightOn(int cameraIndex) => lightTasks.ContainsKey(cameraIndex);

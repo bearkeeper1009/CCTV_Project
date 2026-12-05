@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e38c5646e224ddf9e3178c9fee07efa, type: 3}
-  m_Name: Gimmick 3
+  m_Name: Sensor Gimmick
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH.SO.GimmickDataSO
-  mapSprite: {fileID: -4610208323531948063, guid: d7fcff74d1724ab4284fcbbf45a26da8, type: 3}
-  camNumber: CAM 2
-  gimmickDescription: "\uD14C\uC2A4\uD2B8\n"
+  mapSprite: {fileID: 1466015442547063224, guid: f0318c5679b48af4d89f8e1270b55495, type: 3}
+  camNumber: CAM 8
+  gimmickType: 2
+  targetCameraIndex: 8
+  gimmickDescription: 

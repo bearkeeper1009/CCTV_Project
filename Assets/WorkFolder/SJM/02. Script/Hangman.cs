@@ -115,6 +115,7 @@ namespace WorkFolder.BK._00_Script
         {
             patternRoutine = null;
             _monsterEnergy.enabled = true;
+            _monsterRisk.SetRisk(0);
         }
 
 

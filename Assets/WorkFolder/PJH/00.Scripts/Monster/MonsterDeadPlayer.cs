@@ -53,7 +53,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         private void OnVideoEnd(VideoPlayer player)
         {
             player.Stop();
-            SceneManager.LoadScene(3);
+            SceneManager.LoadScene(2);
         }
 
     }

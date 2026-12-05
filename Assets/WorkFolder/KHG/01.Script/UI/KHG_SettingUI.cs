@@ -10,7 +10,11 @@ public class KHG_SettingUI : MonoBehaviour
 
     private Vector3 baseScale;
     [SerializeField] private Vector3 targetScale;
+    [SerializeField] private AudioClip clickSound;
+    
+    [SerializeField] private AudioSource audioSource;
 
+    private bool isOpen;
 
     private void Awake()
     {
@@ -18,14 +22,37 @@ public class KHG_SettingUI : MonoBehaviour
     }
 
     private Sequence _sequence;
+
+
+
+    public void OnOffSetting()
+    {
+        isOpen = !isOpen;
+
+        if (isOpen)
+        {
+            OpenSettings();
+        }
+
+        else
+        {
+            CloseSettings();
+        }
+    }
+    
+    
+    
     public void OpenSettings()
     {
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
             _sequence = DOTween.Sequence();
+            PlayClickSound();
             _sequence.Append(transform.DOScale(baseScale, OnDuration).SetEase(Ease.OutExpo));
-            GameManager.Instance.StopGame();
+
+            if(GameManager.Instance != null)
+                GameManager.Instance.StopGame();
         }
             
     }
@@ -34,7 +61,18 @@ public class KHG_SettingUI : MonoBehaviour
     {
         _sequence = DOTween.Sequence();
         _sequence.Append(transform.DOScale(targetScale, OffDuration).SetEase(Ease.InExpo));
-        _sequence.AppendCallback(() => gameObject.SetActive(false));
-        GameManager.Instance.ResumeGame();
+        PlayClickSound();
+        _sequence.AppendCallback(() =>
+        {
+            gameObject.SetActive(false);
+            if(GameManager.Instance != null)
+                GameManager.Instance.ResumeGame();
+        });
+        
+    }
+
+    private void PlayClickSound()
+    {
+        audioSource.PlayOneShot(clickSound);
     }
 }

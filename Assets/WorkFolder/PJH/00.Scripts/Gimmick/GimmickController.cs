@@ -1,5 +1,7 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using WorkFolder.PJH.SO;
 
@@ -11,14 +13,24 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
         [SerializeField] private GimmickDataSO[] gimmickDatas;
         [SerializeField] private TextMeshProUGUI camText;
         [SerializeField] private TextMeshProUGUI gimmickText;
+        [SerializeField] private TextMeshProUGUI useAmountText;
         [SerializeField] private Button gimmickButton;
         [SerializeField] private Image mapImage; 
         
         [Header("기믹 컴포넌트")]
         [SerializeField] private SoundGimmick soundGimmick;
         [SerializeField] private LightGimmick lightGimmick;
+        [SerializeField] private SensorGimmick sensorGimmick;
+
+        [SerializeField] private GameObject noiseCooldownBar;
+        [SerializeField] private Image noiseCooldownFill;
         
         private int currentIndex = 0;
+        
+     
+        
+        
+        
 
         private void OnEnable()
         {
@@ -33,7 +45,29 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
             if (lightGimmick != null)
                 lightGimmick.OnLightChanged -= RefreshSelectedGimmick;
         }
+        
+        private void Update()
+        {
+            RefreshNoiseCoolDown();
+        }
 
+  
+
+        private void RefreshNoiseCoolDown()
+        {
+            bool showNoise = gimmickDatas[currentIndex].gimmickType == GimmickType.Noise
+                             && soundGimmick != null;
+            
+            if(noiseCooldownBar.activeSelf != showNoise)
+                noiseCooldownBar.SetActive(showNoise);
+
+            gimmickButton.interactable = !showNoise || !soundGimmick.IsCoolingDown;
+
+            if (showNoise)
+            {
+                noiseCooldownFill.fillAmount = soundGimmick.CooldownProgress;
+            }
+        }
 
 
         public void UseGimmick()
@@ -51,7 +85,17 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
                 
                 case GimmickType.Noise:
                     if(soundGimmick != null)
+                        
                         soundGimmick.MakeSound(selected.targetCameraIndex);
+
+                    RefreshNoiseCoolDown();
+                    break;
+                
+                case GimmickType.Sensor:
+                    if(sensorGimmick != null)
+                        sensorGimmick.ToggleSensor();
+                    
+                    RefreshSelectedGimmick();
                     break;
             }
         }
@@ -84,10 +128,22 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
                 && lightGimmick != null && selected.targetCameraIndex >= 0)
             {
                 string state = lightGimmick.IsLightOn(selected.targetCameraIndex) ? "ON" : "OFF";
-                gimmickText.text = $"{selected.camNumber} 조명 {state}";
+                gimmickText.text = $"조명 {state}";
+                useAmountText.text = $"초당 전력 {lightGimmick.LightUseAmount}% 사용";
                 return;
             }
+            
+            if (selected.gimmickType == GimmickType.Noise)
+            {
+                useAmountText.text = $"전력 {soundGimmick.UseAmount}% 사용";
+            }
 
+
+            if (selected.gimmickType == GimmickType.Sensor)
+            {
+                gimmickText.text = sensorGimmick != null && sensorGimmick.IsSensorOn ? "센서등 ON" : "센서등 OFF";
+            }
+            
             gimmickText.text = selected.gimmickDescription;
         }
     }
