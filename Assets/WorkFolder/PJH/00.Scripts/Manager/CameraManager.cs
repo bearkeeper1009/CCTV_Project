@@ -98,7 +98,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             crtSettings.EnableNightVision.Override(isCurrentCameraLit || IsNightVisionON);
         }
 
-        private void TurnOffNightVision()
+        public void TurnOffNightVision()
         {
             IsNightVisionON = false;
             nightIcon.sprite = nightVisionOffSprite;

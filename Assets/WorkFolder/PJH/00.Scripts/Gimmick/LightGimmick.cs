@@ -55,6 +55,17 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
             
         }
         
+        public void TurnOffAllLights()
+        {
+            var cameraIndices = new List<int>(lightTasks.Keys);
+
+            foreach (int cameraIndex in cameraIndices)
+            {
+                TurnOffLight(cameraIndex);
+            }
+        }
+        
+        
         public void TurnOnOffLight(int targetCameraIndex) //AI 사용했음
         {
             if (!GameManager.Instance.IsGamePlaying)

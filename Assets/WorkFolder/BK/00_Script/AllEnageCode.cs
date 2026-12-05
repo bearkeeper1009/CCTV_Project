@@ -68,6 +68,9 @@ namespace WorkFolder.BK._00_Script
            
            if (AllEnergy >= eachDayEnergy.ToDayEnergy)
            {
+               
+               GameManager.Instance.DayManager.TurnOffPoweredDevices();
+               
                if (TimeManager.CurrentDay == 5)
                {
                    GameManager.Instance.StopGame();

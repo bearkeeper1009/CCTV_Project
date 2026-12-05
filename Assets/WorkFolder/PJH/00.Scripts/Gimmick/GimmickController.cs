@@ -35,6 +35,9 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
             if (lightGimmick != null)
                 lightGimmick.OnLightChanged += RefreshSelectedGimmick;
 
+            if (sensorGimmick != null)
+                sensorGimmick.OnSensorChanged += RefreshSelectedGimmick;
+
             RefreshSelectedGimmick();
         }
 
@@ -42,6 +45,9 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
         {
             if (lightGimmick != null)
                 lightGimmick.OnLightChanged -= RefreshSelectedGimmick;
+
+            if (sensorGimmick != null)
+                sensorGimmick.OnSensorChanged -= RefreshSelectedGimmick;
         }
         
         private void Update()
@@ -90,10 +96,7 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
                     break;
                 
                 case GimmickType.Sensor:
-                    if(sensorGimmick != null)
-                        sensorGimmick.ToggleSensor();
-                    
-                    RefreshSelectedGimmick();
+                    sensorGimmick?.ToggleSensor();
                     break;
             }
         }
@@ -140,6 +143,7 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
             if (selected.gimmickType == GimmickType.Sensor)
             {
                 gimmickText.text = sensorGimmick != null && sensorGimmick.IsSensorOn ? "센서등 ON" : "센서등 OFF";
+                return;
             }
             
             gimmickText.text = selected.gimmickDescription;

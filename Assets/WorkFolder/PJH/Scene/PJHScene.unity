@@ -3631,6 +3631,8 @@ MonoBehaviour:
   electricSheep: {fileID: 856609569}
   introNotePanel: {fileID: 8226400530956845572}
   invisiblePanel: {fileID: 1688932857}
+  lightGimmick: {fileID: 912522850}
+  sensorGimmick: {fileID: 912522852}
 --- !u!1 &492935570
 GameObject:
   m_ObjectHideFlags: 0
@@ -11730,7 +11732,7 @@ VideoPlayer:
   m_AspectRatio: 3
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 1
+  m_PlaybackSpeed: 6.03
   m_AudioOutputMode: 2
   m_TargetAudioSources:
   - {fileID: 0}

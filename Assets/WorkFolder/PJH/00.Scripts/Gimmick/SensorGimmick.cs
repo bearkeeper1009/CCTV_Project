@@ -86,7 +86,7 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
             }
         }
 
-        private void TurnOffSensor()
+        public void TurnOffSensor()
         {
             var cts = powerCts;
             if (cts == null)

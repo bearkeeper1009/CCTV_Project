@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.Video;
 using WorkFolder.BK._00_Script;
-using WorkFolder.PJH._00.Scripts.Manager;
+using WorkFolder.PJH._00.Scripts.Gimmick;
 using WorkFolder.PJH._00.Scripts.Monster;
 
-namespace WorkFolder.PJH._00.Scripts
+namespace WorkFolder.PJH._00.Scripts.Manager
 {
     public class DayManager : MonoBehaviour
     {
@@ -22,6 +22,10 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private GameObject introNotePanel;
         [SerializeField] private GameObject invisiblePanel;
         private bool showIntroNoteAfterVideo;
+        
+        [Header("꺼져야 하는것들")]
+        [SerializeField] private LightGimmick lightGimmick;
+        [SerializeField] private SensorGimmick sensorGimmick;
 
 
         private void Start()
@@ -54,6 +58,13 @@ namespace WorkFolder.PJH._00.Scripts
             showIntroNoteAfterVideo = checkPoint == null;
             game.VideoManager.ShowVideo(dayVideoClip[TimeManager.CurrentDay - 1]);
             
+        }
+        
+        public void TurnOffPoweredDevices()
+        {
+            GameManager.Instance.CameraManager.TurnOffNightVision();
+            lightGimmick?.TurnOffAllLights();
+            sensorGimmick?.TurnOffSensor();
         }
 
         public void BiginDay()
