@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Net;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -19,6 +21,9 @@ namespace WorkFolder.BK._00_Script
         private MonsterMoveV2 monsterMove;
 
         private bool isPattern;
+        private float PatternDuration = 5f;
+        private Coroutine patternRoutine;
+        private bool triggerAtCurrentRisk;
         
         private CancellationTokenSource patternCts;
 
@@ -39,57 +44,66 @@ namespace WorkFolder.BK._00_Script
         private void OnDisable()
         {
             monsterMove.OnDead -= KillPlayer;
+
+            if (patternRoutine != null)
+            {
+                StopCoroutine(patternRoutine);
+                EndPattern();
+            }
         }
 
         private void Update()
         {
             if (_monsterRisk == null || _monsterEnergy == null) return;
 
-            int currentRisk = _monsterRisk.Risk;
 
-            if (currentRisk >= targetRisk)
+            if (_monsterRisk.Risk < targetRisk)
             {
-                MonsterPattern();
+                triggerAtCurrentRisk = false;
+                return;
             }
+
+            MonsterPattern();
 
         }
 
-   
-
-        private async UniTask MinusEnergyRoutine(CancellationToken token)
-        {
-            if (!isPattern)
-            {
-                EndPattern();
-            }
-            
-            using var linkesCts = CancellationTokenSource.CreateLinkedTokenSource(token,
-                this.GetCancellationTokenOnDestroy());
-            
-            var linkedToken = linkesCts.Token;
-
-            while (!linkedToken.IsCancellationRequested)
-            {
-                await UniTask.Delay(
-                    TimeSpan.FromSeconds(minusDuration),
-                    cancellationToken: linkedToken);
-                
-                MinusEnergy();
-
-                
-                    
-
-            }
-        }
+        
 
         public void MonsterPattern()
         {
-            if (isPattern) return;
+            if (patternRoutine != null || triggerAtCurrentRisk ||
+                !GameManager.Instance.IsGamePlaying)
+                return;
+
             
-            isPattern = true;
-            patternCts =  new CancellationTokenSource();
+            triggerAtCurrentRisk = true;
             _monsterEnergy.enabled = false;
-            MinusEnergyRoutine(patternCts.Token).Forget();
+            patternRoutine = StartCoroutine(MinusEnergyRoutine());
+        }
+
+        private IEnumerator MinusEnergyRoutine()
+        {
+            int interval = Mathf.Max(1, minusDuration);
+            int nextDrainAt = interval;
+            float elapsed = 0f;
+
+            while (elapsed < PatternDuration)
+            {
+                yield return null;
+
+                if (!GameManager.Instance.IsGamePlaying)
+                    continue;
+
+                elapsed += Time.deltaTime;
+
+                while (nextDrainAt <= PatternDuration && elapsed >= nextDrainAt)
+                {
+                    AllEnageCode.Instance.MinusAllEnergy(minusEnergyAmount);
+                    nextDrainAt += interval;
+                }
+            }
+
+            EndPattern();
         }
 
         public void KillPlayer()
@@ -99,19 +113,15 @@ namespace WorkFolder.BK._00_Script
 
         private void EndPattern()
         {
-            if (patternCts != null)
-            {
-                _monsterEnergy.enabled = true;
-                patternCts.Cancel();
-                patternCts.Dispose();
-                patternCts = null;
-                
-            }
+            patternRoutine = null;
+            _monsterEnergy.enabled = true;
         }
 
-        private void MinusEnergy()
+
+        private IEnumerator WaitReleasePattern()
         {
-            AllEnageCode.Instance.MinusAllEnergy(minusEnergyAmount);
+            yield return new WaitForSeconds(5);
+            isPattern = false;
         }
     }
 }
