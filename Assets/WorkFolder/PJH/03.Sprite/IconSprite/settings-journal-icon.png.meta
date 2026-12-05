@@ -1,0 +1,227 @@
+fileFormatVersion: 2
+guid: 8ff75da894eec18499c4ccf7392d4480
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3927560434658480531
+    second: settings-journal-icon_0
+  - first:
+      213: 246869808474039987
+    second: settings-journal-icon_1
+  - first:
+      213: -4228190285600020953
+    second: settings-journal-icon_2
+  - first:
+      213: -958352831098729616
+    second: settings-journal-icon_3
+  - first:
+      213: -5206596184967790361
+    second: settings-journal-icon_4
+  - first:
+      213: -4056991436950572444
+    second: settings-journal-icon_5
+  - first:
+      213: 5856912613279275086
+    second: settings-journal-icon_6
+  - first:
+      213: -4386319683379183743
+    second: settings-journal-icon_7
+  - first:
+      213: 7768078851024671729
+    second: settings-journal-icon_8
+  - first:
+      213: 6622979953639804715
+    second: settings-journal-icon_9
+  - first:
+      213: 665108085230459493
+    second: settings-journal-icon_10
+  - first:
+      213: -2114940847201214878
+    second: settings-journal-icon_11
+  - first:
+      213: 8664246773877373348
+    second: settings-journal-icon_12
+  - first:
+      213: 6172566805314803909
+    second: settings-journal-icon_13
+  - first:
+      213: -115863918205670564
+    second: settings-journal-icon_14
+  - first:
+      213: 2900160834619211041
+    second: settings-journal-icon_15
+  - first:
+      213: -6939371736516571825
+    second: settings-journal-icon_16
+  - first:
+      213: -1842489894649416894
+    second: settings-journal-icon_17
+  - first:
+      213: -6319141424515952902
+    second: settings-journal-icon_18
+  - first:
+      213: -3146998980480497951
+    second: settings-journal-icon_19
+  - first:
+      213: 5758584869794748818
+    second: settings-journal-icon_20
+  - first:
+      213: -3877406589856501120
+    second: settings-journal-icon_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: settings-journal-icon_0
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 189
+        width: 649
+        height: 874
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e6d4208908e79c0800000000000000
+      internalID: -3927560434658480531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dae9936d6f85ffb4485ed3a3d814da64
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      settings-journal-icon_0: -3927560434658480531
+      settings-journal-icon_1: 246869808474039987
+      settings-journal-icon_10: 665108085230459493
+      settings-journal-icon_11: -2114940847201214878
+      settings-journal-icon_12: 8664246773877373348
+      settings-journal-icon_13: 6172566805314803909
+      settings-journal-icon_14: -115863918205670564
+      settings-journal-icon_15: 2900160834619211041
+      settings-journal-icon_16: -6939371736516571825
+      settings-journal-icon_17: -1842489894649416894
+      settings-journal-icon_18: -6319141424515952902
+      settings-journal-icon_19: -3146998980480497951
+      settings-journal-icon_2: -4228190285600020953
+      settings-journal-icon_20: 5758584869794748818
+      settings-journal-icon_21: -3877406589856501120
+      settings-journal-icon_3: -958352831098729616
+      settings-journal-icon_4: -5206596184967790361
+      settings-journal-icon_5: -4056991436950572444
+      settings-journal-icon_6: 5856912613279275086
+      settings-journal-icon_7: -4386319683379183743
+      settings-journal-icon_8: 7768078851024671729
+      settings-journal-icon_9: 6622979953639804715
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

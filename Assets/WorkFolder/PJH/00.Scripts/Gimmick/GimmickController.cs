@@ -50,7 +50,8 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
                     break;
                 
                 case GimmickType.Noise:
-                    soundGimmick.MakeSound();
+                    if(soundGimmick != null)
+                        soundGimmick.MakeSound(selected.targetCameraIndex);
                     break;
             }
         }

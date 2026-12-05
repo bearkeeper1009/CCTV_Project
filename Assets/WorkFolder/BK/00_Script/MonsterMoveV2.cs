@@ -169,6 +169,8 @@ namespace WorkFolder.BK._00_Script
             Cam = cam;
             transform.position = points[cam - 1].position;
         }
+        
+        
 
         // 공략 성공 시 (사람 가구 원위치 등)
         public void ResetTo(int cam)
@@ -183,6 +185,28 @@ namespace WorkFolder.BK._00_Script
             Debug.Log("관리실 도착 → 사망");
             OnDead?.Invoke();
             // 여기서 HandDead 실행
+        }
+
+        public static bool TryLureFromCamera(int sourceCam, int targetCam)
+        {
+            if (sourceCam == targetCam || targetCam < 1 || targetCam == OfficeCam)
+                return false;
+
+            foreach (var monster in allMonsters)
+            {
+                if (monster.Cam != sourceCam) continue;
+                
+                //이동위치가 배열에 있는지, 인덱스가 배열을 벗어나는지, 이동위치가 연결되어있는지, 이 몬스터가 여기갈수있는지
+                //(까꿍이 확인용), 이미 목적지에 다른 몬스터가 있는지
+                if (monster.points == null || targetCam > monster.points.Length ||
+                    monster.points[targetCam - 1] == null ||
+                    !monster.CanEnter(targetCam) || monster.IsOccupied(targetCam))
+                    continue;
+                
+                monster.ResetTo(targetCam);
+                return true;
+            }
+            return false;
         }
     }
 }
