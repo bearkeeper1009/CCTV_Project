@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Video;
 using WorkFolder.BK._00_Script;
 using WorkFolder.PJH._00.Scripts;
 using WorkFolder.PJH._00.Scripts.Monster;
@@ -15,6 +16,8 @@ public class TimeManager : MonoBehaviour
     [Tooltip("dayDurationSeconds 60 = 현실 시간 1분")]
     [SerializeField] private int dayDurationSconds;
 
+    [SerializeField] private VideoClip deadClip; 
+    
     private bool _timeExpired;
 
     public static int CurrentDay = 1;
@@ -45,6 +48,7 @@ public class TimeManager : MonoBehaviour
         if (_currentTime >= dayDurationSconds)
         {
             _timeExpired = true;
+            GameManager.Instance.MonsterDeadPlayer.ShowVideo(deadClip);
             GameManager.Instance.StopGame();
         }
         

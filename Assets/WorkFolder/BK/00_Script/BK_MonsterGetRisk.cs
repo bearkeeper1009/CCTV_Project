@@ -20,6 +20,7 @@ namespace WorkFolder.BK._00_Script
         private int uniTaskDelayTime = 0; //유니태스크에서 기다리는 시간
 
         public Action OnPattern;
+        public event Action<int> RiskChanged;
         [SerializeField] private int _danger = 100;
 
         private void Awake()
@@ -72,7 +73,7 @@ namespace WorkFolder.BK._00_Script
                     await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
                     if(!GameManager.Instance.IsGamePlaying)
                         continue;
-                    Risk += _monsterHendle.monsterData.getRisk; //에너지에 더해주기
+                    SetRisk(Risk + _monsterHendle.monsterData.getRisk);//에너지에 더해주기
                     //Debug.Log("얻은 리스크:" + Risk);
                 }
                 //Debug.Log("유니태스크 진입");
@@ -94,6 +95,7 @@ namespace WorkFolder.BK._00_Script
         public void SetRisk(int risk)
         {
             Risk = risk;
+            RiskChanged?.Invoke(risk);
         }
     }
 }

@@ -1,8 +1,13 @@
+using System;
 using UnityEngine;
+using UnityEngine.Video;
 using WorkFolder.BK._00_Script;
+using WorkFolder.PJH._00.Scripts;
 
 public class KHG_CctvMonster : MonoBehaviour, IMonster
 {
+    [SerializeField] private VideoClip deadClip;
+    
     [Header("위치 설정")]
     [SerializeField] private Transform startingPoint;
     [SerializeField] private Transform[] approachPoints;
@@ -10,9 +15,9 @@ public class KHG_CctvMonster : MonoBehaviour, IMonster
     [Header("시간 설정")]
     [SerializeField] private float unseenTimeToMove = 10f;
     [SerializeField] private float observeTimeToReturn = 8f;
-
+    
     private BK_MonsterDetecidInCamera cameraDetector;
-    private MonsterMove monsterMove;
+    private MonsterMoveV2 monsterMove;
 
     private float unseenTimer;
     private float observedTimer;
@@ -21,14 +26,28 @@ public class KHG_CctvMonster : MonoBehaviour, IMonster
     private void Awake()
     {
         cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
-        monsterMove = GetComponent<MonsterMove>();
+        monsterMove = GetComponent<MonsterMoveV2>();
 
         if (monsterMove != null)
             monsterMove.enabled = false;
     }
 
+    private void OnEnable()
+    {
+        monsterMove.OnDead += KillPlayer;
+    }
+
+    private void OnDisable()
+    {
+        monsterMove.OnDead -= KillPlayer;
+    }
+
     private void Update()
     {
+
+        if (!GameManager.Instance.IsGamePlaying) return;    
+        
+        
         if (startingPoint == null)
         {
             Debug.LogWarning("Starting Point가 연결되지 않았습니다.", this);
@@ -80,6 +99,12 @@ public class KHG_CctvMonster : MonoBehaviour, IMonster
             {
                 TeleportTo(nextPoint.position);
                 nextPointIndex++;
+
+                if (nextPointIndex == approachPoints.Length)
+                {
+                    monsterMove.ReachOffice();
+                    return;
+                }
             }
 
             unseenTimer = 0f;
@@ -88,10 +113,7 @@ public class KHG_CctvMonster : MonoBehaviour, IMonster
 
     private void TeleportTo(Vector3 position)
     {
-        if (monsterMove != null)
-            monsterMove.MonstersMove(position);
-        else
-            transform.position = position;
+        transform.position = position;
     }
 
     public void MonsterPattern()
@@ -101,6 +123,6 @@ public class KHG_CctvMonster : MonoBehaviour, IMonster
 
     public void KillPlayer()
     {
-        throw new System.NotImplementedException();
+        GameManager.Instance.MonsterDeadPlayer.ShowVideo(deadClip);
     }
 }

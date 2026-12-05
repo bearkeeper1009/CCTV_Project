@@ -1428,6 +1428,7 @@ GameObject:
   m_Component:
   - component: {fileID: 108212027}
   - component: {fileID: 108212029}
+  - component: {fileID: 108212030}
   m_Layer: 0
   m_Name: SoundManager
   m_TagString: Untagged
@@ -1470,6 +1471,19 @@ MonoBehaviour:
   cameraNoiseClip: {fileID: 8300000, guid: ff1d337f4678aaa44802f8ad3a421ee2, type: 3}
   cameraNoiseVolume: 0.2
   whiteNoiseSource: {fileID: 1552295530}
+--- !u!114 &108212030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 108212026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c3b5795974b45449af3a1565be1aea3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  audioMixer: {fileID: 24100000, guid: 0583ac8c4f9c8874eb2cdd5c5e210606, type: 2}
 --- !u!1 &108794353
 GameObject:
   m_ObjectHideFlags: 0
@@ -1735,6 +1749,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 137920984}
   m_CullTransparentMesh: 1
+--- !u!95 &142465054 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6663145311237986760, guid: 0dcb3c08f2f7d3546957c5ee55618fe9, type: 3}
+  m_PrefabInstance: {fileID: 739379423}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &181363251 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2281845575354597676, guid: 1583f969c2f1f4c41a19454f6081197e, type: 3}
@@ -2054,6 +2073,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 193255415}
   m_CullTransparentMesh: 1
+--- !u!95 &207834429 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 595132812366854954, guid: 364172b4e9f902b46af7014ac8901b4a, type: 3}
+  m_PrefabInstance: {fileID: 1181623608}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &208736148
 GameObject:
   m_ObjectHideFlags: 0
@@ -3328,6 +3352,11 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!95 &469963411 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3308400729728567584, guid: 7332f303f68bf5b49911cb0e394586d3, type: 3}
+  m_PrefabInstance: {fileID: 1900965430}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &492847797
 GameObject:
   m_ObjectHideFlags: 0
@@ -3375,7 +3404,7 @@ MonoBehaviour:
   fadePanel: {fileID: 294502274}
   fadeDuration: 3
   dayVideoClip:
-  - {fileID: 32900000, guid: 0d81738fa8dcefd4e9b5ee3e5f747210, type: 3}
+  - {fileID: 32900000, guid: 9e7978a4e37cd8f4bb37cc899e3054a3, type: 3}
   - {fileID: 32900000, guid: ab0668b657f7de04fac9ea49f2cacf07, type: 3}
   - {fileID: 32900000, guid: 8e497ad1b7c77ab4088d591796086bc3, type: 3}
   - {fileID: 32900000, guid: 8e497ad1b7c77ab4088d591796086bc3, type: 3}
@@ -4019,6 +4048,7 @@ GameObject:
   - component: {fileID: 547258786}
   - component: {fileID: 547258790}
   - component: {fileID: 547258791}
+  - component: {fileID: 547258792}
   m_Layer: 0
   m_Name: Sad jony - Monster
   m_TagString: Untagged
@@ -4106,6 +4136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SadJonypattern
   patternTime: 8
   jonyVisual: {fileID: 181363251}
+  deadClip: {fileID: 32900000, guid: df6dfec9a7156b54f9e1aa03fd24f5ab, type: 3}
 --- !u!114 &547258791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4133,6 +4164,20 @@ MonoBehaviour:
   approachTime: 5
   startCam: 4
   alwaysApproach: 0
+  canEnterSpecialCam: 0
+--- !u!114 &547258792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547258783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fec386835df46898a3a504ed5e94329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterRiskAnimator
+  animator: {fileID: 987464947}
 --- !u!1 &548692948
 GameObject:
   m_ObjectHideFlags: 0
@@ -4844,6 +4889,95 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &642784644
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642784645}
+  - component: {fileID: 642784648}
+  - component: {fileID: 642784647}
+  - component: {fileID: 642784646}
+  m_Layer: 5
+  m_Name: MonsterVideoPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &642784645
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642784644}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1176790930}
+  m_Father: {fileID: 1519771573}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &642784646
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642784644}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &642784647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642784644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &642784648
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642784644}
+  m_CullTransparentMesh: 1
 --- !u!1 &650961965
 GameObject:
   m_ObjectHideFlags: 0
@@ -5458,6 +5592,7 @@ GameObject:
   - component: {fileID: 856609567}
   - component: {fileID: 856609569}
   - component: {fileID: 856609570}
+  - component: {fileID: 856609571}
   m_Layer: 0
   m_Name: Electric Sheep - Monster
   m_TagString: Untagged
@@ -5578,6 +5713,20 @@ MonoBehaviour:
   approachTime: 5
   startCam: 1
   alwaysApproach: 0
+  canEnterSpecialCam: 0
+--- !u!114 &856609571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856609562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fec386835df46898a3a504ed5e94329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterRiskAnimator
+  animator: {fileID: 1515278410}
 --- !u!1 &912522847
 GameObject:
   m_ObjectHideFlags: 0
@@ -5986,6 +6135,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 973708655}
   m_CullTransparentMesh: 1
+--- !u!95 &987464947 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3323373729385494736, guid: 1583f969c2f1f4c41a19454f6081197e, type: 3}
+  m_PrefabInstance: {fileID: 1489419665}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &995297094
 GameObject:
   m_ObjectHideFlags: 0
@@ -6665,6 +6819,93 @@ MonoBehaviour:
   - {fileID: 1698329450369238109}
   - {fileID: 8793623279927257592}
   monsterCountByDay: 0100000002000000030000000400000005000000
+--- !u!1 &1176790929
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1176790930}
+  - component: {fileID: 1176790933}
+  - component: {fileID: 1176790932}
+  - component: {fileID: 1176790931}
+  m_Layer: 5
+  m_Name: MonsterRawImage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1176790930
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176790929}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 642784645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1176790931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176790929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
+  m_AspectMode: 4
+  m_AspectRatio: 1.777778
+--- !u!114 &1176790932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176790929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 8400000, guid: 7f3af8ae5cd04184d88d9a81e895cb29, type: 2}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &1176790933
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176790929}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1181623608
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7595,95 +7836,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1343918434}
   m_CullTransparentMesh: 1
---- !u!1 &1344953553
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1344953554}
-  - component: {fileID: 1344953557}
-  - component: {fileID: 1344953556}
-  - component: {fileID: 1344953555}
-  m_Layer: 5
-  m_Name: MonsterVideoPanel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1344953554
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344953553}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1665318519}
-  m_Father: {fileID: 2001616089}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!225 &1344953555
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344953553}
-  m_Enabled: 1
-  m_Alpha: 0
-  m_Interactable: 0
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
---- !u!114 &1344953556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344953553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1344953557
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344953553}
-  m_CullTransparentMesh: 1
 --- !u!1001 &1360414155
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7792,7 +7944,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
   timerText: {fileID: 390479902}
   dayText: {fileID: 1323698194}
-  dayDurationSconds: 60
+  dayDurationSconds: 120
+  deadClip: {fileID: 32900000, guid: 9b60fda4261a1ed40ac2cf7b81dbffbd, type: 3}
 --- !u!1 &1373094271
 GameObject:
   m_ObjectHideFlags: 0
@@ -8209,8 +8362,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterDeadPlayer
   videoPlayer: {fileID: 1403844390}
-  videoImage: {fileID: 1665318521}
-  monsterVideoPanel: {fileID: 1344953555}
+  videoImage: {fileID: 1176790932}
+  monsterVideoPanel: {fileID: 642784646}
+  gamePlayHud: {fileID: 2001616090}
 --- !u!328 &1403844390
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -8767,6 +8921,113 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1491593648}
   m_CullTransparentMesh: 1
+--- !u!95 &1515278410 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8839280555613172811, guid: 6c2f9dac92ac7eb40837811d6afefb11, type: 3}
+  m_PrefabInstance: {fileID: 1244968827}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1519771569
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1519771573}
+  - component: {fileID: 1519771572}
+  - component: {fileID: 1519771571}
+  - component: {fileID: 1519771570}
+  m_Layer: 5
+  m_Name: MonsterDeadVideo Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1519771570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519771569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1519771571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519771569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1519771572
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519771569}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 1
+  m_Camera: {fileID: 1490591467}
+  m_PlaneDistance: 1
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &1519771573
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519771569}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 642784645}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1528164289
 GameObject:
   m_ObjectHideFlags: 0
@@ -9222,6 +9483,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1588929853}
   m_CullTransparentMesh: 1
+--- !u!95 &1617132291 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5993514725216586258, guid: f035a7b20767c094b96e0ef6dcb1d298, type: 3}
+  m_PrefabInstance: {fileID: 1360414155}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1663380737
 GameObject:
   m_ObjectHideFlags: 0
@@ -9354,93 +9620,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1663380737}
-  m_CullTransparentMesh: 1
---- !u!1 &1665318518
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1665318519}
-  - component: {fileID: 1665318522}
-  - component: {fileID: 1665318521}
-  - component: {fileID: 1665318520}
-  m_Layer: 5
-  m_Name: MonsterRawImage
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1665318519
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665318518}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1344953554}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1665318520
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665318518}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
-  m_AspectMode: 4
-  m_AspectRatio: 1.777778
---- !u!114 &1665318521
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665318518}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 8400000, guid: 7f3af8ae5cd04184d88d9a81e895cb29, type: 2}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1665318522
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1665318518}
   m_CullTransparentMesh: 1
 --- !u!1 &1690021505
 GameObject:
@@ -10442,7 +10621,7 @@ VideoPlayer:
   m_AspectRatio: 3
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 10
+  m_PlaybackSpeed: 4.65
   m_AudioOutputMode: 2
   m_TargetAudioSources:
   - {fileID: 0}
@@ -11507,6 +11686,7 @@ GameObject:
   - component: {fileID: 2001616088}
   - component: {fileID: 2001616087}
   - component: {fileID: 2001616086}
+  - component: {fileID: 2001616090}
   m_Layer: 5
   m_Name: PJH-Canvas
   m_TagString: Untagged
@@ -11596,7 +11776,6 @@ RectTransform:
   - {fileID: 1373094272}
   - {fileID: 294502271}
   - {fileID: 551687160}
-  - {fileID: 1344953554}
   - {fileID: 5442289571830569240}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -11605,6 +11784,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!225 &2001616090
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001616085}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2007733979
 GameObject:
   m_ObjectHideFlags: 0
@@ -11804,6 +11995,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2018724898}
   m_CullTransparentMesh: 1
+--- !u!95 &2033443885 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8110250058300234931, guid: bc81d4df58869554090d170dc470db12, type: 3}
+  m_PrefabInstance: {fileID: 2012557991}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2090253006
 GameObject:
   m_ObjectHideFlags: 0
@@ -12312,6 +12508,7 @@ GameObject:
   - component: {fileID: 4272994580767441547}
   - component: {fileID: 6138611278799496142}
   - component: {fileID: 8037907522726901405}
+  - component: {fileID: 8037907522726901406}
   m_Layer: 0
   m_Name: hang man - Monster
   m_TagString: Untagged
@@ -12420,7 +12617,8 @@ MonoBehaviour:
   roamTime: 10
   approachTime: 5
   startCam: 4
-  alwaysApproach: 1
+  alwaysApproach: 0
+  canEnterSpecialCam: 0
 --- !u!114 &285670156484834406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12626,8 +12824,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2818580468693649242}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -13092,6 +13290,8 @@ GameObject:
   - component: {fileID: 4411264073438694324}
   - component: {fileID: 7595368293928666862}
   - component: {fileID: 9019998257180914300}
+  - component: {fileID: 9019998257180914301}
+  - component: {fileID: 9019998257180914302}
   m_Layer: 0
   m_Name: FurnitureMonster
   m_TagString: Untagged
@@ -13414,11 +13614,11 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 108212030}
         m_TargetAssemblyTypeName: SoundManager, Assembly-CSharp
         m_MethodName: SetSFXVolume
         m_Mode: 0
@@ -13793,11 +13993,11 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 108212030}
         m_TargetAssemblyTypeName: SoundManager, Assembly-CSharp
         m_MethodName: SetMasterVolume
         m_Mode: 0
@@ -13983,6 +14183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a61e21c20609e74d826cd975f8130ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KHG_CctvMonster
+  deadClip: {fileID: 32900000, guid: 091d75fdc73486d4180f29f8980efb69, type: 3}
   startingPoint: {fileID: 1964552998}
   approachPoints:
   - {fileID: 512274242}
@@ -14338,7 +14539,7 @@ RectTransform:
   m_Father: {fileID: 7339614081440438271}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -14449,8 +14650,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8241282184444977348}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -14887,13 +15088,14 @@ GameObject:
   - component: {fileID: 360888136249243452}
   - component: {fileID: 7893160183368559072}
   - component: {fileID: 283025971728212787}
+  - component: {fileID: 8032861446911772107}
   m_Layer: 0
   m_Name: FullEye - Monster
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5138466818939677705
 Transform:
   m_ObjectHideFlags: 0
@@ -14944,6 +15146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a96455255f01f22428659a7784984fa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SmallMan
+  deadClip: {fileID: 32900000, guid: e0f462ac1f357a141bf9e292db2e4401, type: 3}
 --- !u!137 &5340370494197223301
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -15039,6 +15242,8 @@ GameObject:
   - component: {fileID: 8398333771880238647}
   - component: {fileID: 7586610451337019945}
   - component: {fileID: 5309341679663209282}
+  - component: {fileID: 8398333771880238648}
+  - component: {fileID: 8398333771880238649}
   m_Layer: 0
   m_Name: Observe man - Monster
   m_TagString: Untagged
@@ -16072,6 +16277,7 @@ MonoBehaviour:
   approachTime: 5
   startCam: 4
   alwaysApproach: 0
+  canEnterSpecialCam: 0
 --- !u!1 &7983413673749128748
 GameObject:
   m_ObjectHideFlags: 0
@@ -16129,6 +16335,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 084e121b5b5f141428de0054f05e2342, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BK_MonsterDetecidInCamera
+--- !u!114 &8032861446911772107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5124860835273484479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fec386835df46898a3a504ed5e94329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterRiskAnimator
+  animator: {fileID: 2033443885}
 --- !u!4 &8037907522726901404
 Transform:
   m_ObjectHideFlags: 0
@@ -16172,6 +16391,20 @@ MonoBehaviour:
   approachTime: 5
   startCam: 2
   alwaysApproach: 0
+  canEnterSpecialCam: 0
+--- !u!114 &8037907522726901406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54871540488319149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fec386835df46898a3a504ed5e94329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterRiskAnimator
+  animator: {fileID: 207834429}
 --- !u!224 &8048261160444439727
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16505,6 +16738,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.BK_MonsterHendle
   monsterData: {fileID: 11400000, guid: f72bf7274cbde3e41a93887456628beb, type: 2}
+--- !u!114 &8398333771880238648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5412345101928472002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e39a583fc27fd4f80f3169131f30eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterMoveV2
+  points: []
+  cameraMove: {fileID: 1076480981}
+  roamTime: 10
+  approachTime: 5
+  startCam: 4
+  alwaysApproach: 0
+  canEnterSpecialCam: 1
+--- !u!114 &8398333771880238649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5412345101928472002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fec386835df46898a3a504ed5e94329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterRiskAnimator
+  animator: {fileID: 469963411}
 --- !u!222 &8497570855854367297
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -16835,6 +17100,7 @@ GameObject:
   - component: {fileID: 1183535835075459582}
   - component: {fileID: 8560463265301779291}
   - component: {fileID: 8793623279927257593}
+  - component: {fileID: 8793623279927257594}
   m_Layer: 0
   m_Name: fanaticism - Monster
   m_TagString: Untagged
@@ -16869,6 +17135,20 @@ MonoBehaviour:
   approachTime: 5
   startCam: 4
   alwaysApproach: 0
+  canEnterSpecialCam: 0
+--- !u!114 &8793623279927257594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8793623279927257592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fec386835df46898a3a504ed5e94329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterRiskAnimator
+  animator: {fileID: 142465054}
 --- !u!224 &8793898652642478915
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17019,7 +17299,7 @@ RectTransform:
   m_Father: {fileID: 3517320684115518315}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -17036,6 +17316,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.BK_MonsterHendle
   monsterData: {fileID: 11400000, guid: fd39275501689094ca6ea913f0c27161, type: 2}
+--- !u!114 &9019998257180914301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698329450369238109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e39a583fc27fd4f80f3169131f30eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterMoveV2
+  points: []
+  cameraMove: {fileID: 1076480981}
+  roamTime: 10
+  approachTime: 5
+  startCam: 5
+  alwaysApproach: 0
+  canEnterSpecialCam: 0
+--- !u!114 &9019998257180914302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698329450369238109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fec386835df46898a3a504ed5e94329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterRiskAnimator
+  animator: {fileID: 1617132291}
 --- !u!114 &9058343400987420927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17066,6 +17378,7 @@ GameObject:
   - component: {fileID: 1597928145689417833}
   - component: {fileID: 8328542667099353732}
   - component: {fileID: 7983326033580044309}
+  - component: {fileID: 9108007733420700933}
   m_Layer: 0
   m_Name: Glitch - Monster
   m_TagString: Untagged
@@ -17073,6 +17386,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &9108007733420700933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9108007733420700932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fec386835df46898a3a504ed5e94329, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.MonsterRiskAnimator
+  animator: {fileID: 1274426938416051827}
 --- !u!4 &9120809239523879057
 Transform:
   m_ObjectHideFlags: 0
@@ -17272,6 +17598,7 @@ SceneRoots:
   - {fileID: 1490591468}
   - {fileID: 1751481699}
   - {fileID: 1814377151}
+  - {fileID: 1519771573}
   - {fileID: 2001616089}
   - {fileID: 633782251}
   - {fileID: 1259792089}
