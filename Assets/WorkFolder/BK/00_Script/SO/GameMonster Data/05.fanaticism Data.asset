@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7fc946434d2aea44bc829fd2596dd37, type: 3}
-  m_Name: MonsterFurniture
+  m_Name: 05.fanaticism Data
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterData
-  monsterID: 0
-  monsterName: "\uD14C\uC2A4\uD2B8\uC6A9"
+  monsterID: 5
+  monsterName: "\uAD11\uC2E0"
   monsterIntroduction: []
-  getEnergy: 0
-  getRisk: 0
-  energyDelayTime: 0
-  riskDelayTime: 0
-  monsterSprite: {fileID: 0}
+  getEnergy: 3
+  getRisk: 2
+  energyDelayTime: 1
+  riskDelayTime: 1
+  monsterSprite: {fileID: 3137926252314993618, guid: b92ab9e92b17d1544bf413fd00cc53b2, type: 3}

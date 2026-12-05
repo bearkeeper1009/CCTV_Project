@@ -3401,6 +3401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0291b1d700833547bc0da8be12e2490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.DayCutScene
+  eachDayEnergy: {fileID: 2007733982}
   fadePanel: {fileID: 294502274}
   fadeDuration: 3
   dayVideoClip:
@@ -7619,11 +7620,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82efff6e217fa8a4aa9548d39c6b68d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DaySaveController
-  _timeManager: {fileID: 1369539437}
-  _minDay: 1
-  _maxDay: 5
-  _loadOnStart: 1
-  _autoSaveOnDayChange: 1
 --- !u!1 &1337324687
 GameObject:
   m_ObjectHideFlags: 0
@@ -11808,7 +11804,7 @@ GameObject:
   - component: {fileID: 2007733980}
   - component: {fileID: 2007733982}
   m_Layer: 0
-  m_Name: TestEnergy
+  m_Name: EachDayEnergy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16737,7 +16733,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04979a40eb219f84d88719b81c5640dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.BK_MonsterHendle
-  monsterData: {fileID: 11400000, guid: f72bf7274cbde3e41a93887456628beb, type: 2}
+  monsterData: {fileID: 11400000, guid: 0818612011aa41749aece219abd7c161, type: 2}
 --- !u!114 &8398333771880238648
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -427,6 +427,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.DeadSceneController
   audioSource: {fileID: 944414686}
   buttonClip: {fileID: 8300000, guid: 99524ea24fe94404fbff672f6ca926e6, type: 3}
+  retryDayText: {fileID: 547577574}
+  buttonText: {fileID: 1367332775}
   topPanel: {fileID: 1148111936}
   bottomPanel: {fileID: 1207406437}
   moveDuration: 0.5
@@ -1008,7 +1010,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: " n\uC77C\uCC28 \uB2E4\uC2DC \uD558\uAE30\n"
+  m_text: " n\uC77C\uCC28 \uB2E4\uC2DC\uD558\uAE30\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
   m_sharedMaterial: {fileID: -4008736927003627845, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}

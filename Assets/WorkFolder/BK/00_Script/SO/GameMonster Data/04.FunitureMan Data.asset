@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7fc946434d2aea44bc829fd2596dd37, type: 3}
-  m_Name: MonsterLight
+  m_Name: 04.FunitureMan Data
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterData
-  monsterID: 0
-  monsterName: "\uD14C\uC2A4\uD2B8\uC6A9"
+  monsterID: 4
+  monsterName: "\uC0AC\uB78C\uAC00\uAD6C"
   monsterIntroduction: []
-  getEnergy: 0
-  getRisk: 0
-  energyDelayTime: 0
-  riskDelayTime: 0
+  getEnergy: 2
+  getRisk: 3
+  energyDelayTime: 1
+  riskDelayTime: 1
   monsterSprite: {fileID: 0}

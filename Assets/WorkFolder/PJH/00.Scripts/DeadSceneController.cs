@@ -1,12 +1,18 @@
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace WorkFolder.PJH._00.Scripts
 {
     public class DeadSceneController : MonoBehaviour
     {
+        
         [SerializeField] private AudioSource audioSource;
         [SerializeField] private AudioClip buttonClip;
+
+        [SerializeField] private TextMeshProUGUI retryDayText;
+        [SerializeField] private TextMeshProUGUI buttonText;
         
         
         [Header("MainMenu Button Setting")]
@@ -15,6 +21,15 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private float moveDuration;
         
         private Sequence _sequence;
+
+        private void Start()
+        {
+            int day = DaySaveController.LoadCheckPoint()?.day ?? 1;
+            retryDayText.text = $"{day} 일차";
+            buttonText.text = $"{day}일차 이어하기";
+
+        }
+        
         public void ContinueButton()
         {
             audioSource.PlayOneShot(buttonClip);
@@ -25,11 +40,8 @@ namespace WorkFolder.PJH._00.Scripts
 
             _sequence.Append(topPanel.DOAnchorPosY(0f, moveDuration).SetEase(Ease.InQuad));
             _sequence.Join(bottomPanel.DOAnchorPosY(0f, moveDuration).SetEase(Ease.InQuad));
-            _sequence.AppendCallback(() =>
-            {
-                Debug.Log("다시하기 가짐");
-                // 메인게임 가는 씬
-            });
+            _sequence.AppendInterval(1f);
+            _sequence.AppendCallback(() => SceneManager.LoadScene("PJHScene"));
         }
 
         public void ExitButton()
