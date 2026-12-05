@@ -1,4 +1,6 @@
+using System.Linq;
 using UnityEngine;
+using WorkFolder.BK._00_Script;
 
 namespace WorkFolder.PJH._00.Scripts.Monster
 {
@@ -7,6 +9,9 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         [SerializeField] private GameObject[] monsters;
 
         [SerializeField] private int[] monsterCountByDay = { 1, 2, 3, 4, 5 };
+
+        private int? restoredMonsterCount;
+        public int ActiveMonsterCount { get; private set; }
 
         private void Awake()
         {
@@ -17,13 +22,50 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             }
         }
 
+
+        private static int GetMonsterId(GameObject monster)
+        {
+            return monster.GetComponent<BK_MonsterHendle>().monsterData.monsterID;
+        }
+
+        public int[] GetMonsterOrderIds()
+        {
+            return monsters.Select(GetMonsterId).ToArray();
+        }
+
+        public bool RestoreRoster(int[] savedIds, int savedCount)
+        {
+            if (savedIds == null)
+                return false;
+
+            int[] currentIds = GetMonsterOrderIds();
+
+            if (savedIds.Length != monsters.Length ||
+                savedCount < 1 || savedCount > monsters.Length ||
+                currentIds.Distinct().Count() != monsters.Length ||
+                savedIds.Distinct().Count() != monsters.Length ||
+                savedIds.Any(id => !currentIds.Contains(id)))
+            {
+                return false;
+            }
+
+            monsters = savedIds
+                .Select(id => monsters[System.Array.IndexOf(currentIds, id)])
+                .ToArray();
+
+            restoredMonsterCount = savedCount;
+            return true;
+        }
+
         public void ApplyDay(int day)
         {
-            int count = Mathf.Min(monsterCountByDay[day - 1], monsters.Length);
+            int count = restoredMonsterCount ?? monsterCountByDay[day - 1];
+            ActiveMonsterCount = Mathf.Clamp(count, 0, monsters.Length);
+            restoredMonsterCount = null;
 
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < monsters.Length; i++)
             {
-                monsters[i].SetActive(true);
+                monsters[i].SetActive(i < ActiveMonsterCount);
             }
         }
     }

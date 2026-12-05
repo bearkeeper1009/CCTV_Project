@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7fc946434d2aea44bc829fd2596dd37, type: 3}
   m_Name: "\uC2DC\uC120"
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterData
-  monsterID: 12
+  monsterID: 8
   monsterName: "\uC2DC\uC120"
   monsterIntroduction:
   - "\uBC14\uB77C\uBCF4\uC544\uC9C0\uB294"

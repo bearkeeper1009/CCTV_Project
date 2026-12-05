@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Video;
 using DG.Tweening;
 using UnityEngine.UI;
+using WorkFolder.BK._00_Script;
 
 namespace WorkFolder.PJH._00.Scripts.UI
 {
@@ -68,9 +69,8 @@ namespace WorkFolder.PJH._00.Scripts.UI
         private void OnVideoEnd(VideoPlayer player)
         {
             player.Stop();
-            GameManager.Instance.TimeManager.ResetUI();
-            GameManager.Instance.MonsterSpawnManager.ApplyDay(TimeManager.CurrentDay);
-            GameManager.Instance.ResumeGame();
+            GameManager.Instance.DayManager.BiginDay();
+
             panelCanvas.DOFade(0f, fadeDuration);
             panelCanvas.blocksRaycasts = false;
             panelCanvas.interactable = false;
