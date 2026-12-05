@@ -68,9 +68,5 @@ namespace WorkFolder.PJH._00.Scripts.Camera
                 }
             }
         }
-
-
-    
-    
     }
 }

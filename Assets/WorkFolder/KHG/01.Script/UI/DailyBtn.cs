@@ -1,8 +1,5 @@
-using DG.Tweening;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using WorkFolder.PJH._00.Scripts;
 
 public class DailyBtn : MonoBehaviour
 {
@@ -11,6 +8,8 @@ public class DailyBtn : MonoBehaviour
     public TextMeshProUGUI pageCounter;
 
     [SerializeField] private GameObject settingsPanel;
+
+    [SerializeField] private GameObject xBtn;
 
 
     public Color activeColor = new Color(0.8f, 0.65f, 0.4f); //여기도 색깔때문에 AI
@@ -22,6 +21,7 @@ public class DailyBtn : MonoBehaviour
     void Start()
     {
         ShowPage(0);
+        xBtn.SetActive(false);
     }
 
     public void Next()
@@ -49,6 +49,14 @@ public class DailyBtn : MonoBehaviour
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(false);
+        }
+    }
+
+    public void CreateXBtn()
+    {
+        if (xBtn != null)
+        {
+            xBtn.SetActive(true);
         }
     }
 
