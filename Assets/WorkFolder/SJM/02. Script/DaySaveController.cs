@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 
 [Serializable]
@@ -15,9 +16,20 @@ public class DayCheckpoint
 
 public class DaySaveController : MonoBehaviour
 {
+    [SerializeField] private Button continueButton; 
+    
+    
     private const string CheckpointKey = "Saved_DayCheckpoint_v1";
     private const string OldDayKey = "Saved_CurrentDay";
     private const string OldHasSaveKey = "Saved_HasData";
+
+
+    private void Start()
+    {
+        if(continueButton != null)
+            continueButton.interactable = LoadCheckPoint() != null;
+    }
+
 
     public static void SaveCheckPoint(DayCheckpoint checkpoint)
     {

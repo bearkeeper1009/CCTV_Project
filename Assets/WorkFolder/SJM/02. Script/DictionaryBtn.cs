@@ -27,6 +27,12 @@ public class DictionaryBtn : MonoBehaviour
         transform.DOScale(new Vector3(0f, 0f, 0f), 0.00001f);  
     }
 
+    private void Start()
+    {
+        DictionaryClose();
+        Dictionary002();
+    }
+
     public void DictionaryOpen()
     {
         _sqn = DOTween.Sequence();

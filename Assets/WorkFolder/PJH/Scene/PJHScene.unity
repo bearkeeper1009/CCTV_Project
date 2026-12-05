@@ -3682,7 +3682,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &492847798
 Transform:
   m_ObjectHideFlags: 0
@@ -4474,7 +4474,7 @@ MonoBehaviour:
   cameraMove: {fileID: 1076480981}
   roamTime: 10
   approachTime: 5
-  startCam: 4
+  startCam: 2
   alwaysApproach: 0
   canEnterSpecialCam: 0
 --- !u!114 &547258792
@@ -6275,8 +6275,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f4cd78e7f62411eb6cc2b5cb746aaf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Gimmick.SensorGimmick
-  sensorCameraPoint: {fileID: 1663380738}
-  cameraButtonImage: {fileID: 1486430480}
+  sensorCameraPoint: {fileID: 1060844886}
+  cameraButtonImage: {fileID: 1663380740}
   useDuration: 1
   useAmount: 1
 --- !u!1 &912582116
@@ -7448,6 +7448,7 @@ MonoBehaviour:
   - {fileID: 54871540488319149}
   - {fileID: 1698329450369238109}
   - {fileID: 8793623279927257592}
+  - {fileID: 9108007733420700932}
   monsterCountByDay: 0100000002000000030000000400000005000000
 --- !u!1 &1176790929
 GameObject:
@@ -8445,6 +8446,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82efff6e217fa8a4aa9548d39c6b68d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DaySaveController
+  continueButton: {fileID: 0}
 --- !u!1 &1337324687
 GameObject:
   m_ObjectHideFlags: 0
@@ -11798,7 +11800,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!328 &1856340930
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -14087,7 +14089,7 @@ MonoBehaviour:
   cameraMove: {fileID: 1076480981}
   roamTime: 10
   approachTime: 5
-  startCam: 4
+  startCam: 3
   alwaysApproach: 0
   canEnterSpecialCam: 0
 --- !u!114 &285670156484834406
@@ -26546,7 +26548,7 @@ MonoBehaviour:
   cameraMove: {fileID: 1076480981}
   roamTime: 10
   approachTime: 5
-  startCam: 4
+  startCam: 5
   alwaysApproach: 0
   canEnterSpecialCam: 0
 --- !u!1 &7983413673749128748
@@ -27786,7 +27788,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84e39a583fc27fd4f80f3169131f30eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.MonsterMoveV2
-  points: []
+  points:
+  - {fileID: 106036653}
   cameraMove: {fileID: 1076480981}
   roamTime: 10
   approachTime: 5
@@ -28054,7 +28057,7 @@ MonoBehaviour:
   darkRiskMultiplier: 2
   riskSeconds: 1
   maxRisk: 100
-  lightGimmick: {fileID: 0}
+  lightGimmick: {fileID: 912522850}
   monsterCamNumber: 1
   deadClip: {fileID: 32900000, guid: f55ba013ff9d6704693941942c9d4e7d, type: 3}
 --- !u!114 &8564934234656408007
@@ -28701,7 +28704,7 @@ MonoBehaviour:
   cameraMove: {fileID: 1076480981}
   roamTime: 10
   approachTime: 5
-  startCam: 4
+  startCam: 3
   alwaysApproach: 0
   canEnterSpecialCam: 0
 --- !u!114 &8793623279927257594
@@ -29483,7 +29486,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &9108007733420700933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29906,6 +29909,6 @@ SceneRoots:
   - {fileID: 8037907522726901404}
   - {fileID: 2200051804713735455}
   - {fileID: 2057928061469998530}
-  - {fileID: 1306657787}
   - {fileID: 866353649580706793}
+  - {fileID: 1306657787}
   - {fileID: 162287587}

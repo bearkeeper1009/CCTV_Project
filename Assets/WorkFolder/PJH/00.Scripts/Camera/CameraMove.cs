@@ -41,6 +41,9 @@ namespace WorkFolder.PJH._00.Scripts.Camera
 
         public void SwichCamera(int newIndex)
         {
+            if (!GameManager.Instance.IsGamePlaying)
+                return;
+            
             if (newIndex == CurrentCameraIndex) return;
             if (!GameManager.Instance.ElectricalManager.CanUseElectrical()) return;
 

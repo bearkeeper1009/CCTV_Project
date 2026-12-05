@@ -64,6 +64,9 @@ namespace WorkFolder.PJH._00.Scripts.Manager
 
         public void NightVisionOnOff()
         {
+            if (!GameManager.Instance.IsGamePlaying)
+                return;
+            
             if (IsNightVisionON)
             {
                 TurnOffNightVision();
@@ -128,6 +131,9 @@ namespace WorkFolder.PJH._00.Scripts.Manager
                     TimeSpan.FromSeconds(nightUseDuration),
                     cancellationToken: linkedToken);
 
+                if (!GameManager.Instance.IsGamePlaying)
+                    continue;
+                
                 // 기다리는 동안 다른 기능이 전력을 다 썼을 수 있음
                 if (electrical.CanUseElectrical())
                     electrical.UseElectrical(nightUseAmount);

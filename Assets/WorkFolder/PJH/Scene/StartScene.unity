@@ -1737,10 +1737,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: WorkFolder.PJH._00.Scripts.DeadSceneController,
+      - m_Target: {fileID: 1822427522}
+        m_TargetAssemblyTypeName: WorkFolder.PJH._00.Scripts.StartSceneController,
           Assembly-CSharp
-        m_MethodName: ExitButton
+        m_MethodName: NewGameButton
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1817,6 +1817,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82efff6e217fa8a4aa9548d39c6b68d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DaySaveController
+  continueButton: {fileID: 476552804}
 --- !u!4 &445188298
 Transform:
   m_ObjectHideFlags: 0
@@ -2254,7 +2255,7 @@ GameObject:
   - component: {fileID: 476552805}
   - component: {fileID: 476552804}
   m_Layer: 5
-  m_Name: Resume Button
+  m_Name: Continue Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2324,10 +2325,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: WorkFolder.PJH._00.Scripts.DeadSceneController,
+      - m_Target: {fileID: 1822427522}
+        m_TargetAssemblyTypeName: WorkFolder.PJH._00.Scripts.StartSceneController,
           Assembly-CSharp
-        m_MethodName: ExitButton
+        m_MethodName: ContinueGameButton
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3415,7 +3416,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000061035156, y: 436.13495}
+  m_AnchoredPosition: {x: 0, y: 436.13495}
   m_SizeDelta: {x: 0.00012207031, y: -873.2174}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &625546034
@@ -8512,7 +8513,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.23773581, g: 0.23773581, b: 0.23773581, a: 1}
+  m_Color: {r: 0.28627452, g: 0.28627452, b: 0.28627452, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9442,50 +9443,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Note
   duration: 0.2
---- !u!1 &1786469265
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1786469266}
-  - component: {fileID: 1786469267}
-  m_Layer: 0
-  m_Name: StartController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1786469266
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1786469265}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1786469267
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1786469265}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70556d788e3d9a946acba2a9e93169e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.StartController
 --- !u!1 &1806705260
 GameObject:
   m_ObjectHideFlags: 0
@@ -9819,8 +9776,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96dbc1133c16d8b459cb4e856b6cd69f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.StartSceneController
-  audioSource: {fileID: 1822427523}
-  clickSound: {fileID: 8300000, guid: d8e5d6992c91db9458a4da3c9cbabd74, type: 3}
+  saveController: {fileID: 445188297}
+  fadeDuration: 1.5
+  crtVolume: {fileID: 739242216}
 --- !u!82 &1822427523
 AudioSource:
   m_ObjectHideFlags: 0
@@ -10714,7 +10672,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2065566956
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15003,5 +14961,4 @@ SceneRoots:
   - {fileID: 226836947}
   - {fileID: 445188298}
   - {fileID: 739242217}
-  - {fileID: 1786469266}
   - {fileID: 1822427521}

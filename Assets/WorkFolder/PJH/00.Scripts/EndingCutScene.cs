@@ -4,22 +4,36 @@ using UnityEngine.UI;
 
 namespace WorkFolder.PJH._00.Scripts
 {
-    using DG.Tweening;
-    using UnityEngine;
-    using UnityEngine.UI;
-
     public class EndingCutScene : MonoBehaviour
     {
+        [Header("컷 장면")]
         [SerializeField] private Image[] cuts;
+        [SerializeField] private Image blackoutImage;
+
+        [Header("전환 시간")]
         [SerializeField, Min(0f)] private float holdTime = 2f;
         [SerializeField, Min(0f)] private float fadeTime = 0.8f;
+        [SerializeField, Min(0f)] private float aimHoldTime = 0.6f;
+        [SerializeField, Min(0f)] private float blackoutHoldTime = 0.8f;
+
+        [Header("효과음")]
+        [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioClip doorKickSfx;
+        [SerializeField] private AudioClip footstepsSfx;
+        [SerializeField] private AudioClip aimClickSfx;
+        [SerializeField] private AudioClip shotSfx;
 
         private Sequence sequence;
 
         private void Start()
         {
-            if (cuts == null || cuts.Length == 0)
+            if (blackoutImage != null)
+                SetAlpha(blackoutImage, 0f);
+
+            if (cuts == null || cuts.Length != 4 || blackoutImage == null)
+            {
                 return;
+            }
 
             for (int i = 0; i < cuts.Length; i++)
             {
@@ -30,28 +44,40 @@ namespace WorkFolder.PJH._00.Scripts
             }
 
             for (int i = 0; i < cuts.Length; i++)
-            {
                 SetAlpha(cuts[i], i == 0 ? 1f : 0f);
-            }
-
-            if (cuts.Length == 1)
-                return;
 
             sequence = DOTween.Sequence();
 
-            for (int i = 1; i < cuts.Length; i++)
+            PlaySfx(doorKickSfx);
+
+            sequence.AppendInterval(holdTime);
+            AppendCutTransition(cuts[0], cuts[1], footstepsSfx);
+
+            sequence.AppendInterval(holdTime);
+            AppendCutTransition(cuts[1], cuts[2], aimClickSfx);
+
+            sequence.AppendInterval(aimHoldTime);
+            sequence.AppendCallback(() =>
             {
-                
-                Image previousCut = cuts[i - 1];
-                Image nextCut = cuts[i];
+                SetAlpha(blackoutImage, 1f);
+                PlaySfx(shotSfx);
+            });
 
-                sequence.AppendInterval(holdTime);
-                
-                
+            // 암전 중 마지막 컷을 준비한 뒤 검은 화면을 걷어냅니다.
+            sequence.AppendInterval(blackoutHoldTime);
+            sequence.AppendCallback(() =>
+            {
+                SetAlpha(cuts[3], 1f);
+                SetAlpha(cuts[2], 0f);
+            });
+            sequence.Append(FadeCut(blackoutImage, 0f));
+        }
 
-                sequence.Append(FadeCut(previousCut, 0f));
-                sequence.Join(FadeCut(nextCut, 1f));
-            }
+        private void AppendCutTransition(Image previousCut, Image nextCut, AudioClip clip)
+        {
+            sequence.AppendCallback(() => PlaySfx(clip));
+            sequence.Append(FadeCut(nextCut, 1f));
+            sequence.AppendCallback(() => SetAlpha(previousCut, 0f));
         }
 
         private Tween FadeCut(Image image, float targetAlpha)
@@ -71,10 +97,15 @@ namespace WorkFolder.PJH._00.Scripts
             image.color = color;
         }
 
+        private void PlaySfx(AudioClip clip)
+        {
+            if (sfxSource != null && clip != null)
+                sfxSource.PlayOneShot(clip);
+        }
+
         private void OnDestroy()
         {
             sequence?.Kill();
         }
     }
 }
-    

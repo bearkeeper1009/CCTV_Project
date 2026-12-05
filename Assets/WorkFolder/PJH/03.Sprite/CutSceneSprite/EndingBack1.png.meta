@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1f8113f5ae3e1584f94de7881fb6c3c5
+guid: a42a8f6b1afa8c0489986517f9c6f649
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7819863840788095454
-    second: StartBackGround_0
+      213: -7297706680200759882
+    second: EndingBack1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: StartBackGround_0
+      name: EndingBack1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1280
-        height: 720
+        width: 1672
+        height: 941
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 22e57e9a4434a7390800000000000000
-      internalID: -7819863840788095454
+      spriteID: 6b573a3707659ba90800000000000000
+      internalID: -7297706680200759882
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      StartBackGround_0: -7819863840788095454
+      EndingBack1_0: -7297706680200759882
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using WorkFolder.PJH._00.Scripts;
+using WorkFolder.PJH._00.Scripts.Manager;
 
 namespace WorkFolder.BK._00_Script
 {
@@ -59,11 +61,20 @@ namespace WorkFolder.BK._00_Script
 
        public void GetAllEnage(int enage)
        {
+           
+           
            AllEnergy += enage;
            AllObservation += enage;
            
            if (AllEnergy >= eachDayEnergy.ToDayEnergy)
            {
+               if (TimeManager.CurrentDay == 5)
+               {
+                   GameManager.Instance.StopGame();
+                   SceneManager.LoadScene("EndingScene");
+                   return;
+               }
+               
                FullMaxEnergy?.Invoke();
                eachDayEnergy.NextDay();
                Debug.Log(eachDayEnergy.ToDayEnergy);

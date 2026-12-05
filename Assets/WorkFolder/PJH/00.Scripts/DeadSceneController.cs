@@ -57,6 +57,7 @@ namespace WorkFolder.PJH._00.Scripts
             _sequence.AppendCallback(() =>
             {
                 Debug.Log("메인 매뉴 가짐");
+                SceneManager.LoadScene(0);  
                 // 메인메뉴로 가는 씬
             });
         }

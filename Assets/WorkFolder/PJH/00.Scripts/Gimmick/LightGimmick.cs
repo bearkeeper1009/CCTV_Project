@@ -33,6 +33,10 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
                 while (!linkedToken.IsCancellationRequested)
                 {
                     await UniTask.Delay(TimeSpan.FromSeconds(lightUseDuration), cancellationToken:linkedToken);
+                    
+                    if (!GameManager.Instance.IsGamePlaying)
+                        continue;
+                    
                     if(electrical.CanUseElectrical())
                         electrical.UseElectrical(lightUseAmount);
 
@@ -53,6 +57,9 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
         
         public void TurnOnOffLight(int targetCameraIndex) //AI 사용했음
         {
+            if (!GameManager.Instance.IsGamePlaying)
+                return;
+            
             if (IsLightOn(targetCameraIndex))
             {
                 TurnOffLight(targetCameraIndex);
