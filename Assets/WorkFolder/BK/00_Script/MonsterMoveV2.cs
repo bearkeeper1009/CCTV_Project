@@ -70,7 +70,8 @@ namespace WorkFolder.BK._00_Script
             }
             wasApproaching = approaching;
 
-            if (IsWatched()) return;    // 보고 있는 동안은 타이머 정지
+            // 배회 중일 때만 지켜보면 멈춤. 접근 모드(위험도 100)는 보고 있어도 다가옴
+            if (!approaching && IsWatched()) return;
 
             timer += Time.deltaTime;
             if (timer < (approaching ? approachTime : roamTime)) return;
