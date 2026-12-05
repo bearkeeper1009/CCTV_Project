@@ -28,8 +28,24 @@ public class KHG_LightMonster : MonoBehaviour, IMonster
 
     private void Awake()
     {
-        _monsterRisk = GetComponent<BK_MonsterGetRisk>();
-        monsterMove = GetComponent<MonsterMoveV2>();
+        try
+        {
+            _monsterRisk = GetComponent<BK_MonsterGetRisk>();
+            monsterMove = GetComponent<MonsterMoveV2>();
+
+            if (_monsterRisk == null)
+                throw new System.InvalidOperationException(
+                    "BK_MonsterGetRisk 컴포넌트를 찾을 수 없습니다.");
+
+            if (monsterMove == null)
+                throw new System.InvalidOperationException(
+                    "MonsterMoveV2 컴포넌트를 찾을 수 없습니다.");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"KHG_LightMonster 초기화 실패: {e.Message}", this);
+            enabled = false;
+        }
     }
 
     private void OnEnable()
