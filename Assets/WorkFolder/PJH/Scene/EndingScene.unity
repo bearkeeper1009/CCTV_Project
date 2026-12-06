@@ -437,15 +437,15 @@ RectTransform:
   m_GameObject: {fileID: 474323044}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1725384425}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1600, y: 900}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &474323046
 MonoBehaviour:
@@ -467,8 +467,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -732,8 +732,8 @@ RectTransform:
   - {fileID: 821301333}
   - {fileID: 445333991}
   - {fileID: 1965348292}
-  - {fileID: 474323045}
   - {fileID: 1463954912}
+  - {fileID: 474323045}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -795,12 +795,17 @@ MonoBehaviour:
   holdTime: 3
   fadeTime: 1.5
   aimHoldTime: 0.6
-  blackoutHoldTime: 0.8
+  blackoutHoldTime: 2.5
+  blackoutFadeDuration: 2
+  revealZoomDuration: 6
+  finalCutHoldTime: 1.5
+  revealStartZoom: 3
+  revealFocus: {x: 0.505, y: 0.34}
   sfxSource: {fileID: 1797647028}
-  doorKickSfx: {fileID: 0}
-  footstepsSfx: {fileID: 0}
-  aimClickSfx: {fileID: 0}
-  shotSfx: {fileID: 0}
+  doorKickSfx: {fileID: 8300000, guid: eebd7ad5015d6a64fa756310ba0e3872, type: 3}
+  footstepsSfx: {fileID: 8300000, guid: 84fcbdff6d16448428ebae3a536e3da0, type: 3}
+  aimClickSfx: {fileID: 8300000, guid: 8de8177aef7348c41bf819faada0f2c9, type: 3}
+  shotSfx: {fileID: 8300000, guid: f5292daac580c1042995a8027d1f5085, type: 3}
 --- !u!82 &1797647028
 AudioSource:
   m_ObjectHideFlags: 0
@@ -810,7 +815,7 @@ AudioSource:
   m_GameObject: {fileID: 1797647025}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5260917451502051237, guid: 0583ac8c4f9c8874eb2cdd5c5e210606, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

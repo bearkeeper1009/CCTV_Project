@@ -1,6 +1,9 @@
 using DG.Tweening;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using WorkFolder.PJH._00.Scripts;
+using Sequence = DG.Tweening.Sequence;
 
 public class KHG_SettingUI : MonoBehaviour
 {
@@ -12,6 +15,11 @@ public class KHG_SettingUI : MonoBehaviour
     [SerializeField] private AudioClip clickSound;
     
     [SerializeField] private AudioSource audioSource;
+
+
+    [SerializeField] private GameObject introNotePanel;
+
+    private bool isNoteOpen;
 
     private bool isOpen;
 
@@ -38,6 +46,42 @@ public class KHG_SettingUI : MonoBehaviour
             CloseSettings();
         }
     }
+
+    public void BackTolobby()
+    {
+        GameManager.Instance.StopGame();
+        SceneManager.LoadScene(0);
+
+    }
+
+    public void OnOffNote()
+    {
+        isNoteOpen = !isNoteOpen;
+
+        if (isNoteOpen)
+        {
+            OnNote();
+        }
+
+        else
+        {
+            OffNote();
+        }
+    }
+    
+
+    public void OnNote()
+    {
+        introNotePanel.SetActive(true);
+    }
+
+    public void OffNote()
+    {
+        introNotePanel.SetActive(false);
+    }
+    
+    
+    
     
     
     

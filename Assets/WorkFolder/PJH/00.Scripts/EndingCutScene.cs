@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace WorkFolder.PJH._00.Scripts
@@ -14,7 +15,15 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField, Min(0f)] private float holdTime = 2f;
         [SerializeField, Min(0f)] private float fadeTime = 0.8f;
         [SerializeField, Min(0f)] private float aimHoldTime = 0.6f;
+
+        [Header("총성 이후 마지막 컷")]
         [SerializeField, Min(0f)] private float blackoutHoldTime = 0.8f;
+        [SerializeField, Min(0f)] private float blackoutFadeDuration = 1f;
+        [SerializeField, Min(0f)] private float revealZoomDuration = 4f;
+        [SerializeField, Min(0f)] private float finalCutHoldTime = 1.5f;
+        [SerializeField, Min(1f)] private float revealStartZoom = 3f;
+        [Tooltip("마지막 이미지의 왼쪽 아래 (0, 0)부터 오른쪽 위 (1, 1)까지의 확대 중심입니다.")]
+        [SerializeField] private Vector2 revealFocus = new Vector2(0.505f, 0.34f);
 
         [Header("효과음")]
         [SerializeField] private AudioSource sfxSource;
@@ -63,30 +72,65 @@ namespace WorkFolder.PJH._00.Scripts
                 PlaySfx(shotSfx);
             });
 
-            // 암전 중 마지막 컷을 준비한 뒤 검은 화면을 걷어냅니다.
             sequence.AppendInterval(blackoutHoldTime);
+            AppendFinalReveal();
+            sequence.AppendInterval(finalCutHoldTime);
+            sequence.Append(FadeCut(blackoutImage, 1f, blackoutFadeDuration));
+            sequence.OnComplete(ReturnToStartScene);
+        }
+
+        private void ReturnToStartScene()
+        {
+            StartSceneController.MarkEndingViewed();
+            SceneManager.LoadScene("StartScene");
+        }
+
+        private void AppendFinalReveal()
+        {
+            Image finalCut = cuts[3];
+            RectTransform frame = finalCut.rectTransform;
+            Vector3 finalScale = frame.localScale;
+            Vector2 finalPosition = frame.anchoredPosition;
+
+            Vector3 startScale = finalScale * revealStartZoom;
+            Vector2 imageSize = Vector2.Scale(frame.rect.size, (Vector2)finalScale);
+            Vector2 focusOffset = Vector2.Scale(imageSize, revealFocus - frame.pivot);
+            Vector2 extraSize = imageSize * (revealStartZoom - 1f);
+            Vector2 minOffset = -Vector2.Scale(extraSize, Vector2.one - frame.pivot);
+            Vector2 maxOffset = Vector2.Scale(extraSize, frame.pivot);
+            Vector2 startOffset = Vector2.Max(minOffset, Vector2.Min(maxOffset, -focusOffset * revealStartZoom));
+            Vector2 startPosition = finalPosition + startOffset;
+
             sequence.AppendCallback(() =>
             {
-                SetAlpha(cuts[3], 1f);
+                frame.localScale = startScale;
+                frame.anchoredPosition = startPosition;
+                SetAlpha(finalCut, 1f);
                 SetAlpha(cuts[2], 0f);
             });
-            sequence.Append(FadeCut(blackoutImage, 0f));
+
+            sequence.Append(FadeCut(blackoutImage, 0f, blackoutFadeDuration));
+            sequence.Join(DOTween.To(() => 0f, progress =>
+            {
+                frame.localScale = Vector3.LerpUnclamped(startScale, finalScale, progress);
+                frame.anchoredPosition = Vector2.LerpUnclamped(startPosition, finalPosition, progress);
+            }, 1f, revealZoomDuration).SetEase(Ease.Linear));
         }
 
         private void AppendCutTransition(Image previousCut, Image nextCut, AudioClip clip)
         {
             sequence.AppendCallback(() => PlaySfx(clip));
-            sequence.Append(FadeCut(nextCut, 1f));
+            sequence.Append(FadeCut(nextCut, 1f, fadeTime));
             sequence.AppendCallback(() => SetAlpha(previousCut, 0f));
         }
 
-        private Tween FadeCut(Image image, float targetAlpha)
+        private Tween FadeCut(Image image, float targetAlpha, float duration)
         {
             return DOTween.To(
                 () => image.color.a,
                 alpha => SetAlpha(image, alpha),
                 targetAlpha,
-                fadeTime
+                duration
             ).SetEase(Ease.Linear);
         }
 

@@ -7,7 +7,7 @@ using WorkFolder.BK._00_Script;
 
 public class DictionaryBtn : MonoBehaviour
 {
-    private Sequence _sqn;
+    private Tween scaleTween;
     [SerializeField] private TextMeshProUGUI _enemyNum;
     [SerializeField] private TextMeshProUGUI _enemyDesc;
     [SerializeField] private TextMeshProUGUI _enemyStatText; 
@@ -17,33 +17,57 @@ public class DictionaryBtn : MonoBehaviour
     private bool isEnable = false;
     [SerializeField] private float duration;
 
+    public event System.Action Closed;
+
     [Header("Enemy SO")]
     [SerializeField] private List<MonsterData> monsterDataList;
 
+    [Header("관측 기록")]
+    [SerializeField] private TextMeshProUGUI archiveBehaviorHeading;
+    [SerializeField] private RectTransform archiveGimmickSection;
+    [SerializeField] private RectTransform archiveAppearanceSection;
+    [SerializeField] private TextMeshProUGUI archiveAppearanceText;
+    [SerializeField] private ObservationRecord[] archiveRecords;
+
+    private Vector2 archiveAppearancePosition;
+
+    [System.Serializable]
+    private class ObservationRecord
+    {
+        public string behaviorHeading;
+        [TextArea(2, 4)] public string behavior;
+        [TextArea(2, 4)] public string gimmick;
+        [TextArea(2, 4)] public string appearance;
+    }
+
     private void Awake()
     {
-        transform.DOScale(new Vector3(0f, 0f, 0f), 0.00001f);  
+        transform.localScale = Vector3.zero;
+        if (archiveAppearanceSection != null)
+            archiveAppearancePosition = archiveAppearanceSection.anchoredPosition;
     }
 
     private void Start()
     {
-        DictionaryClose();
         Dictionary002();
     }
 
     public void DictionaryOpen()
     {
-        _sqn = DOTween.Sequence();
-        if (isEnable == false)
-        {  
-            transform.DOScale(new Vector3(0.63f, 0.63f, 0.63f), duration);  
-            isEnable = true;
-        }
-        else
+        if (isEnable)
         {
-            transform.DOScale(new Vector3(0, 0, 0), duration);  
-            isEnable = false;
+            DictionaryClose();
+            return;
         }
+
+        scaleTween?.Kill();
+        scaleTween = transform.DOScale(0.63f, duration);
+        isEnable = true;
+    }
+
+    public void SetPlayerEntryVisible(bool visible)
+    {
+        _dictionary001.SetActive(visible);
     }
 
     private void ShowMonsterByIndex(int index)
@@ -51,9 +75,14 @@ public class DictionaryBtn : MonoBehaviour
         if (monsterDataList == null || monsterDataList.Count <= index || monsterDataList[index] == null)
         {
             _enemyNum.text = $"관측체 0{index + 1} - 정보 없음";
-            if (_enemyDesc != null) _enemyDesc.text = "데이터가 없습니다.";
             if (_enemyName != null) _enemyName.text = "알수없음";
-            if (_enemyStatText != null) _enemyStatText.text = "";
+            if (archiveAppearanceText != null)
+                UpdateArchiveText(-1);
+            else
+            {
+                if (_enemyDesc != null) _enemyDesc.text = "데이터가 없습니다.";
+                if (_enemyStatText != null) _enemyStatText.text = "";
+            }
             return;
         }
         
@@ -62,24 +91,47 @@ public class DictionaryBtn : MonoBehaviour
         _enemyNum.text = $"관측체 {data.monsterID:D3} ";
         _enemyName.text = data.monsterName;
 
-        if (_enemyDesc != null && data.monsterIntroduction != null && data.monsterIntroduction.Length > 0)
+        if (archiveAppearanceText != null)
         {
-            _enemyDesc.text = data.monsterIntroduction[0];
+            UpdateArchiveText(index);
         }
-
-       
-        if (_enemyStatText != null)
+        else
         {
-            _enemyStatText.text = $"획득한 에너지              {data.getEnergy}\n" +
-                                  $"위험도              {data.getRisk} / 100\n\n\n\n" +
-                                  $"에너지                  +{data.energyDelayTime}/회\n" +
-                                  $"위험도 딜레이            {data.riskDelayTime}초";
+            if (_enemyDesc != null && data.monsterIntroduction != null && data.monsterIntroduction.Length > 0)
+                _enemyDesc.text = data.monsterIntroduction[0];
+
+            if (_enemyStatText != null)
+            {
+                _enemyStatText.text = $"획득한 에너지              {data.getEnergy}\n" +
+                                      $"위험도              {data.getRisk} / 100\n\n\n\n" +
+                                      $"에너지                  +{data.energyDelayTime}/회\n" +
+                                      $"위험도 딜레이            {data.riskDelayTime}초";
+            }
         }
 
         if (_enemyImage != null)
         {
             _enemyImage.sprite = data.monsterSprite;
         }
+    }
+
+    private void UpdateArchiveText(int index)
+    {
+        var record = archiveRecords != null && index >= 0 && index < archiveRecords.Length
+            ? archiveRecords[index]
+            : null;
+        bool hasGimmick = !string.IsNullOrEmpty(record?.gimmick);
+
+        archiveBehaviorHeading.text = string.IsNullOrEmpty(record?.behaviorHeading)
+            ? "위험도 최대 시 행동"
+            : record.behaviorHeading;
+        _enemyDesc.text = record?.behavior ?? "데이터가 없습니다.";
+        _enemyStatText.text = record?.gimmick ?? string.Empty;
+        archiveGimmickSection.gameObject.SetActive(hasGimmick);
+        archiveAppearanceText.text = record?.appearance ?? string.Empty;
+        archiveAppearanceSection.anchoredPosition = hasGimmick
+            ? archiveAppearancePosition
+            : archiveGimmickSection.anchoredPosition;
     }
 
     public void Dictionary001()
@@ -122,7 +174,16 @@ public class DictionaryBtn : MonoBehaviour
     }
     public void DictionaryClose()
     {
-        transform.DOScale(new Vector3(0, 0, 0), duration);
+        if (!isEnable)
+            return;
+
+        scaleTween?.Kill();
+        scaleTween = transform.DOScale(Vector3.zero, duration).OnComplete(() => Closed?.Invoke());
         isEnable = false;
+    }
+
+    private void OnDestroy()
+    {
+        scaleTween?.Kill();
     }
 }

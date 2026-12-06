@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -16,7 +17,8 @@ public class DayCheckpoint
 
 public class DaySaveController : MonoBehaviour
 {
-    [SerializeField] private Button continueButton; 
+    [SerializeField] private Button continueButton;
+    [SerializeField] private TextMeshProUGUI continueButtonLabel;
     
     
     private const string CheckpointKey = "Saved_DayCheckpoint_v1";
@@ -24,10 +26,22 @@ public class DaySaveController : MonoBehaviour
     private const string OldHasSaveKey = "Saved_HasData";
 
 
-    private void Start()
+    private void Awake()
     {
-        if(continueButton != null)
-            continueButton.interactable = LoadCheckPoint() != null;
+        if (continueButton == null)
+            return;
+
+        var checkpoint = LoadCheckPoint();
+        bool hasCheckpoint = checkpoint != null;
+        continueButton.interactable = hasCheckpoint;
+
+        if (continueButtonLabel == null)
+            return;
+
+        continueButtonLabel.text = hasCheckpoint ? $"{checkpoint.day}일차 이어하기" : "이어하기";
+
+        if (!hasCheckpoint)
+            continueButtonLabel.alpha *= 0.45f;
     }
 
 
