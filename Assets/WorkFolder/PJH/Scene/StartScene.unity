@@ -8598,6 +8598,7 @@ MonoBehaviour:
   saveController: {fileID: 445188297}
   fadeDuration: 1.5
   crtVolume: {fileID: 739242216}
+  headsetRecommendationPrefab: {fileID: 6983068832421771143, guid: c6d3dbb91db81ba47be5b4ebba4802ec, type: 3}
   dictionary: {fileID: 1634295948}
   dictionaryButton: {fileID: 1086802486}
   dictionaryHighlight: {fileID: 1086802492}

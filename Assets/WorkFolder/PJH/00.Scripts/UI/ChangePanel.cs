@@ -19,6 +19,8 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] Color baseColor;
         [SerializeField] Color selectColor;
 
+        [SerializeField] private AudioClip changeSound;
+
 
         private void Awake()
         {
@@ -38,6 +40,8 @@ namespace WorkFolder.PJH._00.Scripts
             gimmickPanel.SetActive(false);
             gimmickButtonColor.color = baseColor;
             
+            GameManager.Instance.SoundManager.PlaySfx(changeSound);
+            
             
         }
 
@@ -47,6 +51,7 @@ namespace WorkFolder.PJH._00.Scripts
             gimmickButtonColor.color = selectColor;
             mapPanel.SetActive(false);
             mapButtonColor.color = baseColor;
+            GameManager.Instance.SoundManager.PlaySfx(changeSound);
         }
     }
 }

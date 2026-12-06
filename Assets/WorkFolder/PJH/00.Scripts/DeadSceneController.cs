@@ -54,12 +54,8 @@ namespace WorkFolder.PJH._00.Scripts
 
             _sequence.Append(topPanel.DOAnchorPosY(0f, moveDuration).SetEase(Ease.InQuad));
             _sequence.Join(bottomPanel.DOAnchorPosY(0f, moveDuration).SetEase(Ease.InQuad));
-            _sequence.AppendCallback(() =>
-            {
-                Debug.Log("메인 매뉴 가짐");
-                SceneManager.LoadScene(0);  
-                // 메인메뉴로 가는 씬
-            });
+            _sequence.AppendInterval(1f);
+            _sequence.AppendCallback(() => SceneManager.LoadScene(0));
         }
     }
 }

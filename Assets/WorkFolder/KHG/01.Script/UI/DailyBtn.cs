@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using WorkFolder.PJH._00.Scripts;
 
 public class DailyBtn : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class DailyBtn : MonoBehaviour
     public Color activeColor = new Color(0.8f, 0.65f, 0.4f); //여기도 색깔때문에 AI
     public Color normalColor = new Color(0.5f, 0.5f, 0.5f);
 
+    [SerializeField] private AudioClip clickSFX;
+
 
     private int currentPage = 0;
 
@@ -27,13 +30,21 @@ public class DailyBtn : MonoBehaviour
     public void Next()
     {
         if (currentPage < pages.Length - 1)
+        {
             ShowPage(currentPage + 1);
+            GameManager.Instance.SoundManager.PlaySfx(clickSFX);
+        }
+            
+        
     }
 
     public void Back()
     {
         if (currentPage > 0)
+        {
             ShowPage(currentPage - 1);
+            GameManager.Instance.SoundManager.PlaySfx(clickSFX);
+        }
     }
 
     public void OpenSettings()

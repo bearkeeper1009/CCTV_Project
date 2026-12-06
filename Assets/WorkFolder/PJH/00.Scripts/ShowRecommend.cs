@@ -16,6 +16,11 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private Vector3 targetScale;
 
 
+        private void Awake()
+        {
+            panelGroup.alpha = 1f;
+        }
+
         private IEnumerator Start()
         {
             yield return new WaitUntil(() => SplashScreen.isFinished);
@@ -25,29 +30,25 @@ namespace WorkFolder.PJH._00.Scripts
 
         private void ShowRecom()
         {
-            _sequence?.Kill();
-        
-            _sequence = DOTween.Sequence();
-
-            panelGroup.alpha = 1;
-            _sequence.Append(iconAndTextGroup.DOFade(1, duration).SetEase(Ease.OutQuad));
+            _sequence = DOTween.Sequence().SetUpdate(true);
+            _sequence.Append(iconAndTextGroup.DOFade(1f, duration).SetEase(Ease.OutQuad));
             _sequence.Join(transform.DOScale(targetScale, duration).SetEase(Ease.OutCubic));
-            _sequence.OnComplete(() =>
-                {
-                    iconAndTextGroup.DOFade(0, duration);
-                    panelGroup.DOFade(0, duration);
-                    FalseRayAndInteract();
-                }
-            );
+            _sequence.Append(iconAndTextGroup.DOFade(0f, duration));
+            _sequence.OnComplete(HideRecommendation);
         }
-    
-        private void FalseRayAndInteract()
+
+        private void OnDestroy()
         {
+            _sequence?.Kill();
+        }
+
+        private void HideRecommendation()
+        {
+            panelGroup.alpha = 0f;
             panelGroup.blocksRaycasts = false;
             panelGroup.interactable = false;
             iconAndTextGroup.blocksRaycasts = false;
             iconAndTextGroup.interactable = false;
-        
         }
     }
 }

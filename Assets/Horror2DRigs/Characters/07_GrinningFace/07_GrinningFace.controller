@@ -37,7 +37,7 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 3
     m_ConditionEvent: Danger
-    m_EventTreshold: 99
+    m_EventTreshold: 49
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -1414287470132301387}
   m_Solo: 0
@@ -145,7 +145,7 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 4
     m_ConditionEvent: Danger
-    m_EventTreshold: 100
+    m_EventTreshold: 50
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -3126811242966238531}
   m_Solo: 0
@@ -220,7 +220,7 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 4
     m_ConditionEvent: Danger
-    m_EventTreshold: 100
+    m_EventTreshold: 50
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -3126811242966238531}
   m_Solo: 0

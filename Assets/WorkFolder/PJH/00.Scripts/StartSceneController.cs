@@ -11,6 +11,7 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private DaySaveController saveController;
         [SerializeField] private float fadeDuration;
         [SerializeField] private Volume crtVolume;
+        [SerializeField] private GameObject headsetRecommendationPrefab;
 
         [Header("엔딩 이후 도감")]
         [SerializeField] private DictionaryBtn dictionary;
@@ -21,6 +22,8 @@ namespace WorkFolder.PJH._00.Scripts
         private const string EndingDictionaryKey = "EndingDictionaryState";
         private const int AwaitingDictionary = 1;
         private const int PlayerEntryUnlocked = 2;
+
+        private static bool hasShownHeadsetRecommendation;
 
         private CRTSettings crtSettings;
         private Sequence _sequence;
@@ -34,6 +37,12 @@ namespace WorkFolder.PJH._00.Scripts
             _sequence = DOTween.Sequence();
             if (crtVolume != null)
                 crtVolume.profile.TryGet(out crtSettings);
+
+            if (!Application.isEditor && !hasShownHeadsetRecommendation && headsetRecommendationPrefab != null)
+            {
+                hasShownHeadsetRecommendation = true;
+                Instantiate(headsetRecommendationPrefab);
+            }
         }
 
         private void Start()

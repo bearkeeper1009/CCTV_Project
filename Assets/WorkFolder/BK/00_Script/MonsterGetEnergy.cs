@@ -66,9 +66,7 @@ namespace WorkFolder.BK._00_Script
                if(!isActiveAndEnabled || !GameManager.Instance.IsGamePlaying)
                   continue;
 
-               int amount = _monsterHendle.monsterData.getEnergy;
-               Energy += amount;
-               AllEnageCode.Instance.GetAllEnage(amount);
+               AddEnergy(_monsterHendle.monsterData.getEnergy);
                //Debug.Log("유니태스크 진입");
             }
          }
@@ -78,6 +76,12 @@ namespace WorkFolder.BK._00_Script
             
             //Debug.Log("끝나다");
          }
+      }
+
+      public void AddEnergy(int amount)
+      {
+         Energy += amount;
+         AllEnageCode.Instance.GetAllEnage(amount);
       }
 
       private void OnDestroy()

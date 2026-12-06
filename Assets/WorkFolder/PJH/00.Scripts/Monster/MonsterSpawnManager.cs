@@ -7,6 +7,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
     public class MonsterSpawnManager : MonoBehaviour
     {
         [SerializeField] private GameObject[] monsters;
+        [SerializeField] private bool keepFirstMonsterFixed;
 
         [SerializeField] private int[] monsterCountByDay = { 1, 2, 3, 4, 5 };
 
@@ -15,9 +16,10 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         private void Awake()
         {
-            for (int i = monsters.Length - 1; i > 0; i--)
+            int firstRandomIndex = keepFirstMonsterFixed ? 1 : 0;
+            for (int i = monsters.Length - 1; i > firstRandomIndex; i--)
             {
-                int randomIndex =  Random.Range(0, i + 1);
+                int randomIndex = Random.Range(firstRandomIndex, i + 1);
                 (monsters[i], monsters[randomIndex]) = (monsters[randomIndex], monsters[i]);
             }
         }

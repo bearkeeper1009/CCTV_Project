@@ -1,4 +1,3 @@
-﻿using System;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -8,83 +7,88 @@ using Random = UnityEngine.Random;
 
 namespace WorkFolder.BK._00_Script
 {
-    public class Monster3Pattern : MonoBehaviour,IMonster
+    public class Monster3Pattern : MonoBehaviour, IMonster
     {
-     [SerializeField]private Button[]  buttons;
-     [SerializeField]private CameraMove _cameraMove;
-     private BK_MonsterGetRisk _risk;
-     private MonsterMoveV2 _monsterMove;
-     private bool onPatton = false;
-     private Action OnPattern;
-     [SerializeField] private VideoClip clip;
-     
+        private const float PatternDuration = 30f;
 
-     private bool onOffFu;//내가 왜 이걸 하고 있더라 힘들다
+        [SerializeField] private Button[] buttons;
+        [SerializeField] private CameraMove _cameraMove;
+        [SerializeField] private VideoClip clip;
 
-     public float timer;
-     
+        private BK_MonsterGetRisk _risk;
+        private MonsterMoveV2 _monsterMove;
+        private bool isPatternActive;
 
-     private void Awake()
-     {
-         _risk = GetComponent<BK_MonsterGetRisk>();
-         _monsterMove = GetComponent<MonsterMoveV2>();
-     }
+        public float timer;
 
-     private void OnEnable()
-     {
-         OnPattern += MonsterPattern;
-         _monsterMove.OnDead += KillPlayer;
-     }
-     
-     private void Update()
-     {
-         if (_risk.Risk >= 100)
-         {
-             OnPattern.Invoke();
-             _risk.SetRisk(0);
-             onOffFu = true;
-             return;
-         }
+        private void Awake()
+        {
+            _risk = GetComponent<BK_MonsterGetRisk>();
+            _monsterMove = GetComponent<MonsterMoveV2>();
+        }
 
-         if (onOffFu)
-         { 
-             timer += Time.deltaTime;   
-         }
-         if (timer >= 30)
-         {
-             foreach (Button button in buttons)
-             {
-                 button.onClick.RemoveListener(Test);
-             }
-             _risk.SetRisk(0);
-             timer = 0;
-             onOffFu = false;
-         }
-     }
-     private void OnDisable()
-     {
-         OnPattern -= MonsterPattern;
-         _monsterMove.OnDead -= KillPlayer;
-     }
+        private void OnEnable()
+        {
+            _monsterMove.OnDead += KillPlayer;
+        }
 
-
-     public void MonsterPattern()
-     {
-            foreach (Button button in buttons)
+        private void Update()
+        {
+            if (_risk.Risk >= 100)
             {
-                button.onClick.AddListener(Test);
+                MonsterPattern();
+                _risk.SetRisk(0);
             }
-     }
 
-     public void KillPlayer()
-     {
-         GameManager.Instance.MonsterDeadPlayer.ShowVideo(clip);
-     }
+            if (!isPatternActive)
+                return;
 
-     public void Test()
-     {
-         _cameraMove.SwichCamera(Random.Range(0, buttons.Length));
-        
-     }
+            timer += Time.deltaTime;
+            if (timer >= PatternDuration)
+            {
+                EndPattern();
+                _risk.SetRisk(0);
+            }
+        }
+
+        private void OnDisable()
+        {
+            _monsterMove.OnDead -= KillPlayer;
+            EndPattern();
+        }
+
+        public void MonsterPattern()
+        {
+            if (isPatternActive || !isActiveAndEnabled)
+                return;
+
+            isPatternActive = true;
+            timer = 0f;
+
+            foreach (Button button in buttons)
+                button.onClick.AddListener(Test);
+        }
+
+        private void EndPattern()
+        {
+            if (!isPatternActive)
+                return;
+
+            foreach (Button button in buttons)
+                button.onClick.RemoveListener(Test);
+
+            isPatternActive = false;
+            timer = 0f;
+        }
+
+        public void KillPlayer()
+        {
+            GameManager.Instance.MonsterDeadPlayer.ShowVideo(clip);
+        }
+
+        public void Test()
+        {
+            _cameraMove.SwichCamera(Random.Range(0, buttons.Length));
+        }
     }
 }

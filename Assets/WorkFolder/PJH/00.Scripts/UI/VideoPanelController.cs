@@ -2,6 +2,8 @@
 using UnityEngine.Video;
 using DG.Tweening;
 using UnityEngine.UI;
+using TMPro;
+using WorkFolder.PJH._00.Scripts.Manager;
 
 namespace WorkFolder.PJH._00.Scripts.UI
 {
@@ -14,7 +16,9 @@ namespace WorkFolder.PJH._00.Scripts.UI
         [SerializeField] private float fadeDuration;
         [SerializeField] private RawImage videoImage;
         
-        [Header("일차 영상")]
+        [Header("근무 시작 연출")]
+        [SerializeField] private TextMeshProUGUI shiftStartText;
+        [SerializeField] private AudioClip shiftStartSound;
         
         
         
@@ -36,6 +40,9 @@ namespace WorkFolder.PJH._00.Scripts.UI
 
             cutSequence?.Kill();
             panelCanvas.DOKill();
+
+            if (shiftStartText != null)
+                shiftStartText.gameObject.SetActive(false);
 
             videoImage.enabled = false;
             videoPlayer.Stop();
@@ -67,21 +74,45 @@ namespace WorkFolder.PJH._00.Scripts.UI
         private void OnVideoEnd(VideoPlayer player)
         {
             player.Stop();
+            cutSequence?.Kill();
+            cutSequence = DOTween.Sequence();
 
-            panelCanvas.DOFade(0f, fadeDuration).OnComplete(() =>
+            if (shiftStartText != null)
             {
+                videoImage.enabled = false;
+                panelCanvas.alpha = 1f;
+
+                shiftStartText.text = $"{TimeManager.CurrentDay}일차 근무 시작";
+                var color = shiftStartText.color;
+                color.a = 0f;
+                shiftStartText.color = color;
+                shiftStartText.rectTransform.localScale = Vector3.one * 1.08f;
+                shiftStartText.gameObject.SetActive(true);
+
+                cutSequence.AppendInterval(0.15f);
+                cutSequence.AppendCallback(() =>
+                    GameManager.Instance.SoundManager.PlaySfx(shiftStartSound));
+                cutSequence.Append(shiftStartText.DOFade(1f, 0.35f));
+                cutSequence.Join(shiftStartText.rectTransform.DOScale(1f, 0.35f).SetEase(Ease.OutCubic));
+                cutSequence.AppendInterval(0.9f);
+            }
+
+            cutSequence.Append(panelCanvas.DOFade(0f, fadeDuration));
+            cutSequence.OnComplete(() =>
+            {
+                if (shiftStartText != null)
+                    shiftStartText.gameObject.SetActive(false);
+
                 videoImage.enabled = false;
                 panelCanvas.blocksRaycasts = false;
                 panelCanvas.interactable = false;
-                
                 GameManager.Instance.DayManager.OnDayVideoFinished();
             });
-            
-            
         }
 
         private void OnDestroy()
         {
+            cutSequence?.Kill();
             if(videoPlayer != null)
                 videoPlayer.loopPointReached  -= OnVideoEnd;
         }
