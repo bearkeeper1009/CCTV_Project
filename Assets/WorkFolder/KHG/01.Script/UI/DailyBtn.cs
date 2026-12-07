@@ -13,7 +13,7 @@ public class DailyBtn : MonoBehaviour
     [SerializeField] private GameObject xBtn;
 
 
-    public Color activeColor = new Color(0.8f, 0.65f, 0.4f); //여기도 색깔때문에 AI
+    public Color activeColor = new Color(0.8f, 0.65f, 0.4f); 
     public Color normalColor = new Color(0.5f, 0.5f, 0.5f);
 
     [SerializeField] private AudioClip clickSFX;
@@ -34,8 +34,6 @@ public class DailyBtn : MonoBehaviour
             ShowPage(currentPage + 1);
             GameManager.Instance.SoundManager.PlaySfx(clickSFX);
         }
-            
-        
     }
 
     public void Back()
@@ -71,7 +69,7 @@ public class DailyBtn : MonoBehaviour
         }
     }
 
-    void ShowPage(int index) //이건 ai 사용함 텍스트 오류 떠서
+    void ShowPage(int index)
     {
         if (pages == null || pages.Length == 0) return;
 

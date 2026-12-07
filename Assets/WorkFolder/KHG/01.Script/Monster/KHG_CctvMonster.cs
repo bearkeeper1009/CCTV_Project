@@ -25,11 +25,18 @@ public class KHG_CctvMonster : MonoBehaviour, IMonster
 
     private void Awake()
     {
-        cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
-        monsterMove = GetComponent<MonsterMoveV2>();
+        try
+        {
+            cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
+            monsterMove = GetComponent<MonsterMoveV2>();
 
-        if (monsterMove != null)
-            monsterMove.enabled = false;
+            if (monsterMove != null)
+                monsterMove.enabled = false;
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"컴포넌트 초기화 중 오류가 발생했습니다: {e}", this);
+        }
     }
 
     private void OnEnable()
