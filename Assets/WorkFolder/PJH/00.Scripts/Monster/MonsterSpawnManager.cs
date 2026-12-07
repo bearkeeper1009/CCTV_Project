@@ -8,6 +8,7 @@ namespace WorkFolder.PJH._00.Scripts.Monster
     {
         [SerializeField] private GameObject[] monsters;
         [SerializeField] private bool keepFirstMonsterFixed;
+        [SerializeField] private bool useBalancedRoster;
 
         [SerializeField] private int[] monsterCountByDay = { 1, 2, 3, 4, 5 };
 
@@ -22,6 +23,36 @@ namespace WorkFolder.PJH._00.Scripts.Monster
                 int randomIndex = Random.Range(firstRandomIndex, i + 1);
                 (monsters[i], monsters[randomIndex]) = (monsters[randomIndex], monsters[i]);
             }
+
+            if (useBalancedRoster)
+                ArrangeBalancedRoster();
+        }
+
+        private void ArrangeBalancedRoster()
+        {
+            if (monsters.Length < 5)
+                return;
+
+            PlaceNextMonster(1, id => id == 1 || id == 3); // 전기양, 행맨
+            PlaceNextMonster(2, id => id == 4 || id == 6); // 사람가구, 슬픈 조니
+            PlaceNextMonster(3, id => id == 2 || id == 7 || id == 8); // 풀아이, 단절, 응시자
+
+            if (GetMonsterId(monsters[1]) != 1)
+                return;
+
+            int fourthDayId = GetMonsterId(monsters[3]);
+            if (fourthDayId == 2 || fourthDayId == 7)
+            {
+                int excludedId = fourthDayId == 2 ? 7 : 2;
+                PlaceNextMonster(4, id => id != excludedId);
+            }
+        }
+
+        private void PlaceNextMonster(int slot, System.Predicate<int> fitsDay)
+        {
+            int next = System.Array.FindIndex(monsters, slot, monster => fitsDay(GetMonsterId(monster)));
+            if (next >= 0)
+                (monsters[slot], monsters[next]) = (monsters[next], monsters[slot]);
         }
 
 
@@ -59,16 +90,40 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             return true;
         }
 
+        public int GetMonsterCountForDay(int day)
+        {
+            return Mathf.Clamp(monsterCountByDay[day - 1], 0, monsters.Length);
+        }
+
         public void ApplyDay(int day)
         {
-            int count = restoredMonsterCount ?? monsterCountByDay[day - 1];
-            ActiveMonsterCount = Mathf.Clamp(count, 0, monsters.Length);
+            ActiveMonsterCount = restoredMonsterCount ?? GetMonsterCountForDay(day);
             restoredMonsterCount = null;
 
             for (int i = 0; i < monsters.Length; i++)
             {
                 monsters[i].SetActive(i < ActiveMonsterCount);
             }
+
+            if (!useBalancedRoster)
+                return;
+
+            for (int i = 0; i < ActiveMonsterCount; i++)
+                ResetForNewDay(monsters[i]);
+        }
+
+        private static void ResetForNewDay(GameObject monster)
+        {
+            monster.GetComponent<BK_MonsterGetRisk>()?.SetRisk(0);
+            monster.GetComponent<Monster3Pattern>()?.ResetForNewDay();
+            monster.GetComponent<MonsterPattern1>()?.ResetForNewDay();
+            monster.GetComponent<Hangman>()?.ResetForNewDay();
+            monster.GetComponent<ElectricSheepPattern>()?.ResetForNewDay();
+            monster.GetComponent<SadJonypattern>()?.ResetForNewDay();
+            monster.GetComponent<KHG_CctvMonster>()?.ResetForNewDay();
+
+            if (monster.TryGetComponent<MonsterMoveV2>(out var movement) && movement.enabled)
+                movement.ResetForNewDay();
         }
     }
 }

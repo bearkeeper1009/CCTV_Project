@@ -69,9 +69,11 @@ namespace WorkFolder.BK._00_Script
             {
                 while (!token.IsCancellationRequested)
                 {
-                    await UniTask.Delay(uniTaskDelayTime, cancellationToken: _source.Token); //여기선 1000이게 기다리는 초 1000 -> 1초
-                    if(!GameManager.Instance.IsGamePlaying)
+                    await UniTask.Delay(uniTaskDelayTime, delayTiming: PlayerLoopTiming.LastUpdate, cancellationToken: token);
+                    if (!isActiveAndEnabled || !GameManager.Instance.IsGamePlaying ||
+                        !_camera.IsInCameraRange(transform.position))
                         continue;
+
                     SetRisk(Risk + _monsterHendle.monsterData.getRisk);//에너지에 더해주기
                     //Debug.Log("얻은 리스크:" + Risk);
                 }

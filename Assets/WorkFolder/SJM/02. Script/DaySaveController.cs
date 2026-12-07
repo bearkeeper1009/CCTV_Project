@@ -12,6 +12,7 @@ public class DayCheckpoint
     public int targetQuota;
     public int[] monsterIds;
     public int activeMonsterCount;
+    public bool pendingDayVideo;
 }
 
 

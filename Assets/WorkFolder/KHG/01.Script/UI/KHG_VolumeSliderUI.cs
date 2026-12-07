@@ -12,13 +12,21 @@ public class KHG_VolumeSliderUI : MonoBehaviour
     public Slider sfxSlider;
     public TextMeshProUGUI sfxText;
 
-    private void Start()
+    private void OnEnable()
     {
-        masterSlider.onValueChanged.AddListener(UpdateMasterText);
-        sfxSlider.onValueChanged.AddListener(UpdateSFXText);
-
+        masterSlider.SetValueWithoutNotify(SoundManager.MasterVolume);
+        sfxSlider.SetValueWithoutNotify(SoundManager.SfxVolume);
         UpdateMasterText(masterSlider.value);
         UpdateSFXText(sfxSlider.value);
+
+        masterSlider.onValueChanged.AddListener(UpdateMasterText);
+        sfxSlider.onValueChanged.AddListener(UpdateSFXText);
+    }
+
+    private void OnDisable()
+    {
+        masterSlider.onValueChanged.RemoveListener(UpdateMasterText);
+        sfxSlider.onValueChanged.RemoveListener(UpdateSFXText);
     }
 
     private void UpdateMasterText(float value)

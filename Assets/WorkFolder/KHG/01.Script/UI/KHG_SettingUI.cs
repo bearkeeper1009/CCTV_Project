@@ -19,8 +19,6 @@ public class KHG_SettingUI : MonoBehaviour
 
     [SerializeField] private GameObject introNotePanel;
 
-    private bool isNoteOpen;
-
     private bool isOpen;
 
     private void Awake()
@@ -56,19 +54,14 @@ public class KHG_SettingUI : MonoBehaviour
 
     public void OnOffNote()
     {
-        isNoteOpen = !isNoteOpen;
+        if (introNotePanel == null)
+            return;
 
-        if (isNoteOpen)
-        {
-            OnNote();
-        }
-
-        else
-        {
+        if (introNotePanel.activeSelf)
             OffNote();
-        }
+        else
+            OnNote();
     }
-    
 
     public void OnNote()
     {

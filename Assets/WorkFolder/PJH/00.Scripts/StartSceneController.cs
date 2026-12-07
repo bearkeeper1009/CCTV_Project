@@ -19,6 +19,9 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private Image dictionaryHighlight;
         [SerializeField] private Button[] lockedMenuButtons;
 
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip clickSound;
+
         private const string EndingDictionaryKey = "EndingDictionaryState";
         private const int AwaitingDictionary = 1;
         private const int PlayerEntryUnlocked = 2;
@@ -98,6 +101,7 @@ namespace WorkFolder.PJH._00.Scripts
             }
 
             dictionary.DictionaryOpen();
+            audioSource.PlayOneShot(clickSound);
         }
 
         private void RestoreMenuButtons()
@@ -119,6 +123,10 @@ namespace WorkFolder.PJH._00.Scripts
         {
             _sequence?.Kill();
             _sequence = DOTween.Sequence();
+            
+            audioSource.PlayOneShot(clickSound);
+            
+            
 
             _sequence.Append(DOTween.To(() => crtSettings.ClampWhite.value,
                 SetClampWhite,
@@ -132,6 +140,7 @@ namespace WorkFolder.PJH._00.Scripts
         {
             _sequence?.Kill();
             _sequence = DOTween.Sequence();
+            audioSource.PlayOneShot(clickSound);
 
             _sequence.Append(DOTween.To(() => crtSettings.ClampWhite.value,
                 SetClampWhite,

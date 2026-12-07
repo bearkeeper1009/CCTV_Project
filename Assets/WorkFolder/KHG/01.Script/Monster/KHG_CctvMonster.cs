@@ -14,6 +14,7 @@ public class KHG_CctvMonster : MonoBehaviour, IMonster
     [Header("시간 설정")]
     [SerializeField] private float unseenTimeToMove = 10f;
     [SerializeField] private float observeTimeToReturn = 8f;
+    [SerializeField, Min(0f)] private float officeGraceTime;
     
     private BK_MonsterDetecidInCamera cameraDetector;
     private MonsterMoveV2 monsterMove;
@@ -57,62 +58,68 @@ public class KHG_CctvMonster : MonoBehaviour, IMonster
             cameraDetector != null &&
             cameraDetector.IsInCameraRange(transform.position);
 
-        Camera cam = Camera.main;
-        Vector3 viewPos = cam != null
-            ? cam.WorldToViewportPoint(transform.position)
-            : Vector3.zero;
-
-        Debug.Log($"관찰: {isObserved}, 화면 좌표: {viewPos}, 누적 시간: {observedTimer:F1}", this);
-
         if (isObserved)
         {
             unseenTimer = 0f;
             observedTimer += Time.deltaTime;
 
             if (observedTimer >= observeTimeToReturn)
-            {
-                TeleportTo(startingPoint.position);
-
-                observedTimer = 0f;
-                unseenTimer = 0f;
-                nextPointIndex = 0;
-
-                Debug.Log("8초 관찰 완료: 시작 위치로 이동했습니다.", this);
-            }
+                ResetPosition(true);
 
             return;
         }
 
         observedTimer = 0f;
 
-        if (approachPoints == null || nextPointIndex >= approachPoints.Length)
+        if (approachPoints == null || approachPoints.Length == 0)
             return;
 
         unseenTimer += Time.deltaTime;
-
-        if (unseenTimer >= unseenTimeToMove)
+        if (nextPointIndex >= approachPoints.Length)
         {
-            Transform nextPoint = approachPoints[nextPointIndex];
+            if (unseenTimer >= officeGraceTime)
+                monsterMove.ReachOffice();
 
-            if (nextPoint != null)
-            {
-                TeleportTo(nextPoint.position);
-                nextPointIndex++;
-
-                if (nextPointIndex == approachPoints.Length)
-                {
-                    monsterMove.ReachOffice();
-                    return;
-                }
-            }
-
-            unseenTimer = 0f;
+            return;
         }
+
+        if (unseenTimer < unseenTimeToMove)
+            return;
+
+        unseenTimer = 0f;
+        Transform nextPoint = approachPoints[nextPointIndex];
+        if (nextPoint == null)
+            return;
+
+        TeleportTo(nextPoint, true);
+        nextPointIndex++;
+        if (nextPointIndex == approachPoints.Length && officeGraceTime <= 0f)
+            monsterMove.ReachOffice();
     }
 
-    private void TeleportTo(Vector3 position)
+    public void ResetForNewDay()
     {
-        transform.position = position;
+        ResetPosition(false);
+    }
+
+    private void ResetPosition(bool notifySensor)
+    {
+        if (startingPoint != null)
+            TeleportTo(startingPoint, notifySensor);
+
+        observedTimer = 0f;
+        unseenTimer = 0f;
+        nextPointIndex = 0;
+    }
+
+    private void TeleportTo(Transform point, bool notifySensor)
+    {
+        if (transform.position == point.position)
+            return;
+
+        transform.position = point.position;
+        if (notifySensor)
+            MonsterMoveV2.NotifyCameraEntered(point);
     }
 
     public void MonsterPattern()

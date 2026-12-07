@@ -32,27 +32,25 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
 
         public void MakeSound(int targetCameraIndex)
         {
-            
             var game = GameManager.Instance;
-
-            if (!game.ElectricalManager.CanUseElectrical()) return;
-            
             if (game == null || !game.IsGamePlaying || IsCoolingDown ||
                 cameraMove == null || targetCameraIndex < 0 ||
                 lureSfx == null || game.SoundManager == null)
                 return;
-            
-            if (!game.ElectricalManager.CanUseElectrical()) return;
+
+            var electrical = game.ElectricalManager;
+            if (!electrical.CanUseElectrical() || electrical.CurrentEt < useAmount)
+                return;
 
             int sourceCam = cameraMove.CurrentCameraIndex + 1;
             int targetCam = targetCameraIndex + 1;
-            
+            if (!MonsterMoveV2.TryLureFromCamera(sourceCam, targetCam))
+                return;
+
             cooldownDuration = lureSfx.length;
             cooldownEndsAt = Time.unscaledTime + cooldownDuration;
-            
-            game.SoundManager?.PlaySfx(lureSfx);
-            game.ElectricalManager.UseElectrical(useAmount);
-            MonsterMoveV2.TryLureFromCamera(sourceCam, targetCam);
+            game.SoundManager.PlaySfx(lureSfx);
+            electrical.UseElectrical(useAmount);
         }
     }
 }

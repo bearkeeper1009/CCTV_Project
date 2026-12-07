@@ -140,9 +140,10 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
             }
 
 
-            if (selected.gimmickType == GimmickType.Sensor)
+            if (selected.gimmickType == GimmickType.Sensor && sensorGimmick != null)
             {
-                gimmickText.text = sensorGimmick != null && sensorGimmick.IsSensorOn ? "센서등 ON" : "센서등 OFF";
+                gimmickText.text = sensorGimmick.IsSensorOn ? "센서등 ON" : "센서등 OFF";
+                useAmountText.text = $"{sensorGimmick.UseDuration}초마다 전력 {sensorGimmick.UseAmount}% 사용";
                 return;
             }
             

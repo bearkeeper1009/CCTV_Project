@@ -231,6 +231,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2264289879440458407, guid: 50838049a6cdca94f8496e1b5624f230, type: 3}
+      propertyPath: _timer
+      value: 600
+      objectReference: {fileID: 0}
     - target: {fileID: 5074218390413312721, guid: 50838049a6cdca94f8496e1b5624f230, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -302,7 +306,7 @@ PrefabInstance:
     - target: {fileID: 8696980951953603037, guid: 50838049a6cdca94f8496e1b5624f230, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 8328542667099353732}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3625,7 +3629,7 @@ MonoBehaviour:
   dayVideoClip:
   - {fileID: 32900000, guid: 9e7978a4e37cd8f4bb37cc899e3054a3, type: 3}
   - {fileID: 32900000, guid: ccc7b1e9444f1164b8fd2b75fb0fc280, type: 3}
-  - {fileID: 32900000, guid: 8e497ad1b7c77ab4088d591796086bc3, type: 3}
+  - {fileID: 32900000, guid: 87b9945076d3cdd4a8eac3217bab3df7, type: 3}
   - {fileID: 32900000, guid: 02b18ad93110c0a4aa35179e6a8090dc, type: 3}
   - {fileID: 32900000, guid: 8e6043e45fa049245b4b46a4df0d29fe, type: 3}
   electricSheep: {fileID: 856609569}
@@ -4383,8 +4387,8 @@ MonoBehaviour:
   - {fileID: 1060844886}
   - {fileID: 1136194546}
   cameraMove: {fileID: 1076480981}
-  roamTime: 10
-  approachTime: 12
+  roamTime: 12
+  approachTime: 14
   startCam: 2
   alwaysApproach: 0
   canEnterSpecialCam: 0
@@ -5082,7 +5086,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &620060002
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6507,8 +6511,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<color=#D5B682>CAM 3 \uC18C\uC74C</color>\n\uBCF4\uACE0 \uC788\uB294 \uAD00\uCE21\uCCB4\uB97C
-    CAM 3\uC73C\uB85C \uC720\uC778\uD574.\n<color=#D5B682>CAM 7 \uC870\uBA85</color>\n\uBD88\uC744
-    \uCF1C\uB450\uBA74 \uADF8 \uAD6C\uC5ED\uC758 \uAD00\uCE21\uCCB4\uAC00 \uBA48\uCDB0.\n<color=#D5B682>CAM
+    CAM 3\uC73C\uB85C \uC720\uC778\uD574.\n\n<color=#D5B682>CAM 7 \uC870\uBA85</color>\n\uBD88\uC744
+    \uCF1C\uB450\uBA74 \uADF8 \uAD6C\uC5ED\uC758 \uAD00\uCE21\uCCB4\uAC00 \uBA48\uCDB0.\n\n<color=#D5B682>CAM
     8 \uC13C\uC11C\uB4F1</color>\n\uAD00\uCE21\uCCB4\uAC00 \uB4E4\uC5B4\uC624\uBA74
     \uBBF8\uB2C8\uB9F5\uC758 CAM 8\n\uBC84\uD2BC\uC774 \uCD08\uB85D\uC0C9\uC73C\uB85C
     \uAE5C\uBE61\uC77C \uAC70\uC57C."
@@ -8282,8 +8286,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7632f38f5cf8544459f9708c1ea9ca56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Monster.ElectricSheepPattern
-  addDelay: 2
-  addAmount: 1
+  addDelay: 3
+  addAmount: 2
   waitReleaseTime: 6
   mapGimmickPanel: {fileID: 1870983488}
   disturbPanel: {fileID: 297033173}
@@ -8313,8 +8317,8 @@ MonoBehaviour:
   - {fileID: 1060844886}
   - {fileID: 1136194546}
   cameraMove: {fileID: 1076480981}
-  roamTime: 10
-  approachTime: 5
+  roamTime: 12
+  approachTime: 7
   startCam: 1
   alwaysApproach: 0
   canEnterSpecialCam: 0
@@ -8393,7 +8397,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Gimmick.SoundGimmick
   cameraMove: {fileID: 1076480981}
   lureSfx: {fileID: 8300000, guid: be32cadbf08132246a09c4919d0cdfcc, type: 3}
-  useAmount: 5
+  useAmount: 4
 --- !u!114 &912522852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8408,7 +8412,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.Gimmick.SensorGimmick
   sensorCameraPoint: {fileID: 1060844886}
   cameraButtonImage: {fileID: 1663380740}
-  useDuration: 1
+  useDuration: 4
   useAmount: 1
 --- !u!1 &912582116
 GameObject:
@@ -9581,6 +9585,7 @@ MonoBehaviour:
   - {fileID: 1698329450369238109}
   - {fileID: 9108007733420700932}
   keepFirstMonsterFixed: 1
+  useBalancedRoster: 1
   monsterCountByDay: 0100000002000000030000000400000005000000
 --- !u!1 &1176790929
 GameObject:
@@ -10402,11 +10407,6 @@ PrefabInstance:
 --- !u!224 &1306657788 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7864394889646859436, guid: a380f273188f7d040ab8fa21ff555465, type: 3}
-  m_PrefabInstance: {fileID: 1306657787}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1306657789 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1065234155230501377, guid: a380f273188f7d040ab8fa21ff555465, type: 3}
   m_PrefabInstance: {fileID: 1306657787}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1323698192
@@ -13939,6 +13939,7 @@ GameObject:
   - component: {fileID: 1856340931}
   - component: {fileID: 1856340930}
   - component: {fileID: 1856340932}
+  - component: {fileID: 1856340933}
   m_Layer: 0
   m_Name: Video Player Controller
   m_TagString: Untagged
@@ -13966,10 +13967,10 @@ VideoPlayer:
   m_AspectRatio: 3
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 6.03
-  m_AudioOutputMode: 2
+  m_PlaybackSpeed: 1
+  m_AudioOutputMode: 1
   m_TargetAudioSources:
-  - {fileID: 0}
+  - {fileID: 1856340933}
   m_DirectAudioVolumes:
   - 1
   m_Url: 
@@ -14010,11 +14011,109 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.UI.VideoPanelController
   videoPlayer: {fileID: 1856340930}
+  videoAudioSource: {fileID: 1856340933}
   panelCanvas: {fileID: 551687163}
   fadeDuration: 1.5
   videoImage: {fileID: 1870482112}
   shiftStartText: {fileID: 626001004}
   shiftStartSound: {fileID: 8300000, guid: 1827c7b2f2041122a7481e0b4667ae0f, type: 3}
+--- !u!82 &1856340933
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1856340929}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5260917451502051237, guid: 0583ac8c4f9c8874eb2cdd5c5e210606, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1870482110
 GameObject:
   m_ObjectHideFlags: 0
@@ -15204,7 +15303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b5ef617adda9fb4b838ef9795fc67ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EachDayEnergy
-  dayMaxEnergy: 64000000c80000002c01000090010000f4010000
+  dayMaxEnergy: 5a000000730000008200000091000000a0000000
 --- !u!1001 &2012557991
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15972,13 +16071,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "\uC624\uB978\uCABD \uBBF8\uB2C8\uB9F5\uC5D0\uC11C CAM \uBC88\uD638\uB97C
-    \uB204\uB974\uBA74 \uD574\uB2F9 \uAD6C\uC5ED\uC744 \uBCFC \uC218 \uC788\uB2E4.
+    \uB204\uB974\uBA74 \uD574\uB2F9 \uAD6C\uC5ED\uC744 \uBCFC \uC218 \uC788\uC5B4.
     \uBC29\uAE08 \uBCF4\uB358 \uAD00\uCE21\uCCB4\uAC00 \uD654\uBA74\uC5D0\uC11C \uC0AC\uB77C\uC84C\uC73C\uBA74
     \uADFC\uCC98 CAM\uBD80\uD130 \uD655\uC778\uD574 \uBD10.\n\n\uC13C\uC11C\uB4F1\uC744
     \uCF1C \uB450\uBA74 \uAD00\uCE21\uCCB4\uAC00 \uC9C0\uB098\uAC08 \uB54C \uD574\uB2F9
-    CAM \uBC84\uD2BC\uC774 \uAE5C\uBE61\uC778\uB2E4. \uB2E4\uB978 \uAD6C\uC5ED\uC744
-    \uBCF4\uACE0 \uC788\uC5B4\uB3C4 \uC5B4\uB290 \uCABD\uC5D0 \uC6C0\uC9C1\uC784\uC774
-    \uC788\uC5C8\uB294\uC9C0 \uC54C \uC218 \uC788\uB2E4."
+    CAM \uBC84\uD2BC\uC774 \uAE5C\uBE61\uC5EC. \uB2E4\uB978 \uAD6C\uC5ED\uC744 \uBCF4\uACE0
+    \uC788\uC5B4\uB3C4 \uC5B4\uB290 \uCABD\uC5D0 \uC6C0\uC9C1\uC784\uC774 \uC788\uC5C8\uB294\uC9C0
+    \uC54C \uC218 \uC788\uC5B4."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
   m_sharedMaterial: {fileID: -4008736927003627845, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
@@ -16238,9 +16337,9 @@ MonoBehaviour:
   - {fileID: 1060844886}
   - {fileID: 1136194546}
   cameraMove: {fileID: 1076480981}
-  roamTime: 10
-  approachTime: 5
-  startCam: 3
+  roamTime: 12
+  approachTime: 7
+  startCam: 6
   alwaysApproach: 0
   canEnterSpecialCam: 0
 --- !u!114 &285670156484834406
@@ -16895,8 +16994,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1404617413
-  m_fontColor: {r: 0.77254903, g: 0.7607843, b: 0.72156864, a: 0.3254902}
+    rgba: 4290298565
+  m_fontColor: {r: 0.77254903, g: 0.7607843, b: 0.72156864, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -18851,7 +18950,7 @@ Transform:
   m_GameObject: {fileID: 1698329450369238109}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 38.51406, y: 0, z: 0}
+  m_LocalPosition: {x: 120, y: 0, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -20756,18 +20855,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KHG_CctvMonster
   deadClip: {fileID: 32900000, guid: 091d75fdc73486d4180f29f8980efb69, type: 3}
-  startingPoint: {fileID: 1964552998}
+  startingPoint: {fileID: 512274242}
   approachPoints:
   - {fileID: 512274242}
   - {fileID: 815257616}
   - {fileID: 1041267349}
   - {fileID: 106036653}
+  - {fileID: 1964552998}
   - {fileID: 599589030}
   - {fileID: 1789937495}
   - {fileID: 1060844886}
   - {fileID: 1136194546}
-  unseenTimeToMove: 10
-  observeTimeToReturn: 8
+  unseenTimeToMove: 15
+  observeTimeToReturn: 6
+  officeGraceTime: 15
 --- !u!4 &3193021096924248835
 Transform:
   m_ObjectHideFlags: 0
@@ -24217,7 +24318,7 @@ MonoBehaviour:
   xBtn: {fileID: 3445406332681344600}
   activeColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
-  clickSFX: {fileID: 0}
+  clickSFX: {fileID: 8300000, guid: be39e806af949e44c97beb9aa18c1aa0, type: 3}
 --- !u!224 &5082202284747177279
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24461,10 +24562,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObservationMonster
   cameraMove: {fileID: 1076480981}
   observationCamera: 4
-  observationInterval: 1
-  energyPerTick: 1
-  powerDrainPerTick: 2
-  riskPerTick: 10
+  observationInterval: 2
+  energyPerTick: 4
+  powerDrainPerTick: 1
+  riskPerTick: 8
   deadClip: {fileID: 32900000, guid: e0f462ac1f357a141bf9e292db2e4401, type: 3}
 --- !u!222 &5315055838461360417
 CanvasRenderer:
@@ -25948,7 +26049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.Hangman
   targetRisk: 100
-  minusEnergyAmount: 2
+  minusEnergyAmount: 3
   minusDuration: 1
   deadClip: {fileID: 32900000, guid: 8fa247eaf24b8224cbd8969b04d6709b, type: 3}
 --- !u!224 &6175676558696531838
@@ -28263,7 +28364,8 @@ MonoBehaviour:
   m_text: "\uC804\uB825, \uC2DC\uAC04, \uAD00\uCE21\uCCB4\uB4E4\uC758 \uC704\uD5D8\uB3C4\uB97C
     \uC2E0\uACBD\uC4F0\uBA70 \uCD1D 5\uC77C\uC744 \uBC84\uD168.\r\n\r\n\uB124\uAC00
     \uC774 \uAE00\uC744 \uB2E4 \uC77D\uC5C8\uB2E4\uBA74, \uC801\uC5B4\uB3C4 \uB098\uBCF4\uB2E4
-    \uC900\uBE44\uB294 \uB41C \uC148\uC774\uACA0\uC9C0."
+    \uC900\uBE44\uB294 \uB41C \uC148\uC774\uACA0\uC9C0.\n\n\uB418\uB3C4\uB85D \uC815\uBD80\uB294
+    \uBBFF\uC9C0\uB9C8.  "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
   m_sharedMaterial: {fileID: -4008736927003627845, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
@@ -28655,16 +28757,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f08f018ae87a4fae86a8812ae75845bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.BK._00_Script.Monster3Pattern
-  buttons:
-  - {fileID: 16309415}
-  - {fileID: 97355141}
-  - {fileID: 549637387}
-  - {fileID: 218142393}
-  - {fileID: 2090253008}
-  - {fileID: 1804364325}
-  - {fileID: 1588929855}
-  - {fileID: 1663380739}
-  - {fileID: 1486430479}
   _cameraMove: {fileID: 1076480981}
   clip: {fileID: 32900000, guid: 7feb20f3fe55970408de44426fda7b1d, type: 3}
   timer: 0
@@ -28709,9 +28801,9 @@ MonoBehaviour:
   - {fileID: 1060844886}
   - {fileID: 1136194546}
   cameraMove: {fileID: 1076480981}
-  roamTime: 10
-  approachTime: 5
-  startCam: 5
+  roamTime: 12
+  approachTime: 8
+  startCam: 9
   alwaysApproach: 0
   canEnterSpecialCam: 0
 --- !u!1 &7983413673749128748
@@ -28942,9 +29034,9 @@ MonoBehaviour:
   - {fileID: 1060844886}
   - {fileID: 1136194546}
   cameraMove: {fileID: 1076480981}
-  roamTime: 10
-  approachTime: 5
-  startCam: 2
+  roamTime: 12
+  approachTime: 7
+  startCam: 7
   alwaysApproach: 0
   canEnterSpecialCam: 0
 --- !u!114 &8037907522726901406
@@ -29729,12 +29821,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6ec72dd5b3ca64983aaf6a9839efe7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BK_NoSignalPatton
-  pattonOn: 0
   _comingOutWepEffect: {fileID: 10043145}
-  canvas: {fileID: 1306657789}
   deadClip: {fileID: 32900000, guid: 58cdc71159cc37f4a8f75d3e5afd24d4, type: 3}
   audioSource: {fileID: 9108007733420700934}
   noSignalClip: {fileID: 8300000, guid: 09c3b656bd92207418e85a1815e7db2e, type: 3}
+  pattonOn: 0
 --- !u!224 &8342371209046382384
 RectTransform:
   m_ObjectHideFlags: 0
@@ -30861,8 +30952,8 @@ MonoBehaviour:
   - {fileID: 1060844886}
   - {fileID: 1136194546}
   cameraMove: {fileID: 1076480981}
-  roamTime: 10
-  approachTime: 5
+  roamTime: 12
+  approachTime: 7
   startCam: 3
   alwaysApproach: 0
   canEnterSpecialCam: 0
@@ -31380,7 +31471,7 @@ MonoBehaviour:
   cameraMove: {fileID: 1076480981}
   roamTime: 10
   approachTime: 5
-  startCam: 5
+  startCam: 1
   alwaysApproach: 0
   canEnterSpecialCam: 0
 --- !u!114 &9019998257180914302
@@ -31669,7 +31760,7 @@ AudioSource:
   m_GameObject: {fileID: 9108007733420700932}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5260917451502051237, guid: 0583ac8c4f9c8874eb2cdd5c5e210606, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

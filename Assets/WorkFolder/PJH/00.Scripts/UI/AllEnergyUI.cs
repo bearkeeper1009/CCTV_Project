@@ -1,4 +1,3 @@
-using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,8 +10,7 @@ namespace WorkFolder.PJH._00.Scripts
         [SerializeField] private Image energyUI;
         [SerializeField] private float duration = 1f;
         [SerializeField] private Ease ease = Ease.OutCubic;
-        private Tween _fillAmountTween;
-        private Sequence _nextDaySeq;
+        private Tween fillTween;
 
         [Header("Next day Sequence")]
         [SerializeField] private float waitTime = 0.25f;
@@ -20,11 +18,14 @@ namespace WorkFolder.PJH._00.Scripts
         private void Start()
         {
             AllEnageCode.Instance.AllEnageChanged += HandleEnageChanged;
+            AllEnageCode.Instance.FullMaxEnergy += HandleQuotaCompleted;
         }
 
         private void OnDestroy()
         {
+            fillTween?.Kill();
             AllEnageCode.Instance.AllEnageChanged -= HandleEnageChanged;
+            AllEnageCode.Instance.FullMaxEnergy -= HandleQuotaCompleted;
         }
 
         [ContextMenu("Test")]
@@ -33,34 +34,20 @@ namespace WorkFolder.PJH._00.Scripts
             AllEnageCode.Instance.GetAllEnage(20);
         }
         
-        private void HandleEnageChanged(int enage)
+        private void HandleEnageChanged(int energy)
         {
-            FillAsync(enage).Forget();
+            fillTween?.Kill();
+            float target = Mathf.Clamp01(energy / (float)AllEnageCode.Instance.TodayEnergy);
+            fillTween = energyUI.DOFillAmount(target, duration).SetEase(ease);
         }
 
-        private int _beforeDayEnergy;
-        private async UniTask FillAsync(int enage)
+        private void HandleQuotaCompleted()
         {
-            _fillAmountTween?.Kill();
-            
-            float targetFill = Mathf.Clamp01(enage / (float)AllEnageCode.Instance.TodayEnergy);
-            
-            if (enage <= 0)
-            {
-                _nextDaySeq?.Kill();
-                _nextDaySeq = DOTween.Sequence();
-                
-                _nextDaySeq.Append(energyUI.DOFillAmount(_beforeDayEnergy, duration).SetEase(ease));
-                _nextDaySeq.AppendInterval(waitTime);
-                _nextDaySeq.Append(energyUI.DOFillAmount(targetFill, duration).SetEase(ease));
-                await _nextDaySeq.ToUniTask();
-            }
-            else
-            {
-                _fillAmountTween = energyUI.DOFillAmount(targetFill, duration).SetEase(ease);
-                await _fillAmountTween.ToUniTask();
-            }
-            _beforeDayEnergy = AllEnageCode.Instance.AllEnergy;
+            fillTween?.Kill();
+            fillTween = DOTween.Sequence()
+                .Append(energyUI.DOFillAmount(1f, duration).SetEase(ease))
+                .AppendInterval(waitTime)
+                .Append(energyUI.DOFillAmount(0f, duration).SetEase(ease));
         }
     }
 }

@@ -33,30 +33,6 @@ namespace WorkFolder.BK._00_Script
            }
 
        }
-
-       private void Update()
-       {
-           if (Keyboard.current.kKey.wasPressedThisFrame)
-           {
-               FullMaxEnergy?.Invoke();
-           }
-       }
-
-
-       private void OnEnable()
-       {
-           FullMaxEnergy += GameManager.Instance.TimeManager.HandleAddDay;
-           FullMaxEnergy += GameManager.Instance.DayManager.DayCutScene;
-           FullMaxEnergy += GameManager.Instance.ElectricalManager.RefreshElectrical;
-       }
-
-
-       private void OnDisable()
-       {
-           FullMaxEnergy -= GameManager.Instance.TimeManager.HandleAddDay;
-           FullMaxEnergy -= GameManager.Instance.DayManager.DayCutScene;
-           FullMaxEnergy -= GameManager.Instance.ElectricalManager.RefreshElectrical;
-       }
        
 
        public void GetAllEnage(int enage)
@@ -78,10 +54,10 @@ namespace WorkFolder.BK._00_Script
                    return;
                }
                
-               FullMaxEnergy?.Invoke();
-               eachDayEnergy.NextDay();
-               Debug.Log(eachDayEnergy.ToDayEnergy);
                AllEnergy = 0;
+               GameManager.Instance.DayManager.AdvanceDay();
+               FullMaxEnergy?.Invoke();
+               return;
            }
            
            AllEnageChanged?.Invoke(AllEnergy);

@@ -19,6 +19,7 @@ namespace WorkFolder.PJH._00.Scripts.Gimmick
         private CancellationTokenSource powerCts;
 
         public int UseAmount => useAmount;
+        public int UseDuration => useDuration;
         public bool IsSensorOn => powerCts != null;
         public event Action OnSensorChanged;
 

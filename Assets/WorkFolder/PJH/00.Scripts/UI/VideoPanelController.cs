@@ -10,6 +10,7 @@ namespace WorkFolder.PJH._00.Scripts.UI
     public class VideoPanelController : MonoBehaviour
     {
         [SerializeField] private VideoPlayer videoPlayer;
+        [SerializeField] private AudioSource videoAudioSource;
         [SerializeField] private CanvasGroup panelCanvas;
 
 
@@ -47,6 +48,8 @@ namespace WorkFolder.PJH._00.Scripts.UI
             videoImage.enabled = false;
             videoPlayer.Stop();
             videoPlayer.clip = clip;
+            if (videoAudioSource != null && clip.audioTrackCount > 0)
+                videoPlayer.SetTargetAudioSource(0, videoAudioSource);
 
             panelCanvas.alpha = 0f;
             panelCanvas.blocksRaycasts = true;

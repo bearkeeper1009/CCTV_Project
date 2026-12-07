@@ -16,8 +16,8 @@ MonoBehaviour:
   monsterName: "\uC751\uC2DC\uC790"
   monsterIntroduction:
   - "\uAE4C"
-  getEnergy: 1
-  getRisk: 20
-  energyDelayTime: 1
-  riskDelayTime: 1
+  getEnergy: 4
+  getRisk: 8
+  energyDelayTime: 2
+  riskDelayTime: 2
   monsterSprite: {fileID: 0}

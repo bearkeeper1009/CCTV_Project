@@ -21,6 +21,8 @@ namespace WorkFolder.PJH._00.Scripts.Camera
         [SerializeField] private Sprite activeSprite;        
         
         public event Action OnSwichCamera;
+        public Func<int, int> CameraTargetOverride { get; set; }
+        public int CameraCount => backGrounds.Count;
 
 
         private UnityEngine.Camera _camera;
@@ -44,10 +46,13 @@ namespace WorkFolder.PJH._00.Scripts.Camera
             if (!GameManager.Instance.IsGamePlaying)
                 return;
             
-            if (newIndex == CurrentCameraIndex) return;
             if (!GameManager.Instance.ElectricalManager.CanUseElectrical()) return;
 
-            CurrentCameraIndex = Mathf.Clamp(newIndex, 0, backGrounds.Count - 1);
+            int requestedIndex = Mathf.Clamp(newIndex, 0, CameraCount - 1);
+            int targetIndex = CameraTargetOverride?.Invoke(requestedIndex) ?? requestedIndex;
+            if (targetIndex == CurrentCameraIndex) return;
+
+            CurrentCameraIndex = targetIndex;
             OnSwichCamera?.Invoke();
 
             Vector3 targetPos = backGrounds[CurrentCameraIndex].transform.position;

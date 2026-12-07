@@ -957,9 +957,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC5B4\uB450\uC6B8 \uB54C \uC704\uD5D8\uB3C4\uAC00 \uBE60\uB974\uAC8C
-    \uC624\uB978\uB2E4.\n\uC870\uBA85\uC774 \uCF1C\uC9C4 \uAD6C\uC5ED\uC5D0\uC11C\uB294
-    \uC774\uB3D9\uC744 \uBA48\uCD98\uB2E4."
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
   m_sharedMaterial: {fileID: -4008736927003627845, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
@@ -1376,9 +1374,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 366512361}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dc10296fcac4db1a7d64437cda810ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.UI.StartMenuButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -1965,9 +1963,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 476552802}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dc10296fcac4db1a7d64437cda810ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.UI.StartMenuButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -2960,9 +2958,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 649034343}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dc10296fcac4db1a7d64437cda810ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.UI.StartMenuButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -3789,9 +3787,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 893451857}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dc10296fcac4db1a7d64437cda810ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.UI.StartMenuButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -4920,9 +4918,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1086802484}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dc10296fcac4db1a7d64437cda810ee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::WorkFolder.PJH._00.Scripts.UI.StartMenuButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -7326,17 +7324,16 @@ MonoBehaviour:
       \uC549\uC544 \uC788\uB2E4.\n\uBA38\uB9AC\uC5D0\uB294 \uAE68\uC9C4 CCTV\uAC00
       \uB2EC\uB824 \uC788\uB2E4."
   - behaviorHeading: 
-    behavior: "\uC704\uD5D8\uB3C4\uAC00 \uCD5C\uB300\uC5D0 \uC774\uB974\uBA74\n\uAD00\uB9AC\uC2E4\uC744
+    behavior: "\uC704\uD5D8\uB3C4\uAC00 100\uC5D0 \uB3C4\uB2EC\uD558\uBA74\n\uAD00\uB9AC\uC2E4\uC744
       \uD5A5\uD574 \uC774\uB3D9\uD55C\uB2E4."
-    gimmick: "\uC5B4\uB450\uC6B8 \uB54C \uC704\uD5D8\uB3C4\uAC00 \uBE60\uB974\uAC8C
-      \uC624\uB978\uB2E4.\n\uC870\uBA85\uC774 \uCF1C\uC9C4 \uAD6C\uC5ED\uC5D0\uC11C\uB294
-      \uC774\uB3D9\uC744 \uBA48\uCD98\uB2E4."
-    appearance: "\uAE34 \uD314\uB2E4\uB9AC\uB97C \uB298\uC5B4\uB728\uB9B0 \uCC44\n\uD070
-      \uC2ED\uC790\uAC00\uC5D0 \uACE0\uC815\uB3FC \uC788\uB2E4."
+    gimmick: 
+    appearance: "\uD574\uC9C4 \uBD89\uC740 \uC608\uBCF5\uC744 \uC785\uACE0 \uC788\uB2E4.\n\uC774\uBAA9\uAD6C\uBE44
+      \uC5C6\uB294 \uC5BC\uAD74\uC5D0 \uAC00\uC2DC\uAD00\uC744 \uC37C\uB2E4.\n\uB450
+      \uC190\uC744 \uBAA8\uC544 \uAE30\uB3C4\uD558\uB294 \uC790\uC138\uB2E4."
   - behaviorHeading: "\uAD00\uCE21\uC774 \uB04A\uACBC\uC744 \uB54C"
-    behavior: "10\uCD08 \uB3D9\uC548 \uD654\uBA74\uC5D0\uC11C \uB193\uCE58\uBA74\n\uAD00\uB9AC\uC2E4
+    behavior: "15\uCD08 \uB3D9\uC548 \uD654\uBA74\uC5D0\uC11C \uB193\uCE58\uBA74\n\uAD00\uB9AC\uC2E4
       \uCABD\uC73C\uB85C \uD55C \uAD6C\uC5ED\uC529 \uC21C\uAC04\uC774\uB3D9\uD55C\uB2E4."
-    gimmick: "CCTV\uB85C 8\uCD08 \uC5F0\uC18D \uAD00\uCE21\uD558\uBA74\n\uCC98\uC74C
+    gimmick: "CCTV\uB85C 6\uCD08 \uC5F0\uC18D \uAD00\uCE21\uD558\uBA74\n\uCC98\uC74C
       \uB098\uD0C0\uB09C \uC704\uCE58\uB85C \uB3CC\uC544\uAC04\uB2E4."
     appearance: "\uC804\uB4F1\uAC13 \uC544\uB798\uC5D0 \uC0AC\uB78C\uC758 \uBAB8\uC774
       \uC788\uB2E4.\n\uBA40\uB9AC\uC11C \uBCF4\uBA74 \uC2A4\uD0E0\uB4DC \uC870\uBA85\uCC98\uB7FC
@@ -8561,6 +8558,7 @@ GameObject:
   - component: {fileID: 1822427523}
   - component: {fileID: 1822427524}
   - component: {fileID: 1822427525}
+  - component: {fileID: 1822427526}
   m_Layer: 0
   m_Name: StartSceneController
   m_TagString: Untagged
@@ -8606,6 +8604,8 @@ MonoBehaviour:
   - {fileID: 366512363}
   - {fileID: 476552804}
   - {fileID: 649034345}
+  audioSource: {fileID: 1822427526}
+  clickSound: {fileID: 8300000, guid: d8e5d6992c91db9458a4da3c9cbabd74, type: 3}
 --- !u!82 &1822427523
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8813,6 +8813,103 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!82 &1822427526
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822427520}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 5260917451502051237, guid: 0583ac8c4f9c8874eb2cdd5c5e210606, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1857370802
 GameObject:
   m_ObjectHideFlags: 0
@@ -8870,7 +8967,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC704\uD5D8\uB3C4\uAC00 \uCD5C\uB300\uC5D0 \uC774\uB974\uBA74\n\uAD00\uB9AC\uC2E4\uC744
+  m_text: "\uC704\uD5D8\uB3C4\uAC00 100\uC5D0 \uB3C4\uB2EC\uD558\uBA74\n\uAD00\uB9AC\uC2E4\uC744
     \uD5A5\uD574 \uC774\uB3D9\uD55C\uB2E4."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
@@ -10231,8 +10328,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uAE34 \uD314\uB2E4\uB9AC\uB97C \uB298\uC5B4\uB728\uB9B0 \uCC44\n\uD070
-    \uC2ED\uC790\uAC00\uC5D0 \uACE0\uC815\uB3FC \uC788\uB2E4."
+  m_text: "\uD574\uC9C4 \uBD89\uC740 \uC608\uBCF5\uC744 \uC785\uACE0 \uC788\uB2E4.\n\uC774\uBAA9\uAD6C\uBE44
+    \uC5C6\uB294 \uC5BC\uAD74\uC5D0 \uAC00\uC2DC\uAD00\uC744 \uC37C\uB2E4.\n\uB450
+    \uC190\uC744 \uBAA8\uC544 \uAE30\uB3C4\uD558\uB294 \uC790\uC138\uB2E4."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}
   m_sharedMaterial: {fileID: -4008736927003627845, guid: 4765de1f5db2a9a4d8d39bdf27815ead, type: 2}

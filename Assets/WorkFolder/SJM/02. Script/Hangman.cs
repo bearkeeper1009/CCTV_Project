@@ -42,11 +42,7 @@ namespace WorkFolder.BK._00_Script
         {
             monsterMove.OnDead -= KillPlayer;
 
-            if (patternRoutine != null)
-            {
-                StopCoroutine(patternRoutine);
-                EndPattern();
-            }
+            ResetForNewDay();
         }
 
         private void Update()
@@ -74,6 +70,7 @@ namespace WorkFolder.BK._00_Script
 
             
             triggerAtCurrentRisk = true;
+            monsterMove.BeginPatternChase();
             _monsterEnergy.enabled = false;
             patternRoutine = StartCoroutine(MinusEnergyRoutine());
         }
@@ -106,6 +103,17 @@ namespace WorkFolder.BK._00_Script
         public void KillPlayer()
         {
             GameManager.Instance.MonsterDeadPlayer.ShowVideo(deadClip);
+        }
+
+        public void ResetForNewDay()
+        {
+            if (patternRoutine != null)
+            {
+                StopCoroutine(patternRoutine);
+                EndPattern();
+            }
+
+            triggerAtCurrentRisk = false;
         }
 
         private void EndPattern()

@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class KHG_FullScreenUI : MonoBehaviour
 {
-    private bool isWindowed = false;
+    private const string FullScreenKey = "Settings_FullScreen";
 
     [Header("색깔")]
     [SerializeField] Color baseColor;
@@ -12,31 +12,43 @@ public class KHG_FullScreenUI : MonoBehaviour
     [SerializeField] private Image OnButtonColor;
      [SerializeField]private Image offButtonColor;
 
-    private void Start()
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void RestoreScreenMode()
     {
-        Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-        OnFullScreen();
+        if (PlayerPrefs.HasKey(FullScreenKey))
+            ApplyScreenMode(PlayerPrefs.GetInt(FullScreenKey) != 0);
+    }
+
+    private void OnEnable()
+    {
+        RefreshColors(Screen.fullScreen);
     }
 
     public void OffFullScreen()
     {
-        isWindowed = !isWindowed;
-        
-        Screen.fullScreenMode = FullScreenMode.Windowed;
-        offButtonColor.color = selectColor;
-
-        OnButtonColor.color = baseColor;
-
-        Debug.Log("창");
+        SetFullScreen(false);
     }
+
     public void OnFullScreen()
     {
-        Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-        Debug.Log("전체");
-        OnButtonColor.color = selectColor;
-        offButtonColor.color = baseColor;
-
+        SetFullScreen(true);
     }
 
+    private void SetFullScreen(bool fullScreen)
+    {
+        PlayerPrefs.SetInt(FullScreenKey, fullScreen ? 1 : 0);
+        ApplyScreenMode(fullScreen);
+        RefreshColors(fullScreen);
+    }
 
+    private static void ApplyScreenMode(bool fullScreen)
+    {
+        Screen.fullScreenMode = fullScreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
+    }
+
+    private void RefreshColors(bool fullScreen)
+    {
+        OnButtonColor.color = fullScreen ? selectColor : baseColor;
+        offButtonColor.color = fullScreen ? baseColor : selectColor;
+    }
 }

@@ -44,8 +44,11 @@ namespace WorkFolder.PJH._00.Scripts.Monster
         {
             bool isNightVisionOn = GameManager.Instance.CameraManager.IsNightVisionON;
 
-            MonsterPattern();
-            ReleasePattern(isNightVisionOn);
+            if (GameManager.Instance.IsGamePlaying)
+            {
+                MonsterPattern();
+                ReleasePattern(isNightVisionOn);
+            }
 
             bool isVisible = CanBeSeen();
 
@@ -92,6 +95,11 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             if (_currentTime < patternTime)
                 return;
 
+            ResetForNewDay();
+        }
+
+        public void ResetForNewDay()
+        {
             IsPatternAndHide = false;
             _currentTime = 0f;
             _monsterRisk.SetRisk(0);

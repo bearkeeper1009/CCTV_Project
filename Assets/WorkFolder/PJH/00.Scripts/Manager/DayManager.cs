@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.Video;
-using WorkFolder.BK._00_Script;
 using WorkFolder.PJH._00.Scripts.Gimmick;
 using WorkFolder.PJH._00.Scripts.Monster;
 
@@ -22,6 +21,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
         [SerializeField] private GameObject introNotePanel;
         [SerializeField] private GameObject invisiblePanel;
         private bool showIntroNoteAfterVideo;
+        private bool awaitingFirstShift;
         
         [Header("꺼져야 하는것들")]
         [SerializeField] private LightGimmick lightGimmick;
@@ -50,7 +50,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             game.TimeManager.ResetCurrentTime();
             game.TimeManager.ResetUI();
 
-            if (rosterRestored)
+            if (rosterRestored && !checkPoint.pendingDayVideo)
             {
                 BiginDay();
                 return;
@@ -76,14 +76,35 @@ namespace WorkFolder.PJH._00.Scripts.Manager
             game.TimeManager.ResetUI();
             spawner.ApplyDay(day);
             
+            SaveCheckpoint(spawner.ActiveMonsterCount, pendingDayVideo: false);
+            game.ResumeGame();
+        }
+
+        public void AdvanceDay()
+        {
+            var game = GameManager.Instance;
+            game.StopGame();
+            game.TimeManager.HandleAddDay();
+            eachDayEnergy.NextDay();
+
+            int nextCount = game.MonsterSpawnManager.GetMonsterCountForDay(TimeManager.CurrentDay);
+            SaveCheckpoint(nextCount, pendingDayVideo: true);
+
+            DayCutScene();
+            game.ElectricalManager.RefreshElectrical();
+        }
+
+        private void SaveCheckpoint(int activeMonsterCount, bool pendingDayVideo)
+        {
+            var spawner = GameManager.Instance.MonsterSpawnManager;
             DaySaveController.SaveCheckPoint(new DayCheckpoint
             {
-                day = day,
-                targetQuota = AllEnageCode.Instance.TodayEnergy,
+                day = TimeManager.CurrentDay,
+                targetQuota = eachDayEnergy.ToDayEnergy,
                 monsterIds = spawner.GetMonsterOrderIds(),
-                activeMonsterCount = spawner.ActiveMonsterCount
+                activeMonsterCount = activeMonsterCount,
+                pendingDayVideo = pendingDayVideo
             });
-            game.ResumeGame();
         }
 
         public void DayCutScene()
@@ -101,6 +122,7 @@ namespace WorkFolder.PJH._00.Scripts.Manager
 
             if (openIntroNote && introNotePanel != null)
             {
+                awaitingFirstShift = true;
                 introNotePanel.SetActive(true);
                 invisiblePanel.SetActive(true);
                 return;
@@ -115,6 +137,10 @@ namespace WorkFolder.PJH._00.Scripts.Manager
                 return;
 
             introNotePanel.SetActive(false);
+            if (!awaitingFirstShift)
+                return;
+
+            awaitingFirstShift = false;
             invisiblePanel.SetActive(false);
             BiginDay();
         }

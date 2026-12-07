@@ -24,6 +24,7 @@ namespace WorkFolder.BK._00_Script
         private BK_MonsterGetRisk risk;
         private float timer;
         private bool wasApproaching;
+        private bool isPatternChasing;
 
         public Func<bool> CanBeWatched { get; set; }
         
@@ -60,7 +61,25 @@ namespace WorkFolder.BK._00_Script
         private void OnEnable() => allMonsters.Add(this);
         private void OnDisable() => allMonsters.Remove(this);
 
-        private void Start() => MoveTo(startCam);
+        private void Start()
+        {
+            if (Cam == 0)
+                MoveTo(startCam);
+        }
+
+        public void BeginPatternChase()
+        {
+            isPatternChasing = true;
+        }
+
+        public void ResetForNewDay()
+        {
+            isPatternChasing = false;
+            Cam = 0;
+            timer = 0f;
+            wasApproaching = false;
+            MoveTo(startCam);
+        }
 
         private void Update()
         {
@@ -70,7 +89,7 @@ namespace WorkFolder.BK._00_Script
 
             if (Cam > 0 && GameManager.Instance.CameraManager.IsCameraLit(Cam - 1)) return;
 
-            bool approaching = alwaysApproach || risk.Risk >= 100;
+            bool approaching = alwaysApproach || isPatternChasing || risk.Risk >= 100;
 
             // 배회 → 접근 모드로 바뀌는 순간
             if (approaching && !wasApproaching)
@@ -221,6 +240,7 @@ namespace WorkFolder.BK._00_Script
                     continue;
                 
                 monster.ResetTo(targetCam);
+                monster.isPatternChasing = false;
                 monster.risk?.SetRisk(0);
                 return true;
             }

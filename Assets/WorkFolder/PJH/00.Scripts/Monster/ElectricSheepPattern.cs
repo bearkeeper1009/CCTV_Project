@@ -40,7 +40,6 @@ namespace WorkFolder.PJH._00.Scripts.Monster
             _monsterEnergy = GetComponent<MonsterGetEnergy>();
             _cameraDetector = GetComponent<BK_MonsterDetecidInCamera>();
             monsterMove = GetComponent<MonsterMoveV2>();
-            _source = new CancellationTokenSource();
         }
 
         private void OnEnable()
@@ -86,7 +85,13 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         private IEnumerator WaitRelashPattern()
         {
-            yield return new WaitForSeconds(waitReleaseTime);
+            float elapsed = 0f;
+            while (elapsed < waitReleaseTime)
+            {
+                yield return null;
+                if (GameManager.Instance.IsGamePlaying)
+                    elapsed += Time.deltaTime;
+            }
 
             _realeaseRoutine = null;
             EndPattern();
@@ -96,6 +101,14 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         public void ResetForNewDay()
         {
+            if (_isCharging)
+            {
+                _source.Cancel();
+                _source.Dispose();
+                _source = new CancellationTokenSource();
+                _isCharging = false;
+            }
+
             EndPattern();
         }
 
@@ -119,7 +132,8 @@ namespace WorkFolder.PJH._00.Scripts.Monster
 
         public async UniTask AddElecRoutine()
         {
-            var token = _source.Token;
+            var source = _source;
+            var token = source.Token;
 
             try
             {
@@ -147,9 +161,13 @@ namespace WorkFolder.PJH._00.Scripts.Monster
                     }
                 }
             }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+            }
             finally
             {
-                _isCharging = false;
+                if (ReferenceEquals(_source, source))
+                    _isCharging = false;
             }
         }
     }
